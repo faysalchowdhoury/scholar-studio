@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scholar-studio"
-version = "0.1.0"
+version = "0.2.0"
 description = "Self-training academic writing and publication-grade visualization studio: stylometric humanizer, modern figure/table renderer, manuscript gates, submission packages and a continual LoRA-DPO loop."
 readme = "README.md"
 license = { text = "MIT" }
@@ -40,7 +40,7 @@ py-modules = [
   "modern_architecture_renderer", "modern_table_styler", "manuscript_linter", "diagram_critic",
   "global_journal_harvester", "visual_trend_harvester", "structural_dpo_collector",
   "continuous_trainer", "background_daemon", "evidence_integrity_guard", "journal_presets",
-  "submission_package_builder", "build_verifier",
+  "submission_package_builder", "build_verifier", "section_architecture", "section_stress",
 ]
 
 [tool.setuptools.packages.find]

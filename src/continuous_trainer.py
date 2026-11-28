@@ -13,6 +13,13 @@ Data: ``data/feedback_logs/training_pairs.jsonl`` (written by every gate and the
 4. **Regression gate** - held-out preference accuracy (log p(chosen) > log p(rejected)) and the
    mean stylometric score of generated rewrites must not fall below the current adapter's;
    otherwise the candidate is moved to ``models/rejected/`` and the current adapter stays live.
+
+Per-section training: every pair carries ``section`` (``abstract`` ... ``conclusion``) and
+``section_count``. The prompt is prefixed with the section, replay is stratified by section so
+no section is forgotten, held-out accuracy is tracked per section (a candidate that regresses on
+any section with enough held-out pairs is rolled back) and ChromaDB keeps one exemplar
+collection per section (``exemplars_section_<name>``) next to the per-category ones.
+``section_structure`` pairs are re-scored with the section gate of ``manuscript_linter``.
 """
 
 from __future__ import annotations
@@ -27,9 +34,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import rag_store
+from section_architecture import SECTIONS
+from structural_dpo_collector import ensure_tags
 from studio_common import FEEDBACK, MODELS, TRAINING_PAIRS, read_json, read_jsonl, write_json
 
 BASE_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+MIN_SECTION_HELDOUT = 5
 STATE_FILE = MODELS / "trainer_state.json"
 DATASET = FEEDBACK / "dpo_dataset.jsonl"
 HELDOUT = FEEDBACK / "dpo_heldout.jsonl"
@@ -84,11 +94,29 @@ def _diagram_reward(text: str) -> float:
                                                                   "orthogonal")
 
 
-def rule_reward(category: str, text: str) -> float:
+def _section_reward(text: str, section: str, venue: str | None = None) -> float:
+    from manuscript_linter import lint_section
+
+    fmt = "tex" if "\\" in text else "md"
+    if section not in SECTIONS:
+        return 0.0
+    if "\\section" in text or "\\begin{abstract}" in text:  # whole-manuscript (order) pairs
+        from manuscript_linter import lint_structure
+        from section_architecture import split_tex
+
+        gate = lint_structure(split_tex(text), venue)
+        return -sum(1 for i in gate.issues if i.rule in ("section-order", "section-count",
+                                                         "section-missing"))
+    return -len(lint_section(section, text, fmt).blocking)
+
+
+def rule_reward(category: str, text: str, section: str = "", venue: str | None = None) -> float:
     if category == "stylometric":
         from stylometric_humanizer import score_text
 
         return score_text(text, "tex" if "\\" in text else "txt")[0]
+    if category == "section_structure":
+        return _section_reward(text, section, venue)
     return {"caption_conciseness": _caption_reward, "table_margin": _table_reward,
             "prose_callout": _callout_reward, "diagram_aesthetics": _diagram_reward
             }.get(category, lambda _t: 0.0)(text)
@@ -96,10 +124,15 @@ def rule_reward(category: str, text: str) -> float:
 
 def audit(pairs: list[dict]) -> tuple[list[dict], dict]:
     """Keep pairs whose chosen side scores at least as well as the rejected side."""
-    kept, report = [], {"total": len(pairs), "dropped": 0, "by_category": {}}
+    kept, report = [], {"total": len(pairs), "dropped": 0, "by_category": {}, "by_section": {}}
     for p in pairs:
+        ensure_tags(p)
         cat = p.get("category", "stylometric")
-        ok = rule_reward(cat, p["chosen"]) >= rule_reward(cat, p["rejected"])
+        sec, venue = p["section"], (p.get("meta") or {}).get("venue")
+        good = rule_reward(cat, p["chosen"], sec, venue)
+        bad = rule_reward(cat, p["rejected"], sec, venue)
+        ok = good > bad if cat == "section_structure" else good >= bad
+        report["by_section"][sec] = report["by_section"].get(sec, 0) + 1
         if p.get("source") == "manual_git_diff":
             ok = True  # the author's own edits are ground truth
         c = report["by_category"].setdefault(cat, {"kept": 0, "dropped": 0})
@@ -116,9 +149,28 @@ def is_heldout(pair_id: str) -> bool:
 
 
 def to_dpo_record(p: dict) -> dict:
-    return {"id": p["id"], "category": p["category"],
-            "prompt": f"{p['prompt']}\n\n{p['rejected']}", "chosen": p["chosen"],
+    ensure_tags(p)
+    head = f"[section: {p['section']}"
+    head += f" | core sections: {p['section_count']}]" if p.get("section_count") else "]"
+    return {"id": p["id"], "category": p["category"], "section": p["section"],
+            "section_count": p.get("section_count"),
+            "prompt": f"{head} {p['prompt']}\n\n{p['rejected']}", "chosen": p["chosen"],
             "rejected": p["rejected"]}
+
+
+def stratified_replay(old: list[dict], k: int, rng: random.Random) -> list[dict]:
+    """Sample ``k`` old pairs round-robin across sections so every section is rehearsed."""
+    by_sec: dict[str, list[dict]] = {}
+    for r in old:
+        by_sec.setdefault(r.get("section", ""), []).append(r)
+    for rows in by_sec.values():
+        rng.shuffle(rows)
+    out: list[dict] = []
+    while len(out) < min(k, len(old)):
+        for sec in sorted(by_sec):
+            if by_sec[sec] and len(out) < k:
+                out.append(by_sec[sec].pop())
+    return out
 
 
 # ------------------------------------------------------------------------------ state
@@ -142,7 +194,7 @@ def prepare(pairs_path: Path | None = None) -> dict:
     new = [r for r in train if r["id"] not in done]
     old = [r for r in train if r["id"] in done]
     rng = random.Random(len(train))
-    replay = rng.sample(old, min(len(old), int(len(new) * REPLAY_RATIO / (1 - REPLAY_RATIO))))
+    replay = stratified_replay(old, int(len(new) * REPLAY_RATIO / (1 - REPLAY_RATIO)), rng)
     batch = new + replay
     rng.shuffle(batch)
     DATASET.parent.mkdir(parents=True, exist_ok=True)
@@ -150,8 +202,12 @@ def prepare(pairs_path: Path | None = None) -> dict:
                                for r in batch), encoding="utf-8")
     HELDOUT.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
                                for r in held), encoding="utf-8")
+    sec_counts: dict[str, int] = {}
+    for r in new:
+        sec_counts[r["section"]] = sec_counts.get(r["section"], 0) + 1
     return {"audit": report, "new": len(new), "replay": len(replay), "heldout": len(held),
-            "dataset": str(DATASET), "new_ids": [r["id"] for r in new]}
+            "new_by_section": sec_counts, "dataset": str(DATASET),
+            "new_ids": [r["id"] for r in new]}
 
 
 # ------------------------------------------------------------------------- evaluation
@@ -162,6 +218,16 @@ def preference_accuracy(heldout: list[dict], logp: Callable[[str, str], float]) 
     wins = sum(logp(r["prompt"], r["chosen"]) > logp(r["prompt"], r["rejected"])
                for r in heldout)
     return wins / len(heldout)
+
+
+def section_accuracy(heldout: list[dict], logp: Callable[[str, str], float],
+                     min_rows: int = MIN_SECTION_HELDOUT) -> dict[str, float]:
+    """Held-out preference accuracy per section (sections with >= ``min_rows`` pairs)."""
+    by_sec: dict[str, list[dict]] = {}
+    for r in heldout:
+        by_sec.setdefault(r.get("section", ""), []).append(r)
+    return {s: preference_accuracy(rows, logp) for s, rows in sorted(by_sec.items())
+            if s and len(rows) >= min_rows}
 
 
 def style_score(heldout: list[dict], generate: Callable[[str], str], k: int = 8) -> float:
@@ -180,6 +246,10 @@ def regression_gate(cand: dict, current: dict) -> tuple[bool, str]:
         return False, f"preference accuracy {cand['pref_acc']:.3f} < {current['pref_acc']:.3f}"
     if cand.get("style", 0) < current.get("style", 0) - STYLE_TOLERANCE:
         return False, f"style score {cand['style']:.1f} < {current['style']:.1f}"
+    for sec, acc in (cand.get("section_acc") or {}).items():
+        old = (current.get("section_acc") or {}).get(sec)
+        if old is not None and acc < old - ACC_TOLERANCE:
+            return False, f"{sec} preference accuracy {acc:.3f} < {old:.3f}"
     return True, "no regression"
 
 
@@ -283,7 +353,9 @@ def train(base_model: str = BASE_MODEL, min_new: int = 64, epochs: int = 1,
     trainer.train()
     trainer.save_model(str(out_dir))
     held = read_jsonl(HELDOUT)
-    cand = {"pref_acc": preference_accuracy(held, _logp_fn(trainer.model, tok)),
+    logp = _logp_fn(trainer.model, tok)
+    cand = {"pref_acc": preference_accuracy(held, logp),
+            "section_acc": section_accuracy(held, logp),
             "style": style_score(held, _gen_fn(trainer.model, tok))}
     passed, reason = regression_gate(cand, st["metrics"])
     result.update({"candidate": cand, "gate": reason, "adapter": str(out_dir)})
@@ -309,16 +381,26 @@ def _finish(st: dict, result: dict) -> dict:
 
 
 def update_rag(pairs_path: Path | None = None, limit: int = 2000) -> int:
-    """Index chosen sides as retrievable exemplars, one collection per category."""
-    pairs = read_jsonl(pairs_path or TRAINING_PAIRS)[-limit:]
+    """Index chosen sides as retrievable exemplars: one collection per category and one per
+    section. Returns the number of pairs indexed."""
+    pairs = [ensure_tags(p) for p in read_jsonl(pairs_path or TRAINING_PAIRS)[-limit:]]
     n = 0
     by_cat: dict[str, list[dict]] = {}
+    by_sec: dict[str, list[dict]] = {}
     for p in pairs:
         by_cat.setdefault(p["category"], []).append(p)
+        by_sec.setdefault(p["section"], []).append(p)
+
+    def meta(r: dict) -> dict:
+        return {"source": r.get("source", ""), "category": r["category"],
+                "section": r["section"], "section_count": r.get("section_count") or 0}
+
     for cat, rows in by_cat.items():
         n += rag_store.upsert(f"exemplars_{cat}", [r["id"] for r in rows],
-                              [r["chosen"][:4000] for r in rows],
-                              [{"source": r.get("source", "")} for r in rows])
+                              [r["chosen"][:4000] for r in rows], [meta(r) for r in rows])
+    for sec, rows in by_sec.items():
+        rag_store.upsert(f"exemplars_section_{sec}", [r["id"] for r in rows],
+                         [r["chosen"][:4000] for r in rows], [meta(r) for r in rows])
     return n
 
 

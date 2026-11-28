@@ -16,6 +16,7 @@ import re
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
+from section_architecture import TITLES, canonical
 from studio_common import JOURNAL_PRESETS, PRESETS, read_json
 
 MM = 1 / 25.4
@@ -37,7 +38,8 @@ class Preset:
     keywords: tuple[int, int]
     caption_words: dict = field(default_factory=lambda: {"figure": (15, 35), "table": (8, 20)})
     citation_style: str = "numeric-bracket"
-    sections: tuple[str, ...] = ("introduction", "related_work", "methods", "results",
+    sections: tuple[str, ...] = ("introduction", "related_work", "methodology",
+                                 "experimental_setup", "results",
                                  "discussion", "conclusion")
     highlights: bool = False
     graphical_abstract_px: tuple[int, int] | None = None   # (width, height)
@@ -65,7 +67,7 @@ PRESETS_BY_KEY: dict[str, Preset] = {
         "nature", "Nature Portfolio - Scientific Reports", "Springer Nature", "article",
         "11pt", "naturemag", 89 * MM, 183 * MM, False, 200, 120, (0, 10),
         citation_style="numeric-superscript",
-        sections=("introduction", "results", "discussion", "methods"),
+        sections=("introduction", "results", "discussion", "methodology"),
         guidelines="https://www.nature.com/srep/author-instructions/submission-guidelines"),
     "acm": Preset(
         "acm", "ACM (acmart sigconf/acmsmall)", "ACM", "acmart", "sigconf", "ACM-Reference-Format",
@@ -84,7 +86,8 @@ PRESETS_BY_KEY: dict[str, Preset] = {
         "asce", "ASCE Journals (ascelike-new)", "ASCE", "ascelike-new",
         "Journal,letterpaper,InsideFigs,NoLineNumbers", "ascelike-new", 3.5, 6.5, False, 175, 200,
         (3, 8), citation_style="author-year",
-        sections=("introduction", "methods", "results", "discussion", "conclusion"),
+        sections=("introduction", "methodology", "experimental_setup", "results", "discussion",
+                  "conclusion"),
         guidelines="https://ascelibrary.org/doi/book/10.1061/9780784479018"),
 }
 PUBLISHER_ALIASES = {"elsevier": "elsevier", "ieee": "ieee", "institute of electrical": "ieee",
@@ -111,8 +114,11 @@ def dynamic_preset(profile: dict) -> Preset:
            "publisher": profile.get("publisher") or base.publisher}
     if caps:
         upd["caption_words"] = {k: tuple(v) for k, v in caps.items()}
-    if profile.get("section_structure"):
-        upd["sections"] = tuple(profile["section_structure"])
+    bp = profile.get("section_blueprint") or {}
+    if bp.get("source") == "measured" and bp.get("order"):
+        upd["sections"] = tuple(s for s in bp["order"] if s != "abstract")
+    elif profile.get("section_structure"):
+        upd["sections"] = tuple(canonical(s) for s in profile["section_structure"])
     if profile.get("citation_style") not in (None, "unknown"):
         upd["citation_style"] = profile["citation_style"]
     if abstract.get("n", 0) >= 5:
@@ -186,9 +192,7 @@ def render_skeleton(preset: Preset | str, title: str, authors: dict | None = Non
             "amsmath", "siunitx"]
     if uses_authblk:
         pkgs.append("authblk")
-    sec_titles = {"introduction": "Introduction", "related_work": "Related Work",
-                  "methods": "Methods", "data": "Data", "results": "Results",
-                  "discussion": "Discussion", "conclusion": "Conclusion"}
+    sec_titles = {**TITLES, "methodology": "Methods" if p.key == "nature" else "Methodology"}
     font = "\\usepackage{newtxtext,newtxmath}\n" if p.documentclass in ("article",) else ""
     head = [f"\\documentclass[{p.class_options}]{{{p.documentclass}}}",
             "\\usepackage[table]{xcolor}", f"\\usepackage{{{','.join(pkgs)}}}", font.strip(),
@@ -214,7 +218,7 @@ def render_skeleton(preset: Preset | str, title: str, authors: dict | None = Non
         front = [f"\\title{{{title}}}", _author_block(p, a), "\\date{}", "\\begin{document}",
                  "\\maketitle", abstract, kw]
     body = []
-    for s in p.sections:
+    for s in (canonical(x) for x in p.sections):
         body += [f"\\section{{{sec_titles.get(s, s.replace('_', ' ').title())}}}",
                  f"\\label{{sec:{s}}}", "", "\\FloatBarrier", ""]
     tail = [f"\\bibliographystyle{{{p.bib_style}}}", "\\bibliography{refs}"]

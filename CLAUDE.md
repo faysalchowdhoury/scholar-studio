@@ -15,9 +15,10 @@ any gate prints `BLOCKED`.
 | Any results table | `python cli.py render-table results.csv --spec spec.json --width single\|double\|margin` | compiled width <= class width, no Overfull box |
 | Any prose | `python cli.py humanize file.tex -o file.tex` | Stylometric Human-Likeness Score >= 90 |
 | Any .tex / .docx | `python cli.py lint file.tex` (`--fix` for mechanical repairs) | no HIGH finding |
+| Any section or the paper outline | `python cli.py lint-section main.tex --venue <ISSN or preset>` (`--section results` for one) | section count and order match the venue blueprint; no HIGH per-section finding |
 | Any number or citation | `python cli.py guard main.tex --results results_frozen.json --bib refs.bib` | every metric traced, every `\cite` in the .bib |
 | Before handing over | `python cli.py verify-build main.tex --preset <key or ISSN>` | zero Overfull `\hbox`, zero `??`, zero undefined cites |
-| All at once | `python cli.py check main.tex --results ... --bib ... --preset ...` | prints `ALL GATES PASS` |
+| All at once | `python cli.py check main.tex --results ... --bib ... --preset ... --venue ...` | prints `ALL GATES PASS` |
 
 ## Rules
 
@@ -37,6 +38,17 @@ any gate prints `BLOCKED`.
    `[TODO: ...]` it emits with facts from the authors; never guess funding, conflicts or AI use.
 7. Author block defaults live in `presets/authors.json`; place it below the title using the
    class's own macros (`render_skeleton` does this).
+8. **Section architecture follows the venue.** Run `python cli.py harvest-sections <ISSN>` once
+   per target journal; it caches the measured blueprint (core section count, order, word share)
+   in `presets/journals/{issn}.json`. Then every section must pass its own check: abstract
+   150-250 words with problem, method, quantitative result and impact; introduction with
+   motivation, gap and a bulleted contribution list; related work organised by theme with a
+   booktabs comparison table and a closing gap bridge (never author by author); methodology with
+   consistent notation, a discussed architecture figure and implementation details; setup with
+   datasets, baselines, hyperparameters and metrics; results with benchmarks, an ablation and
+   narrative discussion of every float; discussion with mechanism, limitations and threats to
+   validity; conclusion that synthesises (never copies the abstract) and names concrete future
+   work. Fix the text; never weaken a check to pass it.
 
 ## Working on the code
 
@@ -46,6 +58,10 @@ any gate prints `BLOCKED`.
 - Checks: `pip install -e .[dev]`, then `ruff check .` and `pytest`. Both must pass. Tests never
   use the network (`tests/conftest.py` blocks `urlopen` and redirects all data paths to tmp).
 - Heavy dependencies (`torch`, `trl`, `peft`, `chromadb`) are optional extras imported lazily.
+- Section taxonomy, splitters and blueprints live in `src/section_architecture.py`; the
+  per-section checks in `src/manuscript_linter.py` (`SECTION_CHECKS`); the synthetic section
+  generators in `src/section_stress.py`. Every DPO pair must carry `section` and
+  `section_count` (`log_pair(..., section=..., section_count=...)`).
 - `data/`, `outputs/` and `models/` are local and git-ignored. `state/` holds the small, curated
   upstream state (cadence profile, blocklist, viz cookbook, radar profile).
 - Commit as `faysalchowdhoury` only; no co-author trailers.

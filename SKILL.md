@@ -1,6 +1,6 @@
 ---
 name: scholar-studio
-description: Write, humanize, illustrate and package a scientific manuscript with publication gates. Use when drafting or revising a paper section, building a figure, diagram or results table, checking captions and float references, verifying numbers and citations, compiling the PDF, or preparing a journal submission package. Enforces a stylometric score >= 90, diagram aesthetics >= 95, zero overflow and zero LaTeX warnings.
+description: Write, humanize, illustrate and package a scientific manuscript with publication gates. Use when drafting or revising a paper section, building a figure, diagram or results table, checking captions and float references, verifying numbers and citations, compiling the PDF, or preparing a journal submission package. Also checks that the section count and order match the target journal and that every section (abstract, introduction, related work, methodology, experimental setup, results, discussion, conclusion) meets its structural requirements. Enforces a stylometric score >= 90, diagram aesthetics >= 95, zero overflow and zero LaTeX warnings.
 ---
 
 # scholar-studio workflow
@@ -15,6 +15,12 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
 - Specific journal: `python cli.py profile-journal 0968-090X` (ISSN or name). This distils the
   top 50 recent high-impact papers into `presets/journals/{issn}.json`: section order, caption
   word norms, citation style, abstract/keyword norms. Use the ISSN as `--preset` afterwards.
+- Section blueprint: `python cli.py harvest-sections 0968-090X` parses open-access full texts
+  (Europe PMC JATS, S2ORC records via `--s2orc`, OpenAlex OA PDFs) section by section and caches
+  the journal's core section count, section order and word share per section. Nature-family
+  journals measure as Intro > Results > Discussion > Methods; IEEE/Elsevier as Intro > Related
+  Work > Methodology > Setup > Results > Discussion > Conclusion. Without an ISSN, `--venue ieee`
+  (or nature, elsevier, acm, springer, wiley, asce) uses the publisher prior.
 - New paper: `python cli.py presets --skeleton <preset> --title "..." --out main.tex`.
 - Freeze results before writing numbers: `python cli.py freeze results_frozen.json`.
 
@@ -39,12 +45,27 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
 3. If it prints BLOCKED, apply the MEDIUM suggestions yourself (bucket shares: <=10 words 12%,
    11-16 30%, 17-24 35%, 25-32 15%, 33+ 8%; vary openers), then rerun. Never pad with filler.
 4. `python cli.py lint main.tex` (and `--fix` for placement, barriers, width bounds, captions).
-5. `python cli.py guard main.tex --results results_frozen.json --bib refs.bib [--online]`.
+5. `python cli.py lint-section main.tex --venue <ISSN or preset>` checks section count and order,
+   then each section (use `--section <name>` while drafting one section, or `--text --section
+   <name>` on a file that holds just that section):
+   - abstract: 150-250 words; problem, method, quantitative result, impact.
+   - introduction: motivation, technical gap, bulleted contribution list.
+   - related_work: thematic subsections, booktabs comparison table bounded to the column, last
+     paragraph states the gap. No "In 2019, X et al. proposed ..." chains.
+   - methodology: one notation per symbol, architecture figure discussed in a sentence,
+     implementation details.
+   - experimental_setup: datasets, baselines, hyperparameters, metrics (inside Methods for
+     Nature-family venues).
+   - results: benchmark against baselines, ablation study, narrative discussion of every float.
+   - discussion: mechanism, limitations, threats to validity.
+   - conclusion: synthesis that does not repeat the abstract; concrete future work.
+6. `python cli.py guard main.tex --results results_frozen.json --bib refs.bib [--online]`.
 
 ## 4. Build and submit
 
-1. `python cli.py check main.tex --results results_frozen.json --bib refs.bib --preset <p>` must
-   print `ALL GATES PASS` (it runs humanize-score, lint, guard and verify-build).
+1. `python cli.py check main.tex --results results_frozen.json --bib refs.bib --preset <p>
+   --venue <ISSN or preset>` must print `ALL GATES PASS` (it runs humanize-score, lint, the
+   section gate, guard and verify-build).
 2. `python cli.py package submission.json` produces declarations (CRediT, data and code
    availability, competing interests, funding, generative-AI disclosure), highlights (<= 85
    characters, no abbreviations), the 1328 x 531 graphical abstract, IEEE biographies, the cover
@@ -58,6 +79,10 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
 - `python cli.py harvest all --batches 2` streams open-access papers (nothing stored on disk).
 - `python cli.py daemon` runs idle-time stress tests, harvesting and incremental LoRA-DPO
   training of `Qwen/Qwen2.5-7B-Instruct` with rollback (`--once` for one cycle, `--stop` to end).
+  Each cycle includes one verified section pair per canonical section plus a wrong-order pair;
+  every pair is tagged with `section` and `section_count`, replay is stratified by section and
+  a candidate adapter that regresses on any section is rolled back.
+- `python cli.py train --retag` backfills section tags on pairs logged by older versions.
 
 ## Hard rules
 

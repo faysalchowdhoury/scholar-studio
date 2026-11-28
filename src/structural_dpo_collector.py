@@ -2,21 +2,27 @@
 
 Pairs are appended to ``data/feedback_logs/training_pairs.jsonl`` with sorted keys, one per
 line, deduplicated by content hash. ``continuous_trainer.py`` consumes the file.
+
+Every pair carries ``category`` plus ``section`` (one of ``abstract`` ... ``conclusion``) and
+``section_count`` (core sections of the manuscript it came from, ``null`` when unknown).
+``section_source`` says whether the section was given by the caller or inferred from the text.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from section_architecture import SECTIONS, canonical, classify_heading
 from studio_common import TRAINING_PAIRS, append_jsonl, read_jsonl
 
 CATEGORIES = ("stylometric", "caption_conciseness", "prose_callout", "table_margin",
-              "diagram_aesthetics")
+              "diagram_aesthetics", "section_structure")
 
 PROMPTS = {
     "stylometric": "Rewrite this scientific passage so it reads like an expert human author. "
@@ -27,6 +33,40 @@ PROMPTS = {
     "table_margin": "Restyle this table so it fits the column width without overflow.",
     "diagram_aesthetics": "Revise this diagram specification so it has no overlaps, no clipped "
                           "labels and no crossed connectors.",
+    "section_structure": "Restructure this manuscript section so it meets the journal's "
+                         "structural requirements for that section.",
+}
+SECTION_PROMPTS = {
+    "abstract": "Rewrite this abstract in 150-250 words covering the problem, the method, a "
+                "quantitative result and the practical impact.",
+    "introduction": "Revise this introduction so it states the motivation, the technical gap and "
+                    "ends with an explicit bulleted list of contributions.",
+    "related_work": "Reorganise this related-work section by theme (not author by author), add a "
+                    "margin-safe booktabs comparison table and close with the gap this paper "
+                    "fills.",
+    "methodology": "Revise this methodology so notation is consistent, the architecture figure is "
+                   "discussed and implementation details are given.",
+    "experimental_setup": "Revise this experimental setup so it names the datasets, baselines, "
+                          "hyperparameters and evaluation metrics.",
+    "results": "Revise these results so they benchmark against baselines, include an ablation "
+               "study and discuss every figure and table in the prose.",
+    "discussion": "Revise this discussion so it explains the mechanism behind the results, states "
+                  "the limitations and the threats to validity.",
+    "conclusion": "Rewrite this conclusion as a synthesis of the takeaways (not a copy of the "
+                  "abstract) with concrete future work.",
+}
+# where pairs of each category usually come from when the caller does not say
+CATEGORY_SECTION = {"caption_conciseness": "results", "prose_callout": "results",
+                    "table_margin": "results", "diagram_aesthetics": "methodology"}
+_SECTION_HINTS = {
+    "abstract": r"\\begin\{abstract\}|^abstract\b",
+    "introduction": r"\bcontributions? (?:of this|are)\b|\bin this paper\b",
+    "related_work": r"\bet al\.|\bprior work|\bexisting (?:methods|approaches)\b",
+    "methodology": r"\bwe (?:define|formulate|model)\b|\\begin\{equation|\bdenotes?\b",
+    "experimental_setup": r"\bbaselines?\b|\blearning rate\b|\bbatch size\b|\bdataset",
+    "results": r"\boutperform|\bablation|\bTable~|\bFigure~|\bFig\.",
+    "discussion": r"\blimitations?\b|\bthreats? to validity|\bbecause\b",
+    "conclusion": r"\bfuture work\b|\bin conclusion\b|\bwe (?:have )?(?:presented|showed)\b",
 }
 
 
@@ -37,6 +77,9 @@ class Pair:
     category: str
     source: str
     meta: dict
+    section: str = ""
+    section_count: int | None = None
+    section_source: str = "explicit"
 
     @property
     def digest(self) -> str:
@@ -46,8 +89,12 @@ class Pair:
         return h.hexdigest()[:16]
 
     def record(self) -> dict:
+        prompt = (SECTION_PROMPTS.get(self.section, PROMPTS[self.category])
+                  if self.category == "section_structure" else PROMPTS[self.category])
         return {"id": self.digest, "category": self.category, "source": self.source,
-                "prompt": PROMPTS[self.category], "rejected": self.rejected,
+                "section": self.section, "section_count": self.section_count,
+                "section_source": self.section_source, "prompt": prompt,
+                "rejected": self.rejected,
                 "chosen": self.chosen, "meta": self.meta,
                 "ts": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
@@ -56,15 +103,40 @@ def _known_ids(path: Path) -> set[str]:
     return {r.get("id", "") for r in read_jsonl(path)}
 
 
+def infer_section(category: str, text: str, meta: dict | None = None) -> str:
+    """Best guess of the manuscript section a pair belongs to."""
+    meta = meta or {}
+    if meta.get("section"):
+        return canonical(meta["section"])
+    head = re.search(r"\\section\*?\{([^}]*)\}|^#{1,2}\s+(.+)$", text, re.M)
+    if head:
+        b = classify_heading(head.group(1) or head.group(2))
+        if b:
+            return b[0]
+    if category in CATEGORY_SECTION:
+        return CATEGORY_SECTION[category]
+    scores = {s: len(re.findall(rx, text, re.I | re.M)) for s, rx in _SECTION_HINTS.items()}
+    best = max(scores, key=lambda s: scores[s])
+    return best if scores[best] else "methodology"
+
+
 def log_pair(rejected: str, chosen: str, category: str, source: str,
-             meta: dict | None = None, path: str | Path | None = None) -> dict | None:
+             meta: dict | None = None, path: str | Path | None = None,
+             section: str | None = None, section_count: int | None = None) -> dict | None:
     """Append one pair. Returns the record, or ``None`` if it was a no-op or a duplicate."""
     if category not in CATEGORIES:
         raise ValueError(f"unknown category {category!r}; expected one of {CATEGORIES}")
     if not rejected.strip() or not chosen.strip() or rejected.strip() == chosen.strip():
         return None
+    meta = dict(meta or {})
+    src = "explicit" if (section or meta.get("section")) else "inferred"
+    section = canonical(section) if section else infer_section(category, chosen, meta)
+    if section not in SECTIONS:
+        raise ValueError(f"unknown section {section!r}; expected one of {SECTIONS}")
+    if section_count is None:
+        section_count = meta.get("section_count")
     target = Path(path) if path else TRAINING_PAIRS
-    pair = Pair(rejected, chosen, category, source, meta or {})
+    pair = Pair(rejected, chosen, category, source, meta, section, section_count, src)
     if pair.digest in _known_ids(target):
         return None
     rec = pair.record()
@@ -72,12 +144,38 @@ def log_pair(rejected: str, chosen: str, category: str, source: str,
     return rec
 
 
+def ensure_tags(rec: dict) -> dict:
+    """Backfill ``section``/``section_count`` on records written before section tagging."""
+    if rec.get("section") not in SECTIONS:
+        rec["section"] = infer_section(rec.get("category", "stylometric"), rec.get("chosen", ""),
+                                       rec.get("meta"))
+        rec["section_source"] = "inferred"
+    rec.setdefault("section_count", (rec.get("meta") or {}).get("section_count"))
+    return rec
+
+
+def retag_file(path: str | Path | None = None) -> int:
+    """Rewrite the pairs file with section tags on every record; returns records changed."""
+    target = Path(path) if path else TRAINING_PAIRS
+    rows = read_jsonl(target)
+    changed = 0
+    for r in rows:
+        before = (r.get("section"), "section_count" in r)
+        ensure_tags(r)
+        changed += before != (r["section"], True)
+    if changed:
+        target.write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n"
+                                  for r in rows), encoding="utf-8")
+    return changed
+
+
 def stats(path: str | Path | None = None) -> dict:
-    rows = read_jsonl(Path(path) if path else TRAINING_PAIRS)
+    rows = [ensure_tags(r) for r in read_jsonl(Path(path) if path else TRAINING_PAIRS)]
     out: dict = {"total": len(rows)}
     for c in CATEGORIES:
         out[c] = sum(1 for r in rows if r.get("category") == c)
     out["synthetic"] = sum(1 for r in rows if r.get("meta", {}).get("synthetic"))
+    out["by_section"] = {s: sum(1 for r in rows if r["section"] == s) for s in SECTIONS}
     return out
 
 
@@ -90,6 +188,8 @@ def classify(rejected: str, chosen: str) -> str:
     both = rejected + "\n" + chosen
     if r"\caption" in both:
         return "caption_conciseness"
+    if re.search(r"\\section\*?\{|\\begin\{abstract\}", both):
+        return "section_structure"
     if re.search(r"\\begin\{(tabular|tabularx|table)|\\resizebox|\\toprule|&", both):
         return "table_margin"
     if re.search(r"\\(?:c|C|auto)?ref\{(?:fig|tab)", both) or re.search(r"\b(Figure|Table)~", both):

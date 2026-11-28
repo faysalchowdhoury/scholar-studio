@@ -1,6 +1,7 @@
 from studio_cli import build_parser, main
 
 COMMANDS = {"humanize", "render-fig", "render-table", "profile-journal", "lint", "verify-build",
+            "harvest-sections", "lint-section",
             "package", "harvest", "train", "daemon", "guard", "freeze", "critic", "presets",
             "collect-diff", "check"}
 

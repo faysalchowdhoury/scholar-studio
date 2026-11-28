@@ -82,6 +82,49 @@ def cmd_profile_journal(a) -> int:
     return 0
 
 
+def cmd_harvest_sections(a) -> int:
+    from global_journal_harvester import harvest_sections
+
+    rc = 0
+    for journal in a.journal:
+        try:
+            path, bp, cached = harvest_sections(journal, n=a.n, max_fulltext=a.max_fulltext,
+                                                allow_pdf=not a.no_pdf, s2orc=a.s2orc,
+                                                refresh=a.refresh, max_age_days=a.max_age_days,
+                                                learn=not a.no_train)
+        except LookupError as exc:
+            print(f"{journal}: error: {exc}", file=sys.stderr)
+            rc = 2
+            continue
+        if a.json:
+            print(json.dumps({"journal": journal, "path": str(path), "cached": cached,
+                              "blueprint": bp}, indent=2))
+            continue
+        cnt = bp["core_section_count"]
+        print(f"{journal}: {path}{' (cached)' if cached else ''}")
+        print(f"  source: {bp.get('source')}  papers: {bp.get('n_papers', 0)}  "
+              f"family: {bp.get('order_family')}")
+        print(f"  core sections: {cnt.get('median')} (target {cnt['target'][0]}-"
+              f"{cnt['target'][1]})")
+        print("  order: " + " > ".join(bp["order"]))
+        print("  word share: " + ", ".join(f"{k} {v:.0%}" for k, v in bp["word_share"].items()))
+    return rc
+
+
+def cmd_lint_section(a) -> int:
+    from manuscript_linter import lint_section, lint_sections_path
+
+    if a.text:
+        text = Path(a.manuscript).read_text(encoding="utf-8")
+        fmt = "tex" if a.manuscript.endswith(".tex") else "md"
+        if not a.section or a.section == "all":
+            print("error: --text needs --section NAME", file=sys.stderr)
+            return 2
+        return _emit(lint_section(a.section, text, fmt), a.json)
+    only = None if a.section in (None, "all") else a.section
+    return _emit(lint_sections_path(a.manuscript, a.venue, only), a.json)
+
+
 def cmd_lint(a) -> int:
     from manuscript_linter import fix_path, lint_path
 
@@ -159,6 +202,11 @@ def cmd_train(a) -> int:
     if a.rag_only:
         print(f"indexed {update_rag()} exemplars")
         return 0
+    if a.retag:
+        from structural_dpo_collector import retag_file
+
+        print(f"retagged {retag_file()} pairs with section / section_count")
+        return 0
     res = train(a.base_model, a.min_new, a.epochs, a.dry_run)
     print(json.dumps(res, indent=2, default=str))
     return 0
@@ -195,6 +243,10 @@ def cmd_check(a) -> int:
     tex = Path(a.tex)
     text = tex.read_text(encoding="utf-8")
     gates = [humanize_text(text, "tex", log=False).gate, lint_path(tex).gate]
+    if a.venue:
+        from manuscript_linter import lint_sections_path
+
+        gates.append(lint_sections_path(tex, a.venue))
     if a.results or a.bib:
         gates.append(guard(tex, a.results, a.bib))
     if not a.no_build:
@@ -300,6 +352,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--status", action="store_true")
     s.add_argument("--rag-only", action="store_true")
+    s.add_argument("--retag", action="store_true", help="backfill section tags on old pairs")
 
     s = add("daemon", cmd_daemon, "24/7 idle-time stress-test + harvest + train loop")
     s.add_argument("--once", action="store_true")
@@ -317,7 +370,29 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--results")
     s.add_argument("--bib")
     s.add_argument("--preset")
+    s.add_argument("--venue", help="also run the section gate against this venue/ISSN blueprint")
     s.add_argument("--no-build", action="store_true")
+
+    s = add("harvest-sections", cmd_harvest_sections, "crawl OA full texts section by section "
+            "into a cached journal section blueprint (+ section DPO pairs)")
+    s.add_argument("journal", nargs="+", help="ISSN(s) or journal name(s)")
+    s.add_argument("-n", type=int, default=50, help="top-cited recent works to consider")
+    s.add_argument("--max-fulltext", type=int, default=50)
+    s.add_argument("--no-pdf", action="store_true", help="JATS/S2ORC only, skip OA PDFs")
+    s.add_argument("--s2orc", help="S2ORC records: local .jsonl(.gz) or shard URL")
+    s.add_argument("--refresh", action="store_true", help="ignore the cached blueprint")
+    s.add_argument("--max-age-days", type=int, default=30)
+    s.add_argument("--no-train", action="store_true", help="do not log section DPO pairs")
+
+    s = add("lint-section", cmd_lint_section, "section count/order gate and per-section "
+            "structural checks against a venue blueprint")
+    s.add_argument("manuscript", help=".tex, .md or .docx (or a single section with --text)")
+    s.add_argument("--section", default="all",
+                   choices=["all", "abstract", "introduction", "related_work", "methodology",
+                            "experimental_setup", "results", "discussion", "conclusion"])
+    s.add_argument("--venue", default="ieee", help="ISSN, preset (ieee, elsevier, nature, ...) "
+                   "or family (ieee_elsevier, nature, imrad)")
+    s.add_argument("--text", action="store_true", help="the file holds only one section's text")
     return p
 
 

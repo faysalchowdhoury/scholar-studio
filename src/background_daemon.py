@@ -5,8 +5,17 @@ Each cycle (default every 10 min):
 1. **Synthetic stress tests** (only when the machine is idle): generate and repair bloated
    captions, over-wide tables, orphan/parenthetical floats, crowded diagrams and AI-styled
    paragraphs. Every repair goes through the real gates, which log (rejected, chosen) pairs.
+   **Section stress tests** (``section_stress.py``) then run one cycle per canonical section:
+   wrong section order for the venue, abstract without a quantitative result, introduction
+   without bulleted contributions, related work written as a chronological author list,
+   inconsistent notation in the methodology, setup without baselines, results without
+   ablations, discussion without limitations and a conclusion that copies the abstract. Each
+   pair is tagged with ``section`` and ``section_count`` and logged only when the section gate
+   confirms the fault.
 2. **Manual edits**: ``git diff`` of watched manuscript repositories since the last seen commit.
-3. **Streaming curriculum** every ``harvest_every`` cycles (network; failures are tolerated).
+3. **Streaming curriculum** every ``harvest_every`` cycles (network; failures are tolerated),
+   plus a section-blueprint refresh of every ISSN in ``section_journals`` (cached for 30 days;
+   real sections that pass the gate become section pairs).
 4. **Training** when enough new pairs exist: ``continuous_trainer.train`` (LoRA-DPO with
    rollback; prepares data only when no GPU is present) and a RAG refresh.
 
@@ -35,6 +44,7 @@ DEFAULT_CONFIG = {
     "interval_s": 600, "idle_minutes": 5, "cpu_idle_pct": 35, "stress_per_cycle": 3,
     "harvest_every": 6, "curriculum_batch": 20, "train_every_cycles": 36, "min_new_pairs": 64,
     "watched_repos": [], "render_dir": str(DATA / "daemon_scratch"), "verify_tables": False,
+    "section_stress_per_cycle": 1, "section_journals": [],
 }
 log = logging.getLogger("scholar-studio.daemon")
 
@@ -195,6 +205,33 @@ def run_stress(cfg: dict, rng: random.Random) -> dict:
     return out
 
 
+def run_section_stress(cfg: dict, rng: random.Random) -> dict:
+    """One verified (rejected, chosen) pair per canonical section plus one order pair."""
+    from section_stress import run_section_stress as one_round
+
+    out: dict = {}
+    for _ in range(cfg.get("section_stress_per_cycle", 1)):
+        try:
+            for k, v in one_round(rng).items():
+                out[k] = out.get(k, 0) + v
+        except Exception as exc:  # noqa: BLE001
+            log.exception("section stress failed: %s", exc)
+    return out
+
+
+def refresh_blueprints(cfg: dict) -> dict:
+    from global_journal_harvester import harvest_sections
+
+    out = {}
+    for issn in cfg.get("section_journals", []):
+        try:
+            _, bp, cached = harvest_sections(issn, n=25, max_fulltext=15, allow_pdf=False)
+            out[issn] = "cached" if cached else f"refreshed ({bp.get('source')})"
+        except Exception as exc:  # noqa: BLE001
+            out[issn] = f"skipped: {exc}"
+    return out
+
+
 # ------------------------------------------------------------------------- git edits
 
 def collect_manual_edits(cfg: dict, state: dict) -> int:
@@ -220,6 +257,7 @@ def cycle(cfg: dict, state: dict, rng: random.Random, force_idle: bool = False) 
     rec: dict = {"cycle": state.get("cycles", 0) + 1, "t": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if force_idle or is_idle(cfg):
         rec["stress"] = run_stress(cfg, rng)
+        rec["section_stress"] = run_section_stress(cfg, rng)
     rec["manual_pairs"] = collect_manual_edits(cfg, state)
     if rec["cycle"] % cfg["harvest_every"] == 0:
         try:
@@ -228,6 +266,8 @@ def cycle(cfg: dict, state: dict, rng: random.Random, force_idle: bool = False) 
             rec["curriculum"] = stream_curriculum(1, cfg["curriculum_batch"])
         except Exception as exc:  # noqa: BLE001
             rec["curriculum"] = f"skipped: {exc}"
+        if cfg.get("section_journals"):
+            rec["blueprints"] = refresh_blueprints(cfg)
     if rec["cycle"] % cfg["train_every_cycles"] == 0:
         from continuous_trainer import train
 

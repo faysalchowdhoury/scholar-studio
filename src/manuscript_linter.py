@@ -530,3 +530,523 @@ def fix_path(path: str | Path, out: str | Path | None = None, log: bool = True) 
     new, notes = fix_tex_text(p.read_text(encoding="utf-8", errors="replace"), log)
     Path(out or p).write_text(new, encoding="utf-8")
     return notes
+
+
+# ===================================================================== section structure
+#
+# Section-count / section-order gate and one structural check per canonical section. Every
+# check works on LaTeX (raw text plus a plain-text rendering) and on markdown-like text, which is
+# what .docx manuscripts and harvested JATS/S2ORC sections are converted to.
+
+ABSTRACT_WORDS = (150, 250)
+_CUES = {
+    "problem": r"\b(?:challeng\w*|problems?|difficult\w*|lack\w*|limited|limitations?|remains?|"
+               r"however|costly|unreliable|fail\w*|gaps?|bottlenecks?|vulnerab\w*|hard to|unclear|"
+               r"issues?|risks?|threats?|struggle\w*)\b",
+    "method": r"\b(?:we (?:propose|present|develop|introduce|design|build|formulate|devise|train|"
+              r"combine|describe)|this (?:paper|study|work|article) (?:proposes|presents|develops|"
+              r"introduces|describes)|our (?:method|approach|framework|model|system|pipeline)|"
+              r"(?:is|are) proposed)\b",
+    "impact": r"\b(?:enabl\w*|implications?|practical\w*|deploy\w*|supports?|benefit\w*|"
+              r"can (?:be used|help|inform|guide|serve)|applicab\w*|impact\w*|real-world|"
+              r"operators?|practitioners?|decisions?|policy|scales? to|useful|safer|"
+              r"cost-effective|in practice)\b",
+    "result": r"\b(?:achiev\w*|improv\w*|reduc\w*|increas\w*|outperform\w*|lower\w*|higher|"
+              r"reach\w*|gains?|accuracy|error|F1|faster|speed-?up|cuts?)\b",
+    "motivation": r"\b(?:increasing\w*|growing|critical|important|essential|widely|safety|costs?|"
+                  r"demand\w*|rel(?:y|ies) on|central|key (?:role|component)|millions?|billions?|"
+                  r"every year|annually|need for|crucial|vital|ubiquitous|common)\b",
+    "gap": r"\b(?:however|remains? (?:open|unclear|unexplored|unaddressed|difficult|limited)|"
+           r"lack\w*|limited|few (?:studies|works|methods)|no (?:prior|existing|previous)|"
+           r"not yet|gaps?|fail\w* to|cannot|unclear|unexplored|overlook\w*|ignore\w*)\b",
+    "taxonomy": r"\b(?:(?:we|this section) (?:group|organi[sz]e|categori[sz]e|classif(?:y|ies)|"
+                r"divide)|(?:two|three|four|five|several) (?:lines|streams|families|categories|"
+                r"groups|threads|classes) of (?:work|research|studies|methods|approaches)|"
+                r"taxonomy)\b",
+    "bridge": r"\b(?:however|unlike|in contrast|none of (?:these|the)|no (?:prior|existing|"
+              r"previous)|remains? (?:open|unexplored|unaddressed|unclear)|gaps?|we (?:address|"
+              r"fill|close)|this (?:work|paper|study) (?:differs|addresses|fills|extends|"
+              r"complements|closes))\b",
+    "architecture": r"\b(?:architecture|overview|pipeline|framework|workflow|schematic|block "
+                    r"diagram|modules?|components?|stages?)\b",
+    "implementation": r"\b(?:implemented (?:in|with|using)|pytorch|tensorflow|jax|scikit-learn|"
+                      r"matlab|python|gpus?|cpus?|nvidia|rtx|a100|v100|hardware|source code|code "
+                      r"(?:is|will be) (?:publicly )?available|github|adam|sgd|optimi[sz]er|"
+                      r"learning rate|batch size|epochs?|training (?:took|time)|inference time)\b",
+    "dataset": r"\b(?:datasets?|data ?sets?|corpus|corpora|benchmarks?|collected|records|samples|"
+               r"recordings|traces|logs)\b",
+    "baseline": r"\b(?:baselines?|compar(?:e|ed|ing) (?:against|with|to)|state-of-the-art|"
+                r"competing (?:methods|models)|reference (?:methods|models))\b",
+    "hyper": r"\b(?:learning rate|batch size|epochs?|hyper-?parameters?|dropout|weight decay|"
+             r"optimi[sz]er|momentum|regulari[sz]ation|grid search|tuned|kernel size|hidden "
+             r"(?:units|size|dimension)|number of (?:layers|trees|estimators|neighbou?rs|heads)|"
+             r"window (?:size|length)|thresholds? (?:of|was|is|set))\b|\\(?:alpha|beta|lambda|"
+             r"gamma|eta)\s*=",
+    "metric": r"\b(?:metrics?|accuracy|F1|F-?score|precision|recall|RMSE|MAE|MAPE|AUC|ROC|mAP|"
+              r"IoU|BLEU|latency|throughput|error rate|R\^?2|mean (?:absolute|squared)|false "
+              r"(?:alarm|positive) rate|detection rate|success rate)\b",
+    "benchmark": r"\b(?:outperform\w*|compared (?:with|to)|versus|vs\.?|than (?:the )?(?:baselines?|"
+                 r"best|competing)|baselines?|state-of-the-art|benchmark\w*)\b",
+    "ablation": r"\b(?:ablat\w*|without (?:the|its|our)|w/o|removing (?:the|each)|removes? (?:the|"
+                r"each)|component (?:analysis|contribution)|contribution of each|sensitivity "
+                r"analysis)\b",
+    "mechanism": r"\b(?:because|due to|explain\w*|mechanisms?|attribut\w* to|driven by|stems? "
+                 r"from|caus\w*|leads? to|this (?:suggests|indicates|implies))\b",
+    "limitation": r"\b(?:limitations?|shortcomings?|caveats?|limited (?:to|by)|does not "
+                  r"(?:capture|account|generali[sz]e|handle|model)|we did not)\b",
+    "threats": r"\b(?:threats? to (?:the )?validity|(?:internal|external|construct|conclusion) "
+               r"validity|generali[sz]\w*|confound\w*|(?:selection|sampling) bias|biase?s?|"
+               r"representativeness|may not (?:hold|transfer|generali[sz]e))\b",
+    "future": r"\b(?:future (?:work|research|studies|versions?)|in the future|next step|"
+              r"we (?:plan|intend) to|"
+              r"will (?:extend|investigate|explore|evaluate|integrate|deploy|release|study)|"
+              r"remains? to be|further work)\b",
+}
+CUE = {k: re.compile(v, re.I) for k, v in _CUES.items()}
+_LAUNDRY = re.compile(r"^(?:in (?:19|20)\d\d\b|[A-Z][a-z]+ et al\.|[A-Z][a-z]+ and [A-Z][a-z]+ "
+                      r"\[|in \[\d+\]|the authors (?:of|in) \[|refs?\.? \[|\[\d+(?:[,-]\s?\d+)*\] "
+                      r"(?:propos|present|develop|introduc|stud|us|appl|extend|show))", re.I)
+_VAGUE_FUTURE = re.compile(r"^(?:in (?:the )?future,? )?(?:we will|future work (?:will|could|may))"
+                           r" (?:further )?(?:improve|explore|study|investigate) (?:the |this |"
+                           r"our )?(?:method|model|approach|performance|other|more)\b", re.I)
+
+
+def tex_to_plain(tex: str) -> str:
+    """Readable plain text of a LaTeX fragment; floats dropped, lists become '- ' lines."""
+    t = strip_comments(tex)
+    t = re.sub(r"\\begin\{(figure|table|sidewaystable|sidewaysfigure)(\*?)\}.*?\\end\{\1\2\}", " ",
+               t, flags=re.S)
+    t = re.sub(r"\\(?:citet|citeauthor)\*?(?:\[[^\]]*\])*\{[^}]*\}", "Smith et al. [1]", t)
+    t = re.sub(r"~?\\(?:cite\w*)\*?(?:\[[^\]]*\])*\{[^}]*\}", " [1]", t)
+    t = re.sub(r"\\(?:c|C|auto|eq|v)?ref\*?\{[^}]*\}", "1", t)
+    t = re.sub(r"\\label\{[^}]*\}", "", t)
+    t = re.sub(r"\\begin\{(equation|align|gather|multline)(\*?)\}.*?\\end\{\1\2\}", " X ", t,
+               flags=re.S)
+    t = re.sub(r"\$\$.*?\$\$|\\\[.*?\\\]", " X ", t, flags=re.S)
+    t = re.sub(r"\$[^$]*\$", "X", t)
+    t = re.sub(r"\\item\s*(?:\[[^\]]*\])?", "\n- ", t)
+    t = re.sub(r"\\(?:sub)*section\*?\{([^}]*)\}", r"\n### \1\n", t)
+    t = re.sub(r"\\paragraph\*?\{([^}]*)\}", r"\n### \1\n", t)
+    t = re.sub(r"\\begin\{[^}]*\}(?:\{[^}]*\}|\[[^\]]*\])*|\\end\{[^}]*\}", "\n", t)
+    t = t.replace("\\%", "%").replace("~", " ")
+    t = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", "", t)
+    t = re.sub(r"[{}]", "", t)
+    t = re.sub(r"[ \t]+", " ", t)
+    return re.sub(r"\n\s*\n(?:\s*\n)+", "\n\n", t).strip()
+
+
+def plain_of(text: str, fmt: str) -> str:
+    return tex_to_plain(text) if fmt == "tex" else text
+
+
+def sentences(plain: str) -> list[str]:
+    plain = re.sub(r"\b(Fig|Figs|Eq|Eqs|Tab|Ref|Refs|e\.g|i\.e|vs|et al|approx|cf)\.", r"\1<DOT>",
+                   plain)
+    out = []
+    for para in re.split(r"\n\s*\n", plain):
+        lines = [ln.strip() for ln in para.splitlines() if not ln.lstrip().startswith("#")]
+        for ln in lines:
+            for s in SENT_SPLIT.split(ln):
+                s = s.replace("<DOT>", ".").strip().lstrip("-*\u2022 ").strip()
+                if len(s.split()) >= 3:
+                    out.append(s)
+    return out
+
+
+def words_of(plain: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9]+(?:[.'\-][A-Za-z0-9]+)*",
+                          re.sub(r"(?m)^#+\s.*$", "", plain)))
+
+
+def _has(key: str, *texts: str) -> bool:
+    return any(CUE[key].search(t) for t in texts if t)
+
+
+def _bullets(text: str, fmt: str) -> int:
+    if fmt == "tex":
+        best = 0
+        for m in re.finditer(r"\\begin\{(itemize|enumerate|description)\}(.*?)\\end\{\1\}", text,
+                             re.S):
+            best = max(best, len(re.findall(r"\\item\b", m.group(2))))
+        return best
+    return len(re.findall(r"(?m)^\s*(?:[-*\u2022]|\d+[.)]|\(\d+\)|\([a-z]\))\s+\S", text))
+
+
+def _issue(sev: str, rule: str, msg: str, section: str, line: int = 0, fix: str = "") -> Issue:
+    return Issue(sev, rule, msg, line, section, fix)
+
+
+def check_abstract(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    n = words_of(plain)
+    out = []
+    lo, hi = ctx.get("abstract_words", ABSTRACT_WORDS)
+    if not lo <= n <= hi:
+        out.append(_issue("HIGH", "abstract-length", f"{n} words (target {lo}-{hi})", "abstract",
+                          fix="Cut background sentences or add the missing result/impact."))
+    sents = sentences(plain)
+    moves = {"problem": _has("problem", plain),
+             "method": _has("method", plain),
+             "quantitative result": any(re.search(r"\d", s) and CUE["result"].search(s)
+                                        for s in sents),
+             "impact": _has("impact", plain)}
+    fixes = {"problem": "State the problem or gap in one sentence.",
+             "method": "Say what you propose (We propose/present ...).",
+             "quantitative result": "Report the headline number with its metric and baseline.",
+             "impact": "Close with what the result enables in practice."}
+    for move, ok in moves.items():
+        if not ok:
+            out.append(_issue("HIGH", "abstract-move", f"no {move} sentence", "abstract",
+                              fix=fixes[move]))
+    return out
+
+
+def check_introduction(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    if not _has("motivation", plain):
+        out.append(_issue("HIGH", "intro-motivation", "no motivation (why the problem matters)",
+                          "introduction"))
+    if not _has("gap", plain):
+        out.append(_issue("HIGH", "intro-gap", "no technical gap (what prior work cannot do)",
+                          "introduction", fix="Add a 'However, ...' sentence naming the gap."))
+    n = _bullets(text, fmt)
+    if n < 2:
+        out.append(_issue("HIGH", "intro-contributions", "no bulleted contribution list",
+                          "introduction", fix="End with 'The contributions of this paper are:' and "
+                          "an itemize list of 3-4 concrete contributions."))
+    elif not re.search(r"\bcontribution", plain, re.I):
+        out.append(_issue("MEDIUM", "intro-contribution-lead", "list present but never introduced "
+                          "as the paper's contributions", "introduction"))
+    return out
+
+
+def _table_ok(body: str) -> tuple[bool, str]:
+    if "\\toprule" not in body or "\\bottomrule" not in body:
+        return False, "no booktabs rules (\\toprule/\\midrule/\\bottomrule)"
+    if "\\hline" in body or re.search(r"\\begin\{tabular\w*\}(?:\{[^}]*\})?\{[^}]*\|", body):
+        return False, "vertical rules or \\hline (not booktabs style)"
+    if not (re.search(r"\\begin\{tabularx\}", body) or re.search(
+            r"\\resizebox\{\\(?:columnwidth|linewidth|textwidth)\}", body) or
+            re.search(r"max width", body)):
+        return False, "not width-bounded (use tabularx or \\resizebox{\\columnwidth}{!})"
+    return True, ""
+
+
+def check_related_work(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    sents = sentences(plain)
+    heads = (len(re.findall(r"\\(?:sub)+section\*?\{|\\paragraph\*?\{", text)) if fmt == "tex"
+             else len(re.findall(r"(?m)^#{3,}\s+\S|^\*\*[^*]{3,60}\*\*", text)))
+    if heads < 2 and not _has("taxonomy", plain):
+        out.append(_issue("HIGH", "related-work-taxonomy", "no thematic taxonomy (fewer than two "
+                          "themed subsections and no grouping sentence)", "related_work",
+                          fix="Group prior work into 2-4 themes, one \\paragraph{} each."))
+    if len(sents) >= 4:
+        laundry = sum(bool(_LAUNDRY.match(s)) for s in sents)
+        years = re.findall(r"(?:^|[.] )In ((?:19|20)\d\d)\b", " ".join(sents))
+        chrono = len(years) >= 3 and years == sorted(years)
+        if laundry / len(sents) >= 0.35 or chrono:
+            out.append(_issue("HIGH", "related-work-laundry-list", f"{laundry}/{len(sents)} "
+                              "sentences open with an author or reference (chronological "
+                              "summary)", "related_work", fix="Lead each sentence with the idea, "
+                              "then cite: 'Graph models capture X [3,5], but ...'."))
+    if fmt == "tex":
+        tabs = [f for f in find_floats(text) if f.kind == "table"]
+        refs = {k.strip() for m in REF_RE.finditer(text) for k in m.group(1).split(",")}
+        local = {lab for t in tabs for lab in t.labels}
+        tabs += [f for f in ctx.get("floats", []) if f.kind == "table" and set(f.labels) & refs
+                 and not set(f.labels) & local]
+        if not tabs:
+            out.append(_issue("HIGH", "related-work-table", "no comparison table of prior work",
+                              "related_work", fix="Add a booktabs table: rows = works, columns = "
+                              "the capabilities your gap is about."))
+        elif not any(_table_ok(t.body)[0] for t in tabs):
+            out.append(_issue("HIGH", "related-work-table-style", _table_ok(tabs[0].body)[1],
+                              "related_work", tabs[0].line))
+    elif not re.search(r"\btable\b", plain, re.I) and not re.search(r"(?m)^\|", text) and \
+            "[docx-table]" not in text:
+        out.append(_issue("MEDIUM", "related-work-table", "no comparison table of prior work",
+                          "related_work"))
+    paras = [p for p in re.split(r"\n\s*\n", plain) if words_of(p) >= 15]
+    tail = " ".join(sentences(paras[-1] if paras else plain)[-3:])
+    if not _has("bridge", tail):
+        out.append(_issue("HIGH", "related-work-gap-bridge", "the section does not end by "
+                          "stating the gap this paper fills", "related_work",
+                          fix="Close with 'None of these ... ; this paper ...'."))
+    return out
+
+
+_VEC = re.compile(r"\\(mathbf|boldsymbol|bm|vec|mathbfit)\{\\?([A-Za-z]+)\}")
+_DEF = re.compile(r"(?:let|where|and)\s+\$([^$]{1,30})\$\s+(?:denotes?|be|is|represents?)\s+"
+                  r"(?:the\s+|an?\s+)?([a-z][a-z\- ]{2,40})", re.I)
+
+
+def check_methodology(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    if fmt == "tex":
+        styles: dict[str, set[str]] = {}
+        for m in _VEC.finditer(text):
+            styles.setdefault(m.group(2), set()).add(m.group(1))
+        mixed = sorted(s for s, v in styles.items() if len(v) > 1)
+        if mixed:
+            out.append(_issue("HIGH", "notation-inconsistent", "symbol(s) "
+                              f"{', '.join(mixed)} typeset with different vector styles",
+                              "methodology", fix="Pick one style (e.g. \\mathbf) for vectors."))
+        meaning: dict[str, str] = {}
+        for m in _DEF.finditer(text):
+            sym = m.group(1).replace(" ", "")
+            head = " ".join(m.group(2).lower().split()[:2])
+            if sym in meaning and meaning[sym].split()[0] != head.split()[0]:
+                out.append(_issue("HIGH", "notation-redefined", f"${sym}$ is defined as "
+                                  f"'{meaning[sym]}' and later as '{head}'", "methodology"))
+            meaning.setdefault(sym, head)
+        has_eq = bool(re.search(r"\\begin\{(?:equation|align)|\$[^$]*[=_^\\][^$]*\$", text))
+        if has_eq and not re.search(r"\b(?:where|denotes?|let|represents?|is the|are the)\b",
+                                    plain, re.I):
+            out.append(_issue("MEDIUM", "notation-undefined", "equations without symbol "
+                              "definitions ('where X denotes ...')", "methodology"))
+    fig_sent = [s for s in sentences(plain) if re.search(r"\bFig(?:ure)?s?\.?\s*\d", s)]
+    if fmt == "tex":
+        local = find_floats(text)
+        fig_labels = {lab for f in ctx.get("floats", []) + local if f.kind == "figure"
+                      for lab in f.labels}
+        prose = _blank_floats(text, local)
+        for m in REF_RE.finditer(prose):
+            keys = {k.strip() for k in m.group(1).split(",")}
+            if keys & fig_labels or any(k.startswith("fig") for k in keys):
+                s, s0 = _sentence_at(prose, m.start())
+                if not _parenthetical(s, m.start() - s0):
+                    fig_sent.append(tex_to_plain(s))
+    if not any(CUE["architecture"].search(s) for s in fig_sent):
+        out.append(_issue("HIGH", "architecture-diagram", "no sentence discusses an architecture "
+                          "or pipeline figure", "methodology", fix="Introduce the overview "
+                          "figure: 'Figure~\\ref{fig:arch} shows the pipeline; ...'."))
+    if not _has("implementation", plain, text):
+        sev = "MEDIUM" if _has("implementation", ctx.get("experimental_setup", "")) else "HIGH"
+        out.append(_issue(sev, "implementation-details", "no implementation details (software, "
+                          "hardware, training settings or code availability)", "methodology"))
+    if ctx.get("setup_in_methods"):
+        out += [Issue(i.severity, i.rule, i.message, i.line, "methodology", i.suggestion)
+                for i in check_experimental_setup(text, fmt, ctx)]
+    return out
+
+
+def check_experimental_setup(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    for key, rule, what in (("dataset", "setup-datasets", "datasets"),
+                            ("baseline", "setup-baselines", "baselines"),
+                            ("hyper", "setup-hyperparameters", "hyperparameters"),
+                            ("metric", "setup-metrics", "evaluation metrics")):
+        if not _has(key, plain, text):
+            out.append(_issue("HIGH", rule, f"no {what} described", "experimental_setup"))
+    return out
+
+
+def _float_narratives(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    out = []
+    if fmt == "tex":
+        local = find_floats(text)
+        prose = _blank_floats(text, local)
+        cited: dict[str, list[int]] = {}
+        for m in REF_RE.finditer(prose):
+            for k in m.group(1).split(","):
+                cited.setdefault(k.strip(), []).append(m.start())
+        known = {lab: f for f in ctx.get("floats", []) + local for lab in f.labels}
+        targets = {f.name: f for f in local}
+        targets.update({known[k].name: known[k] for k in cited if k in known})
+        for name, f in targets.items():
+            offs = sorted(o for lab in f.labels for o in cited.get(lab, []))
+            if not offs:
+                out.append(_issue("HIGH", "results-float-undiscussed", f"{f.kind} {name} sits in "
+                                  "Results but no sentence there discusses it", "results", f.line))
+                continue
+            sents, narrative = {}, False
+            for o in offs:
+                s, s0 = _sentence_at(prose, o)
+                for part in _discussion(prose, s0, s):
+                    sents[" ".join(part.split())] = part
+                narrative |= not _parenthetical(s, o - s0)
+            words = sum(len(latex_to_words(s)) for s in sents.values())
+            if not narrative or words < MIN_DISCUSSION_WORDS:
+                what = "no narrative sentence" if not narrative else f"{words} words"
+                out.append(_issue("HIGH", "results-float-undiscussed", f"{f.kind} {name}: {what} "
+                                  "of discussion in Results", "results", f.line,
+                                  "Say what the float shows and why, in a sentence whose subject "
+                                  "is the float."))
+    else:
+        mentions: dict[tuple[str, str], list[bool]] = {}
+        for s in sentences(text):
+            for mm in MENTION_RE.finditer(s):
+                key = (_kind(mm.group(1)), mm.group(2))
+                mentions.setdefault(key, []).append(not _parenthetical(s, mm.start()))
+        for (kind, num), flags in mentions.items():
+            if not any(flags):
+                out.append(_issue("HIGH", "results-float-undiscussed", f"{kind} {num} only cited "
+                                  "in parentheses", "results"))
+    return out
+
+
+def check_results(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    if not _has("benchmark", plain):
+        out.append(_issue("HIGH", "results-benchmark", "no benchmark comparison against baselines",
+                          "results"))
+    if not _has("ablation", plain):
+        out.append(_issue("HIGH", "results-ablation", "no ablation study", "results",
+                          fix="Remove each component in turn and report the change."))
+    if not re.search(r"\\(?:c|C|auto)?ref\{|\b(?:Fig(?:ure)?s?\.?|Tables?)\s*\d", text):
+        out.append(_issue("HIGH", "results-no-evidence", "Results cite no figure or table",
+                          "results"))
+    return out + _float_narratives(text, fmt, ctx)
+
+
+def check_discussion(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    for key, rule, what in (("mechanism", "discussion-mechanism", "mechanistic interpretation "
+                             "(why the results occur)"),
+                            ("limitation", "discussion-limitations", "explicit limitations"),
+                            ("threats", "discussion-threats", "threats to validity "
+                             "(generalisation, bias, confounds)")):
+        if not _has(key, plain):
+            out.append(_issue("HIGH", rule, f"no {what}", "discussion"))
+    return out
+
+
+def _shingles(plain: str, n: int = 6) -> set[tuple[str, ...]]:
+    w = re.findall(r"[a-z0-9]+", plain.lower())
+    return {tuple(w[i:i + n]) for i in range(max(0, len(w) - n + 1))}
+
+
+def copy_overlap(a: str, b: str) -> float:
+    """Share of ``a``'s 6-gram shingles that also occur in ``b``."""
+    sa, sb = _shingles(a), _shingles(b)
+    return len(sa & sb) / len(sa) if sa else 0.0
+
+
+def check_conclusion(text: str, fmt: str, ctx: dict) -> list[Issue]:
+    plain = plain_of(text, fmt)
+    out = []
+    abstract = ctx.get("abstract", "")
+    if abstract:
+        ov = copy_overlap(plain, plain_of(abstract, fmt))
+        if ov >= 0.25:
+            out.append(_issue("HIGH", "conclusion-copies-abstract", f"{ov:.0%} of the conclusion's "
+                              "6-word phrases repeat the abstract", "conclusion",
+                              fix="Synthesise what the results mean together; do not restate."))
+    fut = [s for s in sentences(plain) if CUE["future"].search(s)]
+    if not fut:
+        out.append(_issue("HIGH", "conclusion-future-work", "no future work", "conclusion",
+                          fix="Name the next concrete step (data, setting or method)."))
+    elif all(_VAGUE_FUTURE.search(s) or len(s.split()) < 10 for s in fut):
+        out.append(_issue("MEDIUM", "conclusion-vague-future", "future work is generic",
+                          "conclusion", fix="Say which extension, on what data, and why."))
+    if words_of(plain) < 60:
+        out.append(_issue("MEDIUM", "conclusion-thin", f"{words_of(plain)} words; no synthesis of "
+                          "takeaways", "conclusion"))
+    return out
+
+
+SECTION_CHECKS = {"abstract": check_abstract, "introduction": check_introduction,
+                  "related_work": check_related_work, "methodology": check_methodology,
+                  "experimental_setup": check_experimental_setup, "results": check_results,
+                  "discussion": check_discussion, "conclusion": check_conclusion}
+
+
+def lint_section(section: str, text: str, fmt: str = "tex", ctx: dict | None = None) -> GateResult:
+    """Structural gate for one section's text (no heading needed)."""
+    from section_architecture import canonical
+
+    section = canonical(section)
+    if section not in SECTION_CHECKS:
+        raise KeyError(f"unknown section {section!r}; choose from {sorted(SECTION_CHECKS)}")
+    gate = GateResult(f"section:{section}", metrics={"words": words_of(plain_of(text, fmt))})
+    gate.issues += SECTION_CHECKS[section](text, fmt, ctx or {})
+    return gate
+
+
+def lint_structure(segments: list, venue: str | None = "ieee", only: str | None = None,
+                   full_text: str = "") -> GateResult:
+    """Section-count + order gate against the venue blueprint, then every per-section check."""
+    from section_architecture import bucket_sequence, canonical, load_blueprint, merge_buckets
+
+    bp = load_blueprint(venue)
+    order = [canonical(s) for s in bp["order"]]
+    fmt = "tex" if not segments or segments[0].fmt == "tex" else "md"
+    seq = bucket_sequence(segments)
+    texts = merge_buckets(segments)
+    lo, hi = bp["core_section_count"]["target"]
+    gate = GateResult("section_structure", metrics={
+        "venue": venue, "blueprint": bp.get("source", ""), "sections": len(seq),
+        "target_count": f"{lo}-{hi}", "order": " > ".join(seq)})
+    if only is None:
+        if not lo <= len(seq) <= hi:
+            gate.issues.append(Issue("HIGH", "section-count", f"{len(seq)} core sections "
+                                     f"({', '.join(seq) or 'none'}); {venue} expects {lo}-{hi}",
+                                     suggestion="expected: " + " > ".join(order)))
+        for s in order:
+            if s not in seq and bp.get("frequency", {}).get(s, 1.0) >= 0.8:
+                gate.issues.append(Issue("HIGH", "section-missing", f"no {s} section", target=s))
+        ranked = [s for s in seq if s in order]
+        for a, b in zip(ranked, ranked[1:]):
+            if order.index(a) > order.index(b):
+                seg = next(x for x in segments if b in x.buckets)
+                gate.issues.append(Issue("HIGH", "section-order", f"{b} comes after {a}; {venue} "
+                                         f"order is {' > '.join(order)}", seg.line, b))
+        for s in seq:
+            if s not in order:
+                seg = next(x for x in segments if s in x.buckets)
+                gate.issues.append(Issue("MEDIUM", "section-not-in-venue", f"{s} is not a core "
+                                         f"section of {venue}", seg.line, s))
+        unknown = [x.title for x in segments if not x.buckets and x.title]
+        if unknown:
+            gate.issues.append(Issue("LOW", "unmapped-heading", "headings not mapped to a core "
+                                     f"section: {unknown}"))
+        counts = {s: words_of(plain_of(texts[s], fmt)) for s in seq}
+        total = sum(counts.values()) or 1
+        shares = {s: round(n / total, 3) for s, n in counts.items()}
+        gate.metrics["word_share"] = shares
+        for s, share in shares.items():
+            target = bp.get("word_share", {}).get(s)
+            rng = bp.get("word_share_range", {}).get(s)
+            if not target:
+                continue
+            lo_s, hi_s = rng if rng else (target * 0.5, target * 2.0)
+            if not lo_s <= share <= hi_s:
+                gate.issues.append(Issue("MEDIUM", "section-word-share", f"{s} is {share:.0%} of "
+                                         f"the text; {venue} target {target:.0%} "
+                                         f"({lo_s:.0%}-{hi_s:.0%})", target=s))
+    floats = find_floats(strip_comments(full_text)) if fmt == "tex" and full_text else []
+    ctx = {"floats": floats, "abstract": texts.get("abstract", ""),
+           "experimental_setup": texts.get("experimental_setup", ""),
+           "setup_in_methods": "experimental_setup" not in order and "experimental_setup" not in
+           seq}
+    for s in ([canonical(only)] if only else seq):
+        if s not in SECTION_CHECKS:
+            continue
+        if s not in texts:
+            gate.issues.append(Issue("HIGH", "section-missing", f"no {s} section", target=s))
+            continue
+        seg_line = next((x.line for x in segments if s in x.buckets), 0)
+        for i in SECTION_CHECKS[s](texts[s], fmt, ctx):
+            i.line = seg_line + i.line - 1 if i.line else seg_line
+            gate.issues.append(i)
+    return gate
+
+
+def lint_sections_path(path: str | Path, venue: str | None = "ieee",
+                       only: str | None = None) -> GateResult:
+    from section_architecture import split_manuscript
+
+    p = Path(path)
+    segs = split_manuscript(p)
+    full = (expand_inputs(p.read_text(encoding="utf-8", errors="replace"), p.parent)
+            if p.suffix.lower() == ".tex" else "")
+    gate = lint_structure(segs, venue, only, full)
+    gate.name = f"section_structure[{p.name}]"
+    return gate

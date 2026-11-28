@@ -60,7 +60,7 @@ def test_parse_jats_and_citation_style():
 def test_profile_journal_writes_preset(tmp_path, pairs_file):
     path, prof = gh.profile_journal("1234-5678", n=3, get=fake_get, out_dir=tmp_path)
     assert path.name == "1234-5678.json" and prof["n_fulltext"] == 3
-    assert prof["section_structure"] == ["introduction", "methods", "results", "conclusion"]
+    assert prof["section_structure"] == ["introduction", "methodology", "results", "conclusion"]
     assert prof["citation_style"] == "numeric-bracket"
     assert prof["table_format"]["grouped_header_share"] == 1.0
 
