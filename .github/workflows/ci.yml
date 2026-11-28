@@ -19,7 +19,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ttf-mscorefonts-installer fontconfig \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-publishers \n            texlive-plain-generic chktex
+            texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-publishers \
+            texlive-plain-generic chktex
           fc-cache -f
       - name: Install
         run: pip install -e .[dev]
