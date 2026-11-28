@@ -1,0 +1,272 @@
+{
+  "organizations": [
+    {
+      "name": "Google Research",
+      "kind": "industry",
+      "openalex_id": "I1291425158",
+      "ror": "00njsd438",
+      "matchers": [
+        "google research",
+        "google llc",
+        "google inc",
+        "google, "
+      ]
+    },
+    {
+      "name": "Google DeepMind",
+      "kind": "industry",
+      "openalex_id": "I4210090411",
+      "ror": "00971b260",
+      "matchers": [
+        "deepmind"
+      ]
+    },
+    {
+      "name": "Meta FAIR",
+      "kind": "industry",
+      "openalex_id": "I4210114444",
+      "ror": "01zbnvs85",
+      "matchers": [
+        "meta ai",
+        "fundamental ai research",
+        "facebook ai",
+        "meta platforms",
+        "meta (united states)"
+      ]
+    },
+    {
+      "name": "Microsoft Research",
+      "kind": "industry",
+      "openalex_id": "I1290206253",
+      "ror": "00d0nc645",
+      "matchers": [
+        "microsoft"
+      ]
+    },
+    {
+      "name": "Amazon Science",
+      "kind": "industry",
+      "openalex_id": "I1311688040",
+      "ror": "04mv4n011",
+      "matchers": [
+        "amazon"
+      ]
+    },
+    {
+      "name": "Apple",
+      "kind": "industry",
+      "openalex_id": "I4210153776",
+      "ror": "059hsda18",
+      "matchers": [
+        "apple inc",
+        "apple (united states)",
+        "apple machine learning"
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "kind": "industry",
+      "openalex_id": "I4210127875",
+      "ror": "03jdj4y14",
+      "matchers": [
+        "nvidia"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "kind": "industry",
+      "openalex_id": "I4210161460",
+      "ror": "05wx9n238",
+      "matchers": [
+        "openai"
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "kind": "industry",
+      "openalex_id": "I4387930290",
+      "ror": "056y0v115",
+      "matchers": [
+        "anthropic pbc",
+        "anthropic (united states)",
+        "anthropic, san francisco"
+      ]
+    },
+    {
+      "name": "IBM Research",
+      "kind": "industry",
+      "openalex_id": "I1341412227",
+      "ror": "05hh8d621",
+      "matchers": [
+        "ibm research",
+        "ibm t.j. watson",
+        "ibm thomas j. watson",
+        "ibm (united states)"
+      ]
+    },
+    {
+      "name": "MIT",
+      "kind": "university",
+      "openalex_id": "I63966007",
+      "ror": "042nb2s44",
+      "matchers": [
+        "massachusetts institute of technology",
+        "mit csail",
+        " mit,",
+        "(mit)"
+      ]
+    },
+    {
+      "name": "Stanford University",
+      "kind": "university",
+      "openalex_id": "I97018004",
+      "ror": "00f54p054",
+      "matchers": [
+        "stanford"
+      ]
+    },
+    {
+      "name": "Carnegie Mellon University",
+      "kind": "university",
+      "openalex_id": "I74973139",
+      "ror": "05x2bcf33",
+      "matchers": [
+        "carnegie mellon"
+      ]
+    },
+    {
+      "name": "UC Berkeley",
+      "kind": "university",
+      "openalex_id": "I95457486",
+      "ror": "01an7q238",
+      "matchers": [
+        "uc berkeley",
+        "university of california, berkeley",
+        "berkeley ai research"
+      ]
+    },
+    {
+      "name": "ETH Zurich",
+      "kind": "university",
+      "openalex_id": "I35440088",
+      "ror": "05a28rw58",
+      "matchers": [
+        "eth zurich",
+        "eth zürich",
+        "eidgenössische technische hochschule zürich"
+      ]
+    },
+    {
+      "name": "University of Oxford",
+      "kind": "university",
+      "openalex_id": "I40120149",
+      "ror": "052gg0110",
+      "matchers": [
+        "university of oxford",
+        "oxford university"
+      ]
+    },
+    {
+      "name": "University of Cambridge",
+      "kind": "university",
+      "openalex_id": "I241749",
+      "ror": "013meh722",
+      "matchers": [
+        "university of cambridge"
+      ]
+    },
+    {
+      "name": "Georgia Tech",
+      "kind": "university",
+      "openalex_id": "I130701444",
+      "ror": "01zkghx44",
+      "matchers": [
+        "georgia institute of technology",
+        "georgia tech"
+      ]
+    },
+    {
+      "name": "UIUC",
+      "kind": "university",
+      "openalex_id": "I157725225",
+      "ror": "047426m28",
+      "matchers": [
+        "university of illinois urbana-champaign",
+        "university of illinois at urbana",
+        "uiuc"
+      ]
+    },
+    {
+      "name": "University of Washington",
+      "kind": "university",
+      "openalex_id": "I201448701",
+      "ror": "00cvxb145",
+      "matchers": [
+        "university of washington"
+      ]
+    }
+  ],
+  "openalex_subfields": [
+    "1702",
+    "1705",
+    "1707",
+    "1710",
+    "1712",
+    "2203",
+    "2207",
+    "2208",
+    "2102"
+  ],
+  "domains": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Neural Networks",
+    "Foundation Models / Agents",
+    "Cybersecurity",
+    "Cyber-Physical / V2X / Smart-Grid Systems"
+  ],
+  "arxiv_categories": [
+    "cs.AI",
+    "cs.LG",
+    "cs.CR",
+    "cs.CL",
+    "cs.NE",
+    "eess.SY"
+  ],
+  "feeds": [
+    {
+      "lab": "Google Research",
+      "url": "https://research.google/blog/rss/"
+    },
+    {
+      "lab": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "lab": "Meta FAIR",
+      "url": "https://research.facebook.com/feed/"
+    },
+    {
+      "lab": "Meta FAIR",
+      "url": "https://engineering.fb.com/feed/"
+    },
+    {
+      "lab": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/feed/"
+    },
+    {
+      "lab": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/feed"
+    },
+    {
+      "lab": "OpenAI",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "lab": "Anthropic",
+      "url": null,
+      "note": "No official public feed; covered via OpenAlex lineage."
+    }
+  ]
+}

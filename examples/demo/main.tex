@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins}
+\usepackage[table]{xcolor}
+\usepackage{authblk}
+
+\title{Fast and Accurate Roadside Fault Detection: A Demonstration Manuscript for Publication Gates}
+\author[1,*]{Faysal A. Chowdhoury}
+\author[2]{Lu Sun}
+\affil[1]{Department of Civil Engineering Technology, Environmental Management and Safety, Rochester Institute of Technology, Rochester, NY 14623, USA}
+\affil[2]{Department of Computing and Information Sciences, Rochester Institute of Technology, Rochester, NY 14623, USA}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This short manuscript is a test fixture that reports four illustrative detector variants. It
+lets the scholar-studio gates be checked end to end on a document that compiles, cites real
+references and ties every number to a frozen results file.
+\end{abstract}
+
+\noindent\textbf{Keywords:} anomaly detection; roadside sensing; attention; reproducibility
+
+\section{Introduction}
+\label{sec:introduction}
+
+Roadside sensing pipelines must flag faults quickly, yet the most accurate detectors are often
+the slowest. This demonstration manuscript exists to exercise the scholar-studio gates on a small,
+fully reproducible example. Every number in the text and the table comes from a frozen results file under version control. The four variants are
+illustrative fixtures, not models trained on real traffic data.
+
+\section{Methods}
+\label{sec:methods}
+
+Figure~\ref{fig:pipeline} summarises the architecture that all four variants share, from the raw
+sensor input to the final anomaly score. Sensor streams and context tokens enter separate branches, the
+encoder embeds each patch and applies multi-head attention~\cite{vaswani2017attention}, and a
+cross-attention block fuses both branches before the anomaly head scores each window of the incoming
+stream. Panel~(b)
+of Figure~\ref{fig:pipeline} adds the cost of each design step: latency falls from 12.4 to
+7.1~ms while accuracy rises from 88.1 to 94.2\%. Attention therefore pays for itself here.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pipeline.pdf}
+  \caption{Shared detector architecture with tensor shapes (a) and the latency and accuracy of
+  each design step (b) for the illustrative fixture.}
+  \label{fig:pipeline}
+\end{figure}
+\FloatBarrier
+
+Each variant was trained with the same optimiser~\cite{kingma2015adam}, schedule and data split,
+so the differences in Table~\ref{tab:main} come from the architecture alone. Latency was measured
+as the median time per window on one processor core, including feature extraction but not
+input buffering.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:main} lists accuracy, F1 score, latency and parameter count for the four variants
+on the held-out split. Variant~B reaches the highest accuracy, 84.1\%, and the highest F1 score,
+0.812, but it is also the slowest model at 18.9~ms per window. The baseline is dominated, since
+Variant~C is faster, smaller and more accurate than it. At the other end of the trade-off,
+Variant~C needs only 11.2~M parameters and answers in 9.8~ms, while losing 1.4 accuracy points.
+The F1 scores follow the same order as accuracy, which suggests that the gains are not an
+artefact of class imbalance.
+
+\input{tables/main.tex}
+
+For a roadside unit with a 10~ms budget, Variant~C is the only design that fits, so its small
+loss in accuracy is the price of meeting the deadline.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Two limits apply. The numbers are fixtures; a real study would report variance across many more
+seeds. Our pipeline also omits the calibration stage that deployed detectors need, which
+would not change the ranking. We kept
+the example short on purpose, since its job is to test the tooling rather than to argue for a
+method.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Among the four fixtures, Variant~C offers the best balance of speed and accuracy. Variant~B
+remains the choice when latency does not matter at all. The same manuscript, rendered through the
+gates, compiles without warnings and keeps every number tied to its source. That traceability, more than
+any single result, is the point of the demonstration.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

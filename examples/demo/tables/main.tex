@@ -1,0 +1,30 @@
+% requires: \usepackage{booktabs,threeparttable,colortbl,tabularx} \usepackage[table]{xcolor}
+\begin{table}[htbp]
+\centering
+\definecolor{rowshade}{HTML}{F3F5F8}
+\definecolor{sbar}{HTML}{2F7F79}
+\definecolor{shead}{HTML}{334155}
+\begin{threeparttable}
+\caption{Accuracy, F1 score, latency and size of the four illustrative variants on the held-out split.}\label{tab:main}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+ & \multicolumn{2}{c}{\textcolor{shead}{\textbf{Quality}}} & \multicolumn{2}{c}{\textcolor{shead}{\textbf{Cost}}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Variant} & \textbf{Acc. (\%) $\uparrow$} & \textbf{F1 $\uparrow$} & \textbf{Latency (ms) $\downarrow$} & \textbf{Params (M) $\downarrow$} \\
+\midrule
+Baseline (illustrative) & 81.2\,$\pm$\,0.6~\textcolor{sbar}{\rule{0.15em}{0.7ex}} & 0.784\,$\pm$\,0.007 & \underline{12.4} & \underline{25.6} \\
+\rowcolor{rowshade} Variant A (illustrative) & \underline{83.5\,$\pm$\,0.4}~\textcolor{sbar}{\rule{1.02em}{0.7ex}} & \underline{0.801\,$\pm$\,0.005} & 14.1 & 27.3 \\
+Variant B (illustrative) & \textbf{84.1\,$\pm$\,0.5}~\textcolor{sbar}{\rule{1.25em}{0.7ex}} & \textbf{0.812\,$\pm$\,0.006} & 18.9 & 31.0 \\
+\rowcolor{rowshade} Variant C (illustrative) & 82.7\,$\pm$\,0.7~\textcolor{sbar}{\rule{0.72em}{0.7ex}} & 0.795\,$\pm$\,0.009 & \textbf{9.8} & \textbf{11.2} \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item Best value in bold, second best underlined; arrows give the better direction.
+\item Mean ± standard deviation over five seeds.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\FloatBarrier

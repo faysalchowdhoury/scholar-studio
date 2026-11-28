@@ -1,0 +1,13 @@
+{
+  "_note": "Illustrative fixture values for the demo manuscript; not results of a real experiment.",
+  "split": "held-out",
+  "variants": {
+    "Baseline (illustrative)": {"accuracy": 81.2, "accuracy_std": 0.6, "f1": 0.784, "f1_std": 0.007, "latency_ms": 12.4, "params_m": 25.6},
+    "Variant A (illustrative)": {"accuracy": 83.5, "accuracy_std": 0.4, "f1": 0.801, "f1_std": 0.005, "latency_ms": 14.1, "params_m": 27.3},
+    "Variant B (illustrative)": {"accuracy": 84.1, "accuracy_std": 0.5, "f1": 0.812, "f1_std": 0.006, "latency_ms": 18.9, "params_m": 31.0},
+    "Variant C (illustrative)": {"accuracy": 82.7, "accuracy_std": 0.7, "f1": 0.795, "f1_std": 0.009, "latency_ms": 9.8, "params_m": 11.2}
+  },
+  "design_steps": {"Base": {"latency_ms": 12.4, "accuracy": 88.1}, "+Att": {"latency_ms": 9.8, "accuracy": 91.6}, "+Fuse": {"latency_ms": 7.1, "accuracy": 94.2}},
+  "derived": {"accuracy_gap_b_minus_c": 1.4},
+  "_allowed_numbers": []
+}

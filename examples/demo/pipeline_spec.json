@@ -1,0 +1,26 @@
+{
+  "name": "pipeline",
+  "width": "margin",
+  "routing": "orthogonal",
+  "zones": [
+    {"id": "in", "label": "Input", "tone": "slate", "nodes": [
+      {"id": "x", "label": "Sensor stream", "kind": "io", "badge": "B×T×64"},
+      {"id": "meta", "label": "Context tokens", "kind": "io", "badge": "B×8×64"}]},
+    {"id": "enc", "label": "Encoder", "tone": "teal", "nodes": [
+      {"id": "emb", "label": "Patch embedding", "badge": "B×T×256"},
+      {"id": "att", "label": "Multi-head attention", "badge": "h=8"},
+      {"id": "add", "kind": "op", "op": "+"}]},
+    {"id": "fuse", "label": "Fusion", "tone": "amber", "nodes": [
+      {"id": "xatt", "label": "Cross-attention fusion", "badge": "B×T×256"}]},
+    {"id": "head", "label": "Decision", "tone": "coral", "nodes": [
+      {"id": "cls", "label": "Anomaly head", "badge": "B×2"},
+      {"id": "y", "label": "Alert / score", "kind": "io"}]}
+  ],
+  "edges": [
+    {"src": "x", "dst": "emb"}, {"src": "emb", "dst": "att"}, {"src": "att", "dst": "add"},
+    {"src": "add", "dst": "xatt"}, {"src": "meta", "dst": "xatt"},
+    {"src": "xatt", "dst": "cls"}, {"src": "cls", "dst": "y"}
+  ],
+  "panel_b": {"type": "bar", "categories": ["Base", "+Att", "+Fuse"], "values": [12.4, 9.8, 7.1],
+              "ylabel": "Latency (ms)", "line": {"values": [88.1, 91.6, 94.2], "ylabel": "Accuracy (%)"}}
+}

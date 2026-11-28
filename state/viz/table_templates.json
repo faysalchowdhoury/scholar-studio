@@ -1,0 +1,278 @@
+{
+ "schema": 1,
+ "step": 5,
+ "updated_at": "2026-11-28T20:35:05+00:00",
+ "total": 6,
+ "templates": [
+  {
+   "id": "table-benchmark-table-best-bold-second-underlined-32275e",
+   "kind": "table",
+   "family": "benchmark",
+   "chart_type": "benchmark table (best bold / second underlined)",
+   "renderer": "benchmark",
+   "encodings": [
+    "ranking"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c}\n\\toprule\nMethod & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & -- & -- & -- \\\\\n<row 2> & -- & -- & -- \\\\\n<row 3> & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
+   "aesthetic": 100.0,
+   "novelty": 0.925,
+   "support": 40,
+   "sources": [
+    {
+     "journal": "arXiv cs.AR",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv physics.comp-ph",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.NE",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.AI",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.IR",
+     "doi": "10.1145/3799682.3840938",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "table-ablation-table-with-component-check-marks-3de096",
+   "kind": "table",
+   "family": "ablation",
+   "chart_type": "ablation table with component check-marks",
+   "renderer": "ablation",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c c}\n\\toprule\nVariant & Component & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & $\\checkmark$ & -- & -- & -- \\\\\n<row 2> & $\\checkmark$ & -- & -- & -- \\\\\n<row 3> & $\\checkmark$ & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
+   "aesthetic": 100.0,
+   "novelty": 0.63,
+   "support": 3,
+   "sources": [
+    {
+     "journal": "Agriculture",
+     "doi": "10.3390/agriculture16232606",
+     "source": "crossref",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "table-efficiency-table-with-sparkbars-f7d53f",
+   "kind": "table",
+   "family": "efficiency",
+   "chart_type": "efficiency table with sparkbars",
+   "renderer": "benchmark",
+   "encodings": [
+    "size"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c}\n\\toprule\nMethod & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & -- & -- & -- \\\\\n<row 2> & -- & -- & -- \\\\\n<row 3> & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...], sparkbar_metric='m1')",
+   "aesthetic": 100.0,
+   "novelty": 0.595,
+   "support": 5,
+   "sources": [
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.LG",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.IR",
+     "doi": "10.1145/3799682.3840938",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "table-mean-std-results-table-3de19b",
+   "kind": "table",
+   "family": "statistics",
+   "chart_type": "mean ± std results table",
+   "renderer": "benchmark",
+   "encodings": [
+    "uncertainty-band"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c}\n\\toprule\nMethod & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & -- & -- & -- \\\\\n<row 2> & -- & -- & -- \\\\\n<row 3> & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
+   "aesthetic": 100.0,
+   "novelty": 0.73,
+   "support": 6,
+   "sources": [
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.15",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.15",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.14",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.12",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Remote Sensing",
+     "doi": "10.3390/rs18223993",
+     "source": "crossref",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 4,
+   "origin": "seed"
+  },
+  {
+   "id": "table-significance-annotated-table-b6caf3",
+   "kind": "table",
+   "family": "statistics",
+   "chart_type": "significance-annotated table",
+   "renderer": "benchmark",
+   "encodings": [
+    "significance-marker",
+    "temporal"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c}\n\\toprule\nMethod & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & -- & -- & -- \\\\\n<row 2> & -- & -- & -- \\\\\n<row 3> & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
+   "aesthetic": 100.0,
+   "novelty": 0.608,
+   "support": 14,
+   "sources": [
+    {
+     "journal": "Management Strategies and Engineering Sciences",
+     "doi": "10.61838/msesj.477",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "International Journal of Artificial Intelligence and Education Technology",
+     "doi": "10.54216/ijaiet.060102",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Revista Fluminense de Odontologia",
+     "doi": "10.22409/7dh4mn36",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Hyrcanian Journal of Clinical Medicine",
+     "doi": "10.66224/hjcmed.1.1.5",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "arXiv physics.comp-ph",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 2,
+   "last_seen_step": 5,
+   "origin": "mined"
+  },
+  {
+   "id": "table-hyper-parameter-table-0dfeb8",
+   "kind": "table",
+   "family": "configuration",
+   "chart_type": "hyper-parameter table",
+   "renderer": "configuration",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-booktabs",
+   "template": "% requires: \\usepackage{booktabs,siunitx}\n\\begin{tabular}{l c c c}\n\\toprule\nMethod & Metric 1 $\\uparrow$ & Metric 2 $\\uparrow$ & Latency (ms) $\\downarrow$ \\\\\n\\midrule\n<row 1> & -- & -- & -- \\\\\n<row 2> & -- & -- & -- \\\\\n<row 3> & -- & -- & -- \\\\\n\\bottomrule\n\\end{tabular}",
+   "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
+   "aesthetic": 100.0,
+   "novelty": 0.662,
+   "support": 9,
+   "sources": [
+    {
+     "journal": "Computers, materials & continua/Computers, materials & continua (Print)",
+     "doi": "10.32604/cmc.2026.089536",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Energy Engineering",
+     "doi": "10.32604/ee.2026.074923",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "International Conference on Intelligent User Interfaces",
+     "doi": "10.1145/3377325.3377538",
+     "source": "semanticscholar",
+     "year": 2019
+    },
+    {
+     "journal": "Visual ..",
+     "doi": "10.1109/VISUAL.2019.8933632",
+     "source": "semanticscholar",
+     "year": 2019
+    },
+    {
+     "journal": "arXiv cs.LG",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 2,
+   "last_seen_step": 5,
+   "origin": "mined"
+  }
+ ]
+}

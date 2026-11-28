@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "step": 5,
+ "updated_at": "2026-11-28T20:35:05+00:00",
+ "total": 8,
+ "patterns": [
+  {
+   "id": "diagram-end-to-end-pipeline-1118ac",
+   "kind": "diagram",
+   "family": "pipeline",
+   "chart_type": "end-to-end pipeline",
+   "renderer": "pipeline",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (s0) {Data ingestion\\\\{\\tiny raw sensor / image streams}};\n\\node[stage, fill=svProc, right=5.0mm of s0] (s1) {Pre-processing\\\\{\\tiny normalise, augment}};\n\\node[stage, fill=svModel, right=5.0mm of s1] (s2) {Backbone\\\\{\\tiny feature extractor}};\n\\node[stage, fill=svSafe, right=5.0mm of s2] (s3) {Safety / verification head\\\\{\\tiny OOD + calibration}};\n\\node[stage, fill=svDeploy, right=5.0mm of s3] (s4) {Deployment\\\\{\\tiny quantised edge runtime}};\n\\node[dim, below=1pt of s0] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s0.east) -- (s1.west);\n\\node[dim, below=1pt of s1] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s1.east) -- (s2.west);\n\\node[dim, below=1pt of s2] {B$\\times$d};\n\\draw[flow] (s2.east) -- (s3.west);\n\\node[dim, below=1pt of s3] {B$\\times$k};\n\\draw[flow] (s3.east) -- (s4.west);\n\\end{tikzpicture}",
+   "python": "de.tikz_pipeline(de.PRESETS['ml_pipeline'])",
+   "aesthetic": 100.0,
+   "novelty": 0.95,
+   "support": 26,
+   "sources": [
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.RO",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.IR",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.CL",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.AI",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "diagram-dual-stream-fusion-network-32ce51",
+   "kind": "diagram",
+   "family": "architecture",
+   "chart_type": "dual-stream fusion network",
+   "renderer": "dual_stream",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (a0) at (0,7.5mm) {Modality A\\\\{\\tiny input}};\n\\node[dim, above=1pt of a0] {B$\\times$T$\\times$d\\_a};\n\\node[stage, fill=svModel, right=5mm of a0] (a1) {Encoder A};\n\\node[dim, above=1pt of a1] {B$\\times$d};\n\\draw[flow] (a0) -- (a1);\n\\node[stage, fill=svData] (b0) at (0,-7.5mm) {Modality B\\\\{\\tiny input}};\n\\node[dim, below=1pt of b0] {B$\\times$T$\\times$d\\_b};\n\\node[stage, fill=svModel, right=5mm of b0] (b1) {Encoder B};\n\\node[dim, below=1pt of b1] {B$\\times$d};\n\\draw[flow] (b0) -- (b1);\n\\node[stage, fill=svFuse, minimum height=24mm] (fuse) at ($(a1.east)!0.5!(b1.east)+(14mm,0)$) {Fusion\\\\{\\tiny cross-attention}};\n\\draw[flow] (a1.east) -- (fuse.west |- a1.east);\n\\draw[flow] (b1.east) -- (fuse.west |- b1.east);\n\\node[stage, fill=svSafe] (h0) at ($(fuse.east)+(14mm,5.5mm)$) {Task head 1};\n\\draw[flow] (fuse.east) -- (h0.west);\n\\node[stage, fill=svDeploy] (h1) at ($(fuse.east)+(14mm,-5.5mm)$) {Task head 2};\n\\draw[flow] (fuse.east) -- (h1.west);\n\\node[dim, below=1pt of fuse] {B$\\times$2d};\n\\end{tikzpicture}",
+   "python": "de.tikz_dual_stream(stream_a, stream_b, fusion, heads)  # Stage lists",
+   "aesthetic": 100.0,
+   "novelty": 0.94,
+   "support": 4,
+   "sources": [
+    {
+     "journal": "Journal of Engineering, Project, and Production Management",
+     "doi": "10.32738/jeppm-2026-19",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "arXiv cs.RO",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "diagram-closed-loop-block-diagram-5034cc",
+   "kind": "diagram",
+   "family": "control",
+   "chart_type": "closed-loop block diagram",
+   "renderer": "feedback_loop",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt},\n  sum/.style={draw, circle, inner sep=0pt, minimum size=4mm}]\n\\coordinate (in) at (0,0);\n\\node[sum, right=8mm of in] (sum) {$\\Sigma$};\n\\node[stage, fill=svModel, right=7mm of sum] (ctrl) {Controller C(s)};\n\\node[stage, fill=svProc, right=7mm of ctrl] (plant) {Plant G(s)};\n\\coordinate[right=9mm of plant] (out);\n\\node[stage, fill=svSafe, below=6mm of $(ctrl)!0.5!(plant)$] (sens) {Sensor H(s)};\n\\draw[flow] (in) -- node[dim, above, pos=0.4] {r(t)} (sum);\n\\node[dim, above left=0pt of sum.north west] {$+$};\n\\draw[flow] (sum) -- node[dim, above] {$e$} (ctrl);\n\\draw[flow] (ctrl) -- node[dim, above] {$u$} (plant);\n\\draw[flow] (plant) -- node[dim, above] {y(t)} (out);\n\\draw[flow] ($(plant.east)!0.5!(out)$) |- (sens.east);\n\\draw[flow] (sens.west) -| node[dim, below left, pos=0.95] {$-$} (sum.south);\n\\end{tikzpicture}",
+   "python": "de.tikz_feedback_loop(controller=..., plant=..., sensor=...)",
+   "aesthetic": 100.0,
+   "novelty": 0.677,
+   "support": 6,
+   "sources": [
+    {
+     "journal": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+     "doi": "10.1145/3845814.3850089",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Innovation Economics & Management",
+     "doi": "10.3917/e.jie.pr2.0219",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Energy Engineering",
+     "doi": "10.32604/ee.2026.076832",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "arXiv math.OC",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "diagram-latency-budget-timeline-b1f581",
+   "kind": "diagram",
+   "family": "timing",
+   "chart_type": "latency budget timeline",
+   "renderer": "latency_timeline",
+   "encodings": [
+    "temporal"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "% data-driven: generate with the python snippet below\nevents = [(name, start, duration) for name, start, duration in csv.reader(open('latency_events.csv'))]  # measured, not assumed\ntikz = de.tikz_latency_timeline(events, unit='ms', deadline=<budget>)",
+   "python": "events = [(name, start, duration) for name, start, duration in csv.reader(open('latency_events.csv'))]  # measured, not assumed\ntikz = de.tikz_latency_timeline(events, unit='ms', deadline=<budget>)",
+   "aesthetic": 100.0,
+   "novelty": 0.901,
+   "support": 31,
+   "sources": [
+    {
+     "journal": "arXiv cs.LG",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.AR",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.NE",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.AI",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.IR",
+     "doi": "10.1145/3799682.3840938",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "diagram-detection-pipeline-0b2495",
+   "kind": "diagram",
+   "family": "security",
+   "chart_type": "detection pipeline",
+   "renderer": "pipeline",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (s0) {Traffic capture\\\\{\\tiny packets / flows}};\n\\node[stage, fill=svProc, right=5.0mm of s0] (s1) {Feature extraction\\\\{\\tiny windowed statistics}};\n\\node[stage, fill=svModel, right=5.0mm of s1] (s2) {Detector backbone\\\\{\\tiny sequence encoder}};\n\\node[stage, fill=svSafe, right=5.0mm of s2] (s3) {Verification head\\\\{\\tiny adversarial check}};\n\\node[stage, fill=svDeploy, right=5.0mm of s3] (s4) {SOC deployment\\\\{\\tiny alerting}};\n\\node[dim, below=1pt of s0] {T$\\times$F};\n\\draw[flow] (s0.east) -- (s1.west);\n\\node[dim, below=1pt of s1] {T$\\times$d};\n\\draw[flow] (s1.east) -- (s2.west);\n\\node[dim, below=1pt of s2] {d};\n\\draw[flow] (s2.east) -- (s3.west);\n\\node[dim, below=1pt of s3] {p(attack)};\n\\draw[flow] (s3.east) -- (s4.west);\n\\end{tikzpicture}",
+   "python": "de.tikz_pipeline(de.PRESETS['cyber_pipeline'])",
+   "aesthetic": 100.0,
+   "novelty": 0.693,
+   "support": 5,
+   "sources": [
+    {
+     "journal": "Computer Journal",
+     "doi": "10.58477/cj.v5i1.514",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Information and Communication Technology",
+     "doi": "10.32890/jict2026.25.4.1",
+     "source": "crossref",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.NE",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 0,
+   "last_seen_step": 5,
+   "origin": "seed"
+  },
+  {
+   "id": "diagram-architecture-block-diagram-50e466",
+   "kind": "diagram",
+   "family": "architecture",
+   "chart_type": "architecture block diagram",
+   "renderer": "pipeline",
+   "encodings": [
+    "temporal"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (s0) {Data ingestion\\\\{\\tiny raw sensor / image streams}};\n\\node[stage, fill=svProc, right=5.0mm of s0] (s1) {Pre-processing\\\\{\\tiny normalise, augment}};\n\\node[stage, fill=svModel, right=5.0mm of s1] (s2) {Backbone\\\\{\\tiny feature extractor}};\n\\node[stage, fill=svSafe, right=5.0mm of s2] (s3) {Safety / verification head\\\\{\\tiny OOD + calibration}};\n\\node[stage, fill=svDeploy, right=5.0mm of s3] (s4) {Deployment\\\\{\\tiny quantised edge runtime}};\n\\node[dim, below=1pt of s0] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s0.east) -- (s1.west);\n\\node[dim, below=1pt of s1] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s1.east) -- (s2.west);\n\\node[dim, below=1pt of s2] {B$\\times$d};\n\\draw[flow] (s2.east) -- (s3.west);\n\\node[dim, below=1pt of s3] {B$\\times$k};\n\\draw[flow] (s3.east) -- (s4.west);\n\\end{tikzpicture}",
+   "python": "de.tikz_pipeline(de.PRESETS['ml_pipeline'])",
+   "aesthetic": 100.0,
+   "novelty": 0.459,
+   "support": 25,
+   "sources": [
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.LG",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cond-mat.mtrl-sci",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.NE",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv math.OC",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 3,
+   "last_seen_step": 5,
+   "origin": "mined"
+  },
+  {
+   "id": "diagram-encoder-decoder-schematic-eae8ab",
+   "kind": "diagram",
+   "family": "architecture",
+   "chart_type": "encoder-decoder schematic",
+   "renderer": "pipeline",
+   "encodings": [
+    "clustering",
+    "spatial",
+    "temporal"
+   ],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (s0) {Data ingestion\\\\{\\tiny raw sensor / image streams}};\n\\node[stage, fill=svProc, right=5.0mm of s0] (s1) {Pre-processing\\\\{\\tiny normalise, augment}};\n\\node[stage, fill=svModel, right=5.0mm of s1] (s2) {Backbone\\\\{\\tiny feature extractor}};\n\\node[stage, fill=svSafe, right=5.0mm of s2] (s3) {Safety / verification head\\\\{\\tiny OOD + calibration}};\n\\node[stage, fill=svDeploy, right=5.0mm of s3] (s4) {Deployment\\\\{\\tiny quantised edge runtime}};\n\\node[dim, below=1pt of s0] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s0.east) -- (s1.west);\n\\node[dim, below=1pt of s1] {B$\\times$C$\\times$H$\\times$W};\n\\draw[flow] (s1.east) -- (s2.west);\n\\node[dim, below=1pt of s2] {B$\\times$d};\n\\draw[flow] (s2.east) -- (s3.west);\n\\node[dim, below=1pt of s3] {B$\\times$k};\n\\draw[flow] (s3.east) -- (s4.west);\n\\end{tikzpicture}",
+   "python": "de.tikz_pipeline(de.PRESETS['ml_pipeline'])",
+   "aesthetic": 100.0,
+   "novelty": 0.778,
+   "support": 10,
+   "sources": [
+    {
+     "journal": "TEKNOSAINS Jurnal Sains Teknologi dan Informatika",
+     "doi": "10.37373/tekno.v14i1.2531",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Energy Engineering",
+     "doi": "10.32604/ee.2026.076832",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cond-mat.mtrl-sci",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.AR",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 3,
+   "last_seen_step": 5,
+   "origin": "mined"
+  },
+  {
+   "id": "diagram-multi-head-network-698074",
+   "kind": "diagram",
+   "family": "architecture",
+   "chart_type": "multi-head network",
+   "renderer": "dual_stream",
+   "encodings": [],
+   "topology": "single-panel",
+   "template_language": "latex-tikz",
+   "template": "\\begin{tikzpicture}[font=\\sffamily\\scriptsize, >={Stealth[length=1.6mm]}, line width=0.5pt,\n  stage/.style={draw, rounded corners=1.5pt, align=center, minimum height=9mm, text width=17mm, inner sep=1.5pt},\n  dim/.style={font=\\sffamily\\tiny, text=black!65},\n  flow/.style={->, line width=0.5pt}]\n\\node[stage, fill=svData] (a0) at (0,7.5mm) {Modality A\\\\{\\tiny input}};\n\\node[dim, above=1pt of a0] {B$\\times$T$\\times$d\\_a};\n\\node[stage, fill=svModel, right=5mm of a0] (a1) {Encoder A};\n\\node[dim, above=1pt of a1] {B$\\times$d};\n\\draw[flow] (a0) -- (a1);\n\\node[stage, fill=svData] (b0) at (0,-7.5mm) {Modality B\\\\{\\tiny input}};\n\\node[dim, below=1pt of b0] {B$\\times$T$\\times$d\\_b};\n\\node[stage, fill=svModel, right=5mm of b0] (b1) {Encoder B};\n\\node[dim, below=1pt of b1] {B$\\times$d};\n\\draw[flow] (b0) -- (b1);\n\\node[stage, fill=svFuse, minimum height=24mm] (fuse) at ($(a1.east)!0.5!(b1.east)+(14mm,0)$) {Fusion\\\\{\\tiny cross-attention}};\n\\draw[flow] (a1.east) -- (fuse.west |- a1.east);\n\\draw[flow] (b1.east) -- (fuse.west |- b1.east);\n\\node[stage, fill=svSafe] (h0) at ($(fuse.east)+(14mm,5.5mm)$) {Task head 1};\n\\draw[flow] (fuse.east) -- (h0.west);\n\\node[stage, fill=svDeploy] (h1) at ($(fuse.east)+(14mm,-5.5mm)$) {Task head 2};\n\\draw[flow] (fuse.east) -- (h1.west);\n\\node[dim, below=1pt of fuse] {B$\\times$2d};\n\\end{tikzpicture}",
+   "python": "de.tikz_dual_stream(stream_a, stream_b, fusion, heads)  # Stage lists",
+   "aesthetic": 100.0,
+   "novelty": 0.582,
+   "support": 5,
+   "sources": [
+    {
+     "journal": "Journal of Engineering, Project, and Production Management",
+     "doi": "10.32738/jeppm-2026-19",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "arXiv cs.CV",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.IR",
+     "source": "arxiv",
+     "year": 2026
+    },
+    {
+     "journal": "arXiv cs.CL",
+     "source": "arxiv",
+     "year": 2026
+    }
+   ],
+   "first_seen_step": 3,
+   "last_seen_step": 5,
+   "origin": "mined"
+  }
+ ]
+}

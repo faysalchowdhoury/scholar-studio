@@ -1,0 +1,34 @@
+{
+  "title": "Fast and Accurate Roadside Fault Detection: A Demonstration Manuscript for Publication Gates",
+  "article_type": "a research article",
+  "journal": {"name": "Example Journal of Transportation Engineering", "preset": "elsevier", "editor": "Editor-in-Chief"},
+  "authors": [
+    {"name": "Faysal A. Chowdhoury", "affil": [1], "corresponding": true,
+     "credit": ["Conceptualization", "Methodology", "Software", "Writing - original draft"],
+     "degrees": [{"degree": "M.S.", "field": "Civil Engineering", "institution": "Example University"}],
+     "position": "a researcher at Rochester Institute of Technology",
+     "interests": ["transportation cyber-physical security", "anomaly detection"]},
+    {"name": "Lu Sun", "affil": [2],
+     "credit": ["Supervision", "Writing - review & editing", "Funding acquisition"]}
+  ],
+  "affiliations": ["Rochester Institute of Technology", "Rochester Institute of Technology"],
+  "repos": ["scholar-studio"],
+  "data": {"statement": "The illustrative fixture values are included in examples/demo/results_frozen.json of the code repository."},
+  "funding": "none",
+  "competing_interests": "none",
+  "ai_disclosure": {"tool": "Claude (Anthropic)", "purpose": "check language and formatting"},
+  "highlights": [
+    "Four detector variants are compared on accuracy, latency and model size",
+    "The smallest variant meets a ten millisecond budget with a minor accuracy loss",
+    "Every reported number is traced to a frozen results file"
+  ],
+  "summary": "The manuscript compares four illustrative roadside fault detectors and shows how accuracy, latency and model size trade off. It doubles as a fixture for the scholar-studio publication gates.",
+  "novelty": ["A shared attention-based detector architecture with explicit tensor shapes.",
+              "A latency-aware comparison that identifies the only design meeting a 10 ms budget."],
+  "fit": "The study matches the journal's focus on deployable sensing for transportation systems.",
+  "manuscript": "main.tex",
+  "bib": "refs.bib",
+  "pdf": "main.pdf",
+  "figure_dirs": ["figures", "tables"],
+  "graphical_abstract": {"image": "figures/pipeline.jpg"}
+}

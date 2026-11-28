@@ -1,0 +1,28 @@
+{
+  "name": "all_journals",
+  "description": "Cross-journal sentence-length profile. Seed defaults; `scholar-humanize calibrate` overwrites this file with an empirical sample of open-access peer-reviewed articles.",
+  "source": "seed",
+  "distribution": {
+    "1-8": 0.12,
+    "9-16": 0.3,
+    "17-24": 0.35,
+    "25-32": 0.15,
+    "33+": 0.08
+  },
+  "tolerance": 0.04,
+  "mean_sentence_len": 18.5,
+  "target_mean": [
+    18.0,
+    19.0
+  ],
+  "burstiness_cov": 0.45,
+  "n_documents": 0,
+  "n_sentences": 0,
+  "sample": {
+    "openalex_filter": "is_oa:true,type:article",
+    "size": 100,
+    "seed": 42
+  },
+  "calibrated_at": null,
+  "documents": []
+}

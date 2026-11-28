@@ -1,0 +1,129 @@
+{
+  "edges": [
+    {
+      "dst": "emb",
+      "src": "x"
+    },
+    {
+      "dst": "att",
+      "src": "emb"
+    },
+    {
+      "dst": "add",
+      "src": "att"
+    },
+    {
+      "dst": "xatt",
+      "src": "add"
+    },
+    {
+      "dst": "xatt",
+      "src": "meta"
+    },
+    {
+      "dst": "cls",
+      "src": "xatt"
+    },
+    {
+      "dst": "y",
+      "src": "cls"
+    }
+  ],
+  "name": "pipeline",
+  "panel_b": {
+    "categories": [
+      "Base",
+      "+Att",
+      "+Fuse"
+    ],
+    "line": {
+      "values": [
+        88.1,
+        91.6,
+        94.2
+      ],
+      "ylabel": "Accuracy (%)"
+    },
+    "type": "bar",
+    "values": [
+      12.4,
+      9.8,
+      7.1
+    ],
+    "ylabel": "Latency (ms)"
+  },
+  "routing": "orthogonal",
+  "width": "margin",
+  "zones": [
+    {
+      "id": "in",
+      "label": "Input",
+      "nodes": [
+        {
+          "badge": "B×T×64",
+          "id": "x",
+          "kind": "io",
+          "label": "Sensor stream"
+        },
+        {
+          "badge": "B×8×64",
+          "id": "meta",
+          "kind": "io",
+          "label": "Context tokens"
+        }
+      ],
+      "tone": "slate"
+    },
+    {
+      "id": "enc",
+      "label": "Encoder",
+      "nodes": [
+        {
+          "badge": "B×T×256",
+          "id": "emb",
+          "label": "Patch embedding"
+        },
+        {
+          "badge": "h=8",
+          "id": "att",
+          "label": "Multi-head attention"
+        },
+        {
+          "id": "add",
+          "kind": "op",
+          "op": "+"
+        }
+      ],
+      "tone": "teal"
+    },
+    {
+      "id": "fuse",
+      "label": "Fusion",
+      "nodes": [
+        {
+          "badge": "B×T×256",
+          "id": "xatt",
+          "label": "Cross-attention fusion"
+        }
+      ],
+      "tone": "amber"
+    },
+    {
+      "id": "head",
+      "label": "Decision",
+      "nodes": [
+        {
+          "badge": "B×2",
+          "id": "cls",
+          "label": "Anomaly head"
+        },
+        {
+          "id": "y",
+          "kind": "io",
+          "label": "Alert / score"
+        }
+      ],
+      "tone": "coral"
+    }
+  ]
+}

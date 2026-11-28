@@ -1,0 +1,121 @@
+{
+  "name": "ML for Smart & Sustainable Transportation and Grid-Interactive Cyber-Physical Systems",
+  "summary": "Machine learning for smart and sustainable transportation: EV charging-load forecasting and grid resilience, V2X and cyber-physical security, and predictive energy and emissions modeling. Preference for trending modern architectures (temporal graph networks, state-space models, foundation models, multimodal transformers) over physics-informed neural networks.",
+  "application_domains": [
+    {
+      "name": "EV charging-load forecasting & grid resilience",
+      "keywords": [
+        "electric vehicle",
+        "ev charging",
+        "charging station",
+        "charging load",
+        "grid",
+        "power system",
+        "distribution network",
+        "demand response",
+        "vehicle-to-grid",
+        "v2g",
+        "load forecasting",
+        "smart grid",
+        "resilience"
+      ]
+    },
+    {
+      "name": "V2X / cyber-physical security",
+      "keywords": [
+        "v2x",
+        "vehicular",
+        "connected vehicle",
+        "autonomous vehicle",
+        "misbehavior",
+        "intrusion detection",
+        "can bus",
+        "cyber-physical",
+        "false data injection",
+        "spoofing",
+        "sybil",
+        "anomaly detection",
+        "attack",
+        "adversarial"
+      ]
+    },
+    {
+      "name": "Predictive energy & emissions modeling",
+      "keywords": [
+        "energy consumption",
+        "emission",
+        "carbon",
+        "fuel",
+        "battery",
+        "state of charge",
+        "eco-driving",
+        "sustainab",
+        "energy prediction"
+      ]
+    },
+    {
+      "name": "Smart & sustainable transportation",
+      "keywords": [
+        "traffic",
+        "transportation",
+        "mobility",
+        "spatio-temporal",
+        "spatiotemporal",
+        "trajectory",
+        "ride-hailing",
+        "transit",
+        "road network",
+        "intelligent transportation"
+      ]
+    }
+  ],
+  "focus_architectures": [
+    "temporal graph network",
+    "state space model",
+    "foundation model",
+    "multimodal transformer"
+  ],
+  "preferred_architectures": [
+    "temporal graph network",
+    "graph neural network",
+    "state space model",
+    "mamba",
+    "foundation model",
+    "multimodal transformer",
+    "transformer",
+    "large language model",
+    "diffusion model",
+    "mixture of experts",
+    "llm agent",
+    "retrieval-augmented"
+  ],
+  "deprioritized_methods": [
+    "physics-informed neural network",
+    "pinn"
+  ],
+  "topics": [
+    "EV charging demand forecasting",
+    "grid resilience under EV adoption",
+    "V2X misbehavior detection",
+    "cyber-physical security of charging infrastructure",
+    "energy and emissions prediction for connected vehicles",
+    "spatio-temporal foundation models for mobility"
+  ],
+  "target_venues": [
+    "IEEE T-ITS",
+    "IEEE Transactions on Smart Grid",
+    "IEEE S&P",
+    "ACM CCS",
+    "NeurIPS",
+    "ICLR",
+    "KDD",
+    "Nature Energy",
+    "Applied Energy"
+  ],
+  "weights": {
+    "novelty": 0.25,
+    "momentum": 0.2,
+    "reproducibility": 0.15,
+    "alignment": 0.4
+  }
+}

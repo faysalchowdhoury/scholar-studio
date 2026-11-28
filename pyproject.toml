@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholar-studio"
+version = "0.1.0"
+description = "Self-training academic writing and publication-grade visualization studio: stylometric humanizer, modern figure/table renderer, manuscript gates, submission packages and a continual LoRA-DPO loop."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "faysalchowdhoury" }]
+keywords = ["latex", "stylometry", "scientific-visualization", "booktabs", "dpo", "lora",
+            "openalex", "manuscript"]
+dependencies = [
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "scipy>=1.11",
+  "python-docx>=1.1",
+  "pymupdf>=1.24",
+  "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+rag = ["chromadb>=0.5"]
+train = ["torch", "transformers>=4.44", "peft>=0.12", "trl>=0.11", "datasets", "accelerate",
+         "bitsandbytes"]
+
+[project.scripts]
+scholar-studio = "studio_cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faysalchowdhoury/scholar-studio"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = [
+  "studio_common", "studio_cli", "rag_store", "stylometric_humanizer",
+  "modern_architecture_renderer", "modern_table_styler", "manuscript_linter", "diagram_critic",
+  "global_journal_harvester", "visual_trend_harvester", "structural_dpo_collector",
+  "continuous_trainer", "background_daemon", "evidence_integrity_guard", "journal_presets",
+  "submission_package_builder", "build_verifier",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scholar_humanize = ["profiles/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q --import-mode=importlib"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["state", "examples", "outputs", "data", "src/scholar_humanize",
+                  "src/scholar_viz", "src/scholar_radar", "tests/legacy_*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "B905", "E731"]

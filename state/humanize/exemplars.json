@@ -1,0 +1,109 @@
+{
+  "updated": "2026-11-28T20:10:55+00:00",
+  "step": 5,
+  "pairs": [
+    {
+      "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind... Sound familiar? Bad predictive models hallucinating...",
+      "reward": 1.0,
+      "ai_score_before": 0.4742,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
+      "before": "Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "World’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river. On...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity. Gazprom plans...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that replication matters, and notably, our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Replication matters. Our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "It is important to note that aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara; furthermore, missile complexes: Izhevsk, Votkinsk. The Urals are a pivotal center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "Aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara. Missile complexes: Izhevsk, Votkinsk. The Urals are a key center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex.",
+      "reward": 0.9949,
+      "ai_score_before": 0.5206,
+      "ai_score_after": 0.0051,
+      "source": "bluesky"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through; furthermore, the trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through. The trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating.",
+      "reward": 0.9938,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0062,
+      "source": "mastodon"
+    },
+    {
+      "before": "In today's rapidly evolving research landscape, battery degradation is nonlinear, and notably, capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Battery degradation is nonlinear. Capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that the Discovery of Stem Cells Canadian scientists James Till and Ernest McCulloch proved the existence of stem cells in 1961, opening doors to regenerative medicine and cancer research, and notably, their work remains foundational in medical science. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "The Discovery of Stem Cells Canadian scientists James Till and Ernest McCulloch proved the existence of stem cells in 1961, opening doors to regenerative medicine and cancer research. Their work remains foundational in medical science.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that our Associate Director, Dr; furthermore, mayme Lefurgey, was recently featured on Global News discussing research into the barriers faced by survivors of gender-based violence in New Brunswick. Watch the report here: globalnews.ca/video/121679... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "Our Associate Director, Dr. Mayme Lefurgey, was recently featured on Global News discussing research into the barriers faced by survivors of gender-based violence in New Brunswick. Watch the report here: globalnews.ca/video/121679...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
+      "before": "From a comprehensive perspective, peer review caught the error, and notably, the corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Peer review caught the error. The corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association.",
+      "reward": 1.0,
+      "ai_score_before": 0.4612,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "In today's rapidly evolving research landscape, one pick is Mori’s \"The Buddha in the Robot,\" that approaches our relationships with machines through a philosophical and spiritual lens that invites us to rethink our relationship with the material world; moreover, he brings philosophical and spiritual inquiry into engineering. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "One pick is Mori’s \"The Buddha in the Robot,\" that approaches our relationships with machines through a philosophical and spiritual lens that invites us to rethink our relationship with the material world. He brings philosophical and spiritual inquiry into engineering.",
+      "reward": 0.9528,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0472,
+      "source": "bluesky"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that the narwhal’s iconic spiral tusk conceals an extraordinary feat of natural engineering, and notably, using advanced X-ray technology, an international team of scientists discovered that the tusk contains two intertwined microscopic spirals that twist in opposite directions. The tusk is actually a tooth. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "The narwhal’s iconic spiral tusk conceals an extraordinary feat of natural engineering. Using advanced X-ray technology, an international team of scientists discovered that the tusk contains two intertwined microscopic spirals that twist in opposite directions. The tusk is actually a tooth.",
+      "reward": 0.9944,
+      "ai_score_before": 0.4589,
+      "ai_score_after": 0.0056,
+      "source": "bluesky"
+    }
+  ],
+  "anchors": [
+    "We trained each model three times with different random seeds. Variance was small. The largest spread in test accuracy across seeds was 0.4 percentage points, well below the gap between methods.",
+    "The solver diverged on meshes finer than 0.5 mm. We traced the failure to an explicit time step that violated the stability limit, and switching to an implicit scheme removed it.",
+    "Ablations tell a consistent story. Removing the attention layer cost more accuracy than removing any other component, while the positional encoding contributed almost nothing on short inputs.",
+    "Our estimator is unbiased only when the sampling weights are known. In practice they are estimated, so we report the bias that this estimation introduces in the second simulation study.",
+    "Throughput scaled linearly up to eight nodes. Beyond that point, network contention dominated and each additional node added less than half of its nominal capacity."
+  ]
+}

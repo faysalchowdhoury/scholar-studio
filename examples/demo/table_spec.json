@@ -1,0 +1,11 @@
+{
+  "columns": ["accuracy", "f1", "latency_ms", "params_m"],
+  "labels": {"method": "Variant", "accuracy": "Acc. (%)", "f1": "F1", "latency_ms": "Latency (ms)", "params_m": "Params (M)"},
+  "groups": [{"label": "Quality", "columns": ["accuracy", "f1"]}, {"label": "Cost", "columns": ["latency_ms", "params_m"]}],
+  "directions": {"accuracy": "up", "f1": "up", "latency_ms": "down", "params_m": "down"},
+  "bars": ["accuracy"],
+  "caption": "Accuracy, F1 score, latency and size of the four illustrative variants on the held-out split.",
+  "label": "tab:main",
+  "notes": ["Mean ± standard deviation over five seeds."],
+  "width": "margin"
+}

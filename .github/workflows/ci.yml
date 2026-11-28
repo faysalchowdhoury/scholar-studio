@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts and LaTeX
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ttf-mscorefonts-installer fontconfig \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra texlive-science texlive-publishers chktex
+          fc-cache -f
+      - name: Install
+        run: pip install -e .[dev]
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest
+      - name: Demo manuscript passes every gate
+        run: |
+          python cli.py check examples/demo/main.tex --results examples/demo/results_frozen.json \
+            --bib examples/demo/refs.bib --preset elsevier

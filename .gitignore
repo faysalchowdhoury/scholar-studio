@@ -1,0 +1,44 @@
+# generated artefacts
+outputs/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+examples/demo/main.pdf
+examples/demo/tables/main.pdf
+
+# secrets
+.env
+.env.*
+
+# models and checkpoints
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+adapter_model*
+
+# local training data and stores (third-party text, can grow large)
+data/*
+!data/feedback_logs/
+data/feedback_logs/*
+!data/feedback_logs/.gitkeep
+!data/README.md
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

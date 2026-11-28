@@ -1,0 +1,385 @@
+{
+  "updated": "2026-11-28T20:10:55+00:00",
+  "step": 5,
+  "count": 54,
+  "phrases": [
+    {
+      "phrase": "a comprehensive overview",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "a pivotal role",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "a testament to",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "delve into",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "ever-evolving landscape",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "harness the power",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "in conclusion",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "in the realm of",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "in today's fast-paced",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "intricate interplay",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "it is important to note",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "it is worth noting",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "navigate the complexities",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "pave the way",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "plays a crucial role",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "rich tapestry",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "serves as a",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "shed light on",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "underscores the importance",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "unlock the potential",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "a more nuanced",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "a more nuanced and",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "and holistic",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "and holistic understanding",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "and holistic understanding of",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "for a more nuanced",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "holistic understanding of the",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "insights pave",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "insights pave the",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "insights pave the way",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 5
+    },
+    {
+      "phrase": "more nuanced and holistic",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "nuanced and holistic understanding",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "of the field",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "pave the way for",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "such insights",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "such insights pave",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "such insights pave the",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "the way for a",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "understanding of the field",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "way for a more",
+      "score": 2.996,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 2
+    },
+    {
+      "phrase": "highlighting that",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "is worth",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "is worth highlighting",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "is worth highlighting that",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "it is worth",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 3
+    },
+    {
+      "phrase": "be emphasized",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 2
+    },
+    {
+      "phrase": "be emphasized that",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 2
+    },
+    {
+      "phrase": "furthermore it",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 2
+    },
+    {
+      "phrase": "furthermore it should",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 2
+    },
+    {
+      "phrase": "furthermore it should be",
+      "score": 2.303,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 2
+    },
+    {
+      "phrase": "and notably",
+      "score": 1.609,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 1
+    },
+    {
+      "phrase": "it is worth highlighting",
+      "score": 1.386,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 1
+    },
+    {
+      "phrase": "notably it",
+      "score": 1.386,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 1
+    },
+    {
+      "phrase": "notably it is",
+      "score": 1.386,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 1
+    }
+  ]
+}
