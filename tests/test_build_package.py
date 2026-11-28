@@ -62,8 +62,16 @@ def test_declarations_never_invent(demo):
 
 
 def test_package_builds(demo, tmp_path):
+    import json
+
     work = tmp_path / "demo"
     shutil.copytree(demo, work)
+    sub = json.loads((work / "submission.json").read_text(encoding="utf-8"))
+    (work / "main.pdf").unlink(missing_ok=True)  # compiled PDF is git-ignored; test both paths
+    out, gate = spb.build(work / "submission.json", tmp_path / "pkg0")
+    assert "missing-file" in {i.rule for i in gate.blocking}
+    sub.pop("pdf")
+    (work / "submission.json").write_text(json.dumps(sub), encoding="utf-8")
     out, gate = spb.build(work / "submission.json", tmp_path / "pkg")
     assert gate.passed, gate.summary()
     names = {p.name for p in out.iterdir()}
