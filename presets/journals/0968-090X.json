@@ -1,0 +1,201 @@
+{
+  "abstract_words": {
+    "median": 223.0,
+    "n": 62,
+    "p10": 164.0,
+    "p90": 292.0
+  },
+  "caption_limits": {
+    "figure": [
+      8,
+      25
+    ],
+    "table": [
+      5,
+      20
+    ]
+  },
+  "caption_words": {
+    "figure": {
+      "median": 10.0,
+      "n": 66,
+      "p10": 3.0,
+      "p90": 25.0
+    },
+    "table": {
+      "median": 14.0,
+      "n": 20,
+      "p10": 5.0,
+      "p90": 20.0
+    }
+  },
+  "citation_style": "author-year",
+  "figures_per_paper": {
+    "median": 11.0,
+    "n": 5,
+    "p10": 7.0,
+    "p90": 21.0
+  },
+  "generated": "2026-11-29T16:27:57Z",
+  "issn": "0968-090X",
+  "journal": "Transportation Research Part C Emerging Technologies",
+  "keywords": {
+    "median": 8.0,
+    "n": 200,
+    "p10": 6.0,
+    "p90": 11.0
+  },
+  "n_fulltext": 5,
+  "n_works": 200,
+  "open_access": false,
+  "openalex_id": "https://openalex.org/S64511102",
+  "publisher": "Elsevier BV",
+  "references_per_paper": {
+    "median": 0.0,
+    "n": 0,
+    "p10": 0.0,
+    "p90": 0.0
+  },
+  "section_blueprint": {
+    "core_section_count": {
+      "median": 7,
+      "p10": 5,
+      "p90": 7,
+      "target": [
+        5,
+        7
+      ]
+    },
+    "core_sections": [
+      "abstract",
+      "introduction",
+      "methodology",
+      "related_work",
+      "experimental_setup",
+      "results",
+      "conclusion"
+    ],
+    "frequency": {
+      "abstract": 0.6,
+      "conclusion": 0.8,
+      "discussion": 0.4,
+      "experimental_setup": 0.8,
+      "introduction": 1.0,
+      "methodology": 1.0,
+      "related_work": 0.8,
+      "results": 1.0
+    },
+    "n_papers": 5,
+    "order": [
+      "abstract",
+      "introduction",
+      "methodology",
+      "related_work",
+      "experimental_setup",
+      "results",
+      "conclusion"
+    ],
+    "order_family": "ieee_elsevier",
+    "source": "measured",
+    "sources": {
+      "pdf": 5
+    },
+    "word_share": {
+      "abstract": 0.0547,
+      "conclusion": 0.2009,
+      "experimental_setup": 0.0433,
+      "introduction": 0.2041,
+      "methodology": 0.2183,
+      "related_work": 0.2205,
+      "results": 0.0583
+    },
+    "word_share_range": {
+      "abstract": [
+        0.0321,
+        0.0442
+      ],
+      "conclusion": [
+        0.0,
+        0.2579
+      ],
+      "experimental_setup": [
+        0.0,
+        0.4577
+      ],
+      "introduction": [
+        0.0,
+        0.1588
+      ],
+      "methodology": [
+        0.0,
+        0.4797
+      ],
+      "related_work": [
+        0.0,
+        0.4056
+      ],
+      "results": [
+        0.0,
+        0.2453
+      ]
+    }
+  },
+  "section_frequency": {
+    "conclusion": 0.8,
+    "discussion": 0.2,
+    "experimental_setup": 0.8,
+    "introduction": 1.0,
+    "methodology": 1.0,
+    "related_work": 0.8,
+    "results": 0.8
+  },
+  "section_structure": [
+    "introduction",
+    "methodology",
+    "related_work",
+    "experimental_setup",
+    "results",
+    "conclusion",
+    "discussion"
+  ],
+  "sentence_length_distribution": {
+    "11-16": 0.199,
+    "17-24": 0.3098,
+    "25-32": 0.2058,
+    "33+": 0.1551,
+    "<=10": 0.1303
+  },
+  "sources": [
+    "openalex",
+    "pdf"
+  ],
+  "table_format": {
+    "footnote_share": 0.0,
+    "grouped_header_share": 0.0,
+    "median_columns": 0.0
+  },
+  "tables_per_paper": {
+    "median": 4.0,
+    "n": 5,
+    "p10": 0.0,
+    "p90": 11.0
+  },
+  "title_chars": {
+    "median": 106.0,
+    "n": 200,
+    "p10": 69.0,
+    "p90": 137.0
+  },
+  "top_dois": [
+    "10.1016/j.trc.2023.104258",
+    "10.1016/j.trc.2023.104120",
+    "10.1016/j.trc.2023.104205",
+    "10.1016/j.trc.2023.104272",
+    "10.1016/j.trc.2022.103981",
+    "10.1016/j.trc.2024.104654",
+    "10.1016/j.trc.2023.104019",
+    "10.1016/j.trc.2023.104311",
+    "10.1016/j.trc.2024.104695",
+    "10.1016/j.trc.2023.104358"
+  ]
+}
