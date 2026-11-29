@@ -1,0 +1,82 @@
+name: continual-train
+
+# Every 6 hours: pull the freshly trained state of the three upstream skills, re-crawl the
+# section blueprints of the watched journals, and commit whatever changed.
+#   state/humanize  <- faysalchowdhoury/scholar-humanize  state/  (retrains every 6 h at :17)
+#   state/viz       <- faysalchowdhoury/scholar-viz       state/  (retrains every 6 h at :43)
+#   state/radar     <- faysalchowdhoury/scholar-radar     state/  (daily crawl)
+#   presets/journals/{issn}.json <- harvest-sections over presets/journal_watchlist.json
+# LoRA-DPO training needs a GPU and stays local (`python cli.py daemon`).
+
+on:
+  schedule:
+    - cron: "29 1,7,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: continual-train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install (core only, no ML extras)
+        run: pip install -e .
+
+      - name: Sync trained state from upstream skills
+        run: |
+          set -euo pipefail
+          for pair in humanize:scholar-humanize viz:scholar-viz radar:scholar-radar; do
+            dir="${pair%%:*}"; repo="${pair##*:}"
+            git clone --quiet --depth 1 "https://github.com/faysalchowdhoury/${repo}.git" "/tmp/${repo}"
+            if [ -d "/tmp/${repo}/state" ]; then
+              mkdir -p "state/${dir}"
+              rsync -a --delete --exclude '.gitkeep' "/tmp/${repo}/state/" "state/${dir}/"
+              echo "state/${dir} <- ${repo}@$(git -C /tmp/${repo} rev-parse --short HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+      - name: Crawl section blueprints of the watched journals
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          MPLBACKEND: Agg
+        run: |
+          AGE=$(python -c "import json;print(json.load(open('presets/journal_watchlist.json')).get('max_age_days',7))")
+          for j in $(python -c "import json;print(' '.join(json.load(open('presets/journal_watchlist.json'))['journals']))"); do
+            # Most of these venues are paywalled, so sample widely to reach >= 5 open-access full texts.
+            python cli.py harvest-sections "$j" --no-train --max-age-days "$AGE" \
+              -n 200 --max-fulltext 40 | tee -a "$GITHUB_STEP_SUMMARY" || echo "$j: crawl failed, keeping cached blueprint"
+          done
+
+      - name: Commit and push updated state
+        run: |
+          git config user.name "faysalchowdhoury"
+          git config user.email "113149559+faysalchowdhoury@users.noreply.github.com"
+          git add state presets/journals
+          if git diff --cached --quiet; then
+            echo "No state changes."
+            exit 0
+          fi
+          git diff --cached --stat | tail -n 1
+          git commit -m "chore(state): continual-train $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase --strategy-option=theirs origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1

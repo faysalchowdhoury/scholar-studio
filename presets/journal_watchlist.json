@@ -1,0 +1,14 @@
+{
+  "about": "Journals whose section blueprints the continual-train workflow keeps fresh in presets/journals/. Add an ISSN or a journal name to track it.",
+  "max_age_days": 7,
+  "journals": [
+    "1524-9050",
+    "1949-3053",
+    "0968-090X"
+  ],
+  "names": {
+    "1524-9050": "IEEE Transactions on Intelligent Transportation Systems",
+    "1949-3053": "IEEE Transactions on Smart Grid",
+    "0968-090X": "Transportation Research Part C: Emerging Technologies"
+  }
+}
