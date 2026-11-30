@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29T20:36:38+00:00",
-  "step": 7,
+  "updated": "2026-11-30T08:31:36+00:00",
+  "step": 8,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -51,6 +51,14 @@
       "source": "mastodon"
     },
     {
+      "before": "Furthermore, it should be emphasized that almost every proposed \"new subject\" anyone wants to add to the curriculum is covered by doing English, Maths, Science, History, Geography, Technology, Languages, Creative Arts and PE and running a school properly; furthermore, for instance, no-one should have invented \"Citizenship\". Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Almost every proposed \"new subject\" anyone wants to add to the curriculum is covered by doing English, Maths, Science, History, Geography, Technology, Languages, Creative Arts and PE and running a school properly. For instance, no-one should have invented \"Citizenship\".",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
       "before": "In today's rapidly evolving research landscape, battery degradation is nonlinear, and notably, capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode. Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "Battery degradation is nonlinear. Capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode.",
       "reward": 1.0,
@@ -88,14 +96,6 @@
       "reward": 0.9528,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0472,
-      "source": "bluesky"
-    },
-    {
-      "before": "Furthermore, it should be emphasized that the narwhal’s iconic spiral tusk conceals an extraordinary feat of natural engineering, and notably, using advanced X-ray technology, an international team of scientists discovered that the tusk contains two intertwined microscopic spirals that twist in opposite directions. The tusk is actually a tooth. These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "The narwhal’s iconic spiral tusk conceals an extraordinary feat of natural engineering. Using advanced X-ray technology, an international team of scientists discovered that the tusk contains two intertwined microscopic spirals that twist in opposite directions. The tusk is actually a tooth.",
-      "reward": 0.9944,
-      "ai_score_before": 0.4589,
-      "ai_score_after": 0.0056,
       "source": "bluesky"
     }
   ],
