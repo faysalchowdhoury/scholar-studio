@@ -1,53 +1,53 @@
 {
   "schema": "scholar-radar/plan@1",
-  "date": "2026-11-28",
-  "title": "AEGIS-ST: Attack-Aware Foundation-Model Forecasting with Agentic Triage for Network Traffic under Privacy Inference Attacks",
-  "acronym": "AEGIS-ST",
+  "date": "2026-11-29",
+  "title": "FLOWSENTRY: Attack-Aware Multimodal Forecasting with Graph Message Passing for Vehicle Energy and Emissions under False Data Injection",
+  "acronym": "FLOWSENTRY",
   "venues": [
+    "Applied Energy",
     "IEEE T-ITS",
-    "KDD",
-    "NeurIPS",
-    "Transportation Research Part C",
+    "Transportation Research Part D",
+    "NeurIPS (Datasets & Benchmarks)",
     "IEEE S&P",
     "ACM CCS"
   ],
-  "abstract": "Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city. Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation\" (Microsoft Research), which shows the foundation model family moving fast. Of the 41 new papers we screened, none pairs foundation models with network traffic. We propose AEGIS-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with a tool-using LLM agent for operator triage that calls forecasting and detection tools, then explains its decision trace to an operator. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with privacy inference and privacy inference perturbations drawn from an explicit threat model. The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
+  "abstract": "Energy and emissions estimates drive eco-routing, fleet electrification and carbon accounting, yet most models are fitted per vehicle type and degrade on unseen routes, weather and drivers. Recent multimodal transformer work is aimed at language and generic benchmarks, not at the trip-level energy and CO2 trace under attack. Today's crawl surfaced \"Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert\" (Apple), which shows the multimodal transformer family moving fast. Of the 12 new papers we screened, none pairs multimodal transformers with vehicle energy & emissions. We propose FLOWSENTRY. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with a spatio-temporal graph neural network that propagates information over a learned adjacency between sensors. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with false data injection and spoofing / sybil perturbations drawn from an explicit threat model. The protocol uses Vehicle Energy Dataset (VED) and eVED (extended VED), compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / MAPE of trip energy (kWh, L) together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
   "abstract_sections": {
-    "background": "Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city.",
-    "gap": "Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation\" (Microsoft Research), which shows the foundation model family moving fast. Of the 41 new papers we screened, none pairs foundation models with network traffic.",
-    "method": "We propose AEGIS-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with a tool-using LLM agent for operator triage that calls forecasting and detection tools, then explains its decision trace to an operator. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with privacy inference and privacy inference perturbations drawn from an explicit threat model.",
-    "evaluation": "The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms).",
+    "background": "Energy and emissions estimates drive eco-routing, fleet electrification and carbon accounting, yet most models are fitted per vehicle type and degrade on unseen routes, weather and drivers.",
+    "gap": "Recent multimodal transformer work is aimed at language and generic benchmarks, not at the trip-level energy and CO2 trace under attack. Today's crawl surfaced \"Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert\" (Apple), which shows the multimodal transformer family moving fast. Of the 12 new papers we screened, none pairs multimodal transformers with vehicle energy & emissions.",
+    "method": "We propose FLOWSENTRY. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with a spatio-temporal graph neural network that propagates information over a learned adjacency between sensors. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with false data injection and spoofing / sybil perturbations drawn from an explicit threat model.",
+    "evaluation": "The protocol uses Vehicle Energy Dataset (VED) and eVED (extended VED), compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / MAPE of trip energy (kWh, L) together with detection latency (ms).",
     "contribution": "If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public."
   },
   "keywords": [
-    "foundation model",
-    "llm agent",
-    "network traffic",
-    "privacy inference",
+    "multimodal transformer",
+    "graph neural network",
+    "vehicle energy & emissions",
+    "false data injection",
     "robust forecasting",
     "anomaly detection"
   ],
   "gap": {
-    "architecture": "foundation model",
-    "domain": "Smart & sustainable transportation",
-    "score": 5.349,
-    "arch_papers_today": 2,
-    "domain_papers_today": 8,
+    "architecture": "multimodal transformer",
+    "domain": "Predictive energy & emissions modeling",
+    "score": 3.82,
+    "arch_papers_today": 1,
+    "domain_papers_today": 3,
     "intersection_papers_today": 0,
     "intersection_with_threat_model": 0,
     "evidence_ids": [
-      "doi:10.48550/arxiv.2611.33915",
-      "doi:10.1145/3864049"
+      "doi:10.5281/zenodo.24623549"
     ]
   },
-  "architecture": "foundation model",
-  "second_architecture": "llm agent",
-  "domain": "Smart & sustainable transportation",
+  "architecture": "multimodal transformer",
+  "second_architecture": "graph neural network",
+  "domain": "Predictive energy & emissions modeling",
   "coupled_domain": "V2X / cyber-physical security",
   "threat_models": [
-    "privacy inference"
+    "false data injection",
+    "spoofing / sybil"
   ],
-  "problem_statement": "Given a dynamic graph $G_t$ and a possibly manipulated history $\\tilde{X}$, learn $f_\\theta$ that forecasts sensor-level traffic state over horizon $H$ while producing per-node trust scores $s_\\omega$, such that worst-case error under the threat set $\\Delta$ stays within a factor $(1+\\kappa)$ of clean error and detection latency stays below a safety budget $\\tau$.",
+  "problem_statement": "Given a dynamic graph $G_t$ and a possibly manipulated history $\\tilde{X}$, learn $f_\\theta$ that forecasts trip-level energy and CO2 trace over horizon $H$ while producing per-node trust scores $s_\\omega$, such that worst-case error under the threat set $\\Delta$ stays within a factor $(1+\\kappa)$ of clean error and detection latency stays below a safety budget $\\tau$.",
   "notation": [
     "G_t = (\\mathcal{V}, \\mathcal{E}_t, \\mathbf{A}_t)\\ \\text{dynamic graph of } N=|\\mathcal{V}| \\text{ nodes (stations / vehicles / sensors)}",
     "\\mathbf{X}_{t-L+1:t} \\in \\mathbb{R}^{N \\times L \\times F}\\ \\text{observed history},\\ \\mathbf{Y}_{t+1:t+H} \\in \\mathbb{R}^{N \\times H}\\ \\text{targets}",
@@ -56,29 +56,29 @@
     "\\min_\\theta \\ \\mathbb{E}_{(\\mathbf{X},\\mathbf{Y})}\\Big[\\max_{\\boldsymbol{\\delta}\\in\\Delta}\\ \\ell\\big(f_\\theta(\\tilde{\\mathbf{X}} \\odot s_\\omega),\\mathbf{Y}\\big)\\Big] + \\lambda\\, \\mathcal{L}_{\\text{detect}}(s_\\omega)"
   ],
   "pipeline": [
-    "Ingest: windowed telemetry (sensor-level traffic state) + road/feeder graph snapshot $G_t$.",
-    "Temporal encoder: pretrained time-series foundation model with lightweight adapters per node (reuses a model pretrained on billions of time points and adapts it with a few thousand parameters).",
-    "Spatial mixer: tool-using LLM agent for operator triage (calls forecasting and detection tools, then explains its decision trace to an operator).",
+    "Ingest: windowed telemetry (trip-level energy and CO2 trace) + road/feeder graph snapshot $G_t$.",
+    "Temporal encoder: multimodal transformer fusing telemetry, maps and text per node (aligns time series, road-graph tokens and operator notes in one attention space).",
+    "Spatial mixer: spatio-temporal graph neural network (propagates information over a learned adjacency between sensors).",
     "Trust head: residual-consistency scorer $s_\\omega$ comparing each node with its graph neighbours and its own forecast residual.",
     "Gated forecast: down-weight low-trust inputs; output multi-horizon quantiles.",
-    "Adversarial curriculum: inner maximisation over privacy inference with budget $\\epsilon$ ramp.",
+    "Adversarial curriculum: inner maximisation over false data injection, spoofing / sybil with budget $\\epsilon$ ramp.",
     "Operator report: forecast, flagged nodes, and an attribution trace per alert."
   ],
   "datasets": [
     {
-      "name": "METR-LA / PEMS-BAY",
-      "url": "https://github.com/liyaguang/DCRNN",
-      "note": "loop-detector speed benchmarks"
+      "name": "Vehicle Energy Dataset (VED)",
+      "url": "https://github.com/gsoh/VED",
+      "note": "383 vehicles, fuel/energy + GPS"
     },
     {
-      "name": "LargeST",
-      "url": "https://github.com/liuxu77/LargeST",
-      "note": "8,600-sensor California benchmark"
+      "name": "eVED (extended VED)",
+      "url": "https://github.com/zhangsl2013/eVED",
+      "note": "map-matched VED with road attributes"
     },
     {
-      "name": "Eclipse SUMO",
-      "url": "https://github.com/eclipse-sumo/sumo",
-      "note": "counterfactual scenario generation"
+      "name": "Open Power System Data - time series",
+      "url": "https://data.open-power-system-data.org/time_series/",
+      "note": "grid carbon intensity proxy"
     },
     {
       "name": "VeReMi / VeReMi Extension",
@@ -88,30 +88,35 @@
   ],
   "baselines": [
     {
-      "name": "Chronos",
-      "url": "https://github.com/amazon-science/chronos-forecasting"
-    },
-    {
-      "name": "TimesFM",
-      "url": "https://github.com/google-research/timesfm"
-    },
-    {
-      "name": "Moirai (uni2ts)",
-      "url": "https://github.com/SalesforceAIResearch/uni2ts"
+      "name": "iTransformer",
+      "url": "https://github.com/thuml/iTransformer"
     },
     {
       "name": "Time-Series-Library",
       "url": "https://github.com/thuml/Time-Series-Library"
     },
     {
-      "name": "ART",
-      "url": "https://github.com/Trusted-AI/adversarial-robustness-toolbox"
+      "name": "Chronos",
+      "url": "https://github.com/amazon-science/chronos-forecasting"
+    },
+    {
+      "name": "Graph WaveNet",
+      "url": "https://github.com/nnzhan/Graph-WaveNet"
+    },
+    {
+      "name": "DCRNN",
+      "url": "https://github.com/liyaguang/DCRNN"
+    },
+    {
+      "name": "PyTorch Geometric",
+      "url": "https://github.com/pyg-team/pytorch_geometric"
     }
   ],
   "metrics": [
-    "MAE / RMSE / MAPE at 15/30/60 min",
-    "transfer error to unseen city",
-    "inference latency per graph",
+    "MAE / MAPE of trip energy (kWh, L)",
+    "CO2 error (g/km)",
+    "zero-shot error on unseen vehicles",
+    "calibration (PICP) of prediction intervals",
     "detection latency (ms)"
   ],
   "ablations": [
@@ -137,14 +142,14 @@
       "adversarial_curriculum": "✗"
     },
     {
-      "variant": "- Agent spatial mixer",
+      "variant": "- STGNN spatial mixer",
       "temporal_encoder": "✓",
       "spatial_mixer": "✗",
       "trust_head": "✓",
       "adversarial_curriculum": "✓"
     },
     {
-      "variant": "TSFM → Transformer encoder",
+      "variant": "MMT → Transformer encoder",
       "temporal_encoder": "✗",
       "spatial_mixer": "✓",
       "trust_head": "✓",
@@ -152,202 +157,207 @@
     }
   ],
   "novelty": {
-    "mode": "offline",
-    "query": "foundation model llm agent network traffic privacy inference robust forecasting anomaly detection",
-    "candidates_considered": 39,
+    "mode": "live",
+    "query": "multimodal transformer graph neural network vehicle energy & emissions false data injection robust forecasting anomaly detection",
+    "candidates_considered": 15,
     "closest": [
       {
-        "title": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
-        "year": "2026",
-        "url": "https://arxiv.org/abs/2611.33915",
+        "title": "Enhancing Smart Grid Security and Efficiency: AI, Energy Routing, and T&D Innovations (A Review)",
+        "year": "2025",
+        "url": "https://doi.org/10.3390/en18174747",
         "authors": [
-          "Zeyang Guan",
-          "Qihao Zhao",
-          "Rui Gong",
-          "Zhang Haitian",
-          "Yalun Dai",
-          "Yangyu Huang"
+          "Hassam Ishfaq",
+          "Sania Kanwal",
+          "Sadeed Anwar",
+          "Mubarak Abdussalam",
+          "Waqas Amin"
         ],
-        "doi": "10.48550/arxiv.2611.33915",
-        "venue": "arXiv",
-        "what_it_does": "General-purpose multimodal foundation models enable robots to adapt during deployment from observations and execution feedback, without task-specific demonstrations or training",
-        "gap": "No stated limitation; method uses foundation model, llm agent, multimodal transformer",
-        "our_difference": "adds privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.08,
-        "novelty_distance": 0.92
+        "doi": "10.3390/en18174747",
+        "venue": "Energies",
+        "what_it_does": "This paper presents an in-depth review of cybersecurity challenges and advanced solutions in modern power-generation systems, with particular emphasis on smart grids",
+        "gap": "Future research directions include high-resolution forecasting, adaptive optimization, and the integration of quantum–AI methods to improve scalability, reliability, and resilience.",
+        "our_difference": "adds graph neural network, spoofing / sybil; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.043,
+        "novelty_distance": 0.957
       },
       {
-        "title": "FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal",
+        "title": "Recent Advances in Transformer and Large Language Models for UAV Applications",
         "year": "2026",
-        "url": "https://arxiv.org/abs/2611.33879",
+        "url": "https://doi.org/10.1145/3828658",
         "authors": [
-          "Hieu Man",
-          "Chao Shang",
-          "Rui Dong",
-          "Devang Kulshreshtha",
-          "Yanjun Qi",
-          "Sandesh Swamy"
+          "Hamza Kheddar",
+          "Yassine Habchi",
+          "Mohamed Chahine Ghanem",
+          "Mustapha Hemis",
+          "Dusit Tao Niyato"
         ],
-        "doi": "10.48550/arxiv.2611.33879",
-        "venue": "arXiv",
-        "what_it_does": "When a guardrail rejects an LLM agent's action, its message reaches any attacker observing the trajectory: a fixed refusal leaves benign users unable to recover, whereas an explanation can tell the attacker what to try …",
-        "gap": "No stated limitation; method uses large language model, llm agent",
-        "our_difference": "adds foundation model, privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.029,
-        "novelty_distance": 0.971
+        "doi": "10.1145/3828658",
+        "venue": "ACM Computing Surveys",
+        "what_it_does": "The rapid advancement of Transformer-based models has reshaped the landscape of uncrewed aerial vehicle (UAV) systems by enhancing perception, decision-making, and autonomy",
+        "gap": "No stated limitation; method uses large language model, reinforcement learning, transformer",
+        "our_difference": "adds graph neural network, multimodal transformer, false data injection; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.035,
+        "novelty_distance": 0.965
       },
       {
-        "title": "Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing",
-        "year": "2026",
-        "url": "https://arxiv.org/abs/2611.34036",
+        "title": "Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-based methods",
+        "year": "2025",
+        "url": "https://doi.org/10.1007/s10462-025-11401-9",
         "authors": [
-          "Yusheng Zhao",
-          "Xiao Luo",
-          "Zhiping Xiao",
-          "Ming Zhang"
+          "Mohammed A. Yahya",
+          "Antonio R. Moya",
+          "Sebastián Ventura"
         ],
-        "doi": "10.48550/arxiv.2611.34036",
-        "venue": "arXiv",
-        "what_it_does": "Few-shot adaptation transfers pretrained Vision-Language Models (VLMs) to new domains using a small set of labeled images",
-        "gap": "No stated limitation; method uses large language model, llm agent, multimodal transformer",
-        "our_difference": "adds foundation model, privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.027,
-        "novelty_distance": 0.973
+        "doi": "10.1007/s10462-025-11401-9",
+        "venue": "Artificial Intelligence Review",
+        "what_it_does": "In the field of anomaly detection in time series, remarkable advances based on deep learning methodologies and, more specifically, reconstruction-based methods have been proposed",
+        "gap": "No stated limitation; method uses a conventional pipeline",
+        "our_difference": "adds graph neural network, multimodal transformer, false data injection; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.032,
+        "novelty_distance": 0.968
       }
     ],
-    "min_novelty_distance": 0.92,
+    "min_novelty_distance": 0.957,
     "verdict": "clear"
   },
   "top_papers": [
     {
-      "id": "doi:10.1080/15472450.2026.2769177",
-      "title": "Investigating traffic impacts of arterial cooperative driving automation on traffic flow via X-in-the-loop experiments",
-      "url": "https://doi.org/10.1080/15472450.2026.2769177",
-      "doi": "10.1080/15472450.2026.2769177",
+      "id": "doi:10.1016/j.clema.2026.100450",
+      "title": "Performance of Lithium-ion and Sodium-ion batteries for fast charging of electric vehicles: State-of-the-art review",
+      "url": "https://doi.org/10.1016/j.clema.2026.100450",
+      "doi": "10.1016/j.clema.2026.100450",
       "labs": [
-        "UC Berkeley"
+        "MIT"
       ],
       "code_links": [],
       "scores": {
-        "novelty": 0.729,
+        "novelty": 0.75,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.775,
-        "composite": 0.612
+        "alignment": 1.0,
+        "composite": 0.708
       }
     },
     {
-      "id": "doi:10.1007/s11263-026-03073-x",
-      "title": "SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representation Learning",
-      "url": "https://doi.org/10.1007/s11263-026-03073-x",
-      "doi": "10.1007/s11263-026-03073-x",
+      "id": "doi:10.1016/j.isci.2026.118306",
+      "title": "Fuel-price dynamics and technology deployment in the UK power sector toward carbon neutrality",
+      "url": "https://doi.org/10.1016/j.isci.2026.118306",
+      "doi": "10.1016/j.isci.2026.118306",
+      "labs": [
+        "University of Cambridge"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.724,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.463,
+        "composite": 0.486
+      }
+    },
+    {
+      "id": "doi:10.1016/j.asej.2026.104529",
+      "title": "Sustainable energy management of renewable resources integration using temporal evolution Network-Learning in smart grids",
+      "url": "https://www.semanticscholar.org/paper/9f433ded363d6722d8fa278cfc1b8f8a5276b491",
+      "doi": "10.1016/j.asej.2026.104529",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.75,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.686,
+        "composite": 0.462
+      }
+    },
+    {
+      "id": "doi:10.5281/zenodo.24623549",
+      "title": "Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert",
+      "url": "https://doi.org/10.5281/zenodo.24623549",
+      "doi": "10.5281/zenodo.24623549",
+      "labs": [
+        "Apple"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 1.0,
+        "momentum": 0.8,
+        "reproducibility": 0,
+        "alignment": 0.036,
+        "composite": 0.424
+      }
+    },
+    {
+      "id": "doi:10.1002/adfm.79872",
+      "title": "Sharp‐Interface NbO x /HfO 2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Computing",
+      "url": "https://doi.org/10.1002/adfm.79872",
+      "doi": "10.1002/adfm.79872",
+      "labs": [
+        "MIT"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.75,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.144,
+        "composite": 0.365
+      }
+    },
+    {
+      "id": "doi:10.1016/j.compeleceng.2026.111695",
+      "title": "Digital twin and 5G NR V2X enabled vehicular fog computing framework for delay-sensitive distributed applications",
+      "url": "https://www.semanticscholar.org/paper/a9b10e9c3f9746ece4fde8618ac6616913cdcec6",
+      "doi": "10.1016/j.compeleceng.2026.111695",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.75,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.407,
+        "composite": 0.35
+      }
+    },
+    {
+      "id": "doi:10.1002/sys.70099",
+      "title": "Optimizing Flexible Complex Systems With Coupled and Co‐Evolving Subsystems Under Operational Uncertainties",
+      "url": "https://doi.org/10.1002/sys.70099",
+      "doi": "10.1002/sys.70099",
+      "labs": [
+        "Georgia Tech"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.737,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.055,
+        "composite": 0.326
+      }
+    },
+    {
+      "id": "doi:10.4204/eptcs.458.1",
+      "title": "Expressiveness, Separation and Complexity Analyses on Multiparty Session Types: Invited Presentation at the Combined 33rd International Workshop on Expressiveness in Concurrency and 23rd Workshop on Structural Operational Semantics",
+      "url": "https://doi.org/10.4204/eptcs.458.1",
+      "doi": "10.4204/eptcs.458.1",
       "labs": [
         "University of Oxford"
       ],
-      "code_links": [
-        "https://github.com/fmthoker/SEVERE-BENCHMARK-plus-plus"
-      ],
-      "scores": {
-        "novelty": 0.968,
-        "momentum": 0.761,
-        "reproducibility": 0.6,
-        "alignment": 0.078,
-        "composite": 0.516
-      }
-    },
-    {
-      "id": "doi:10.53941/tgina.2026.100010",
-      "title": "Meta-Learned Modality-Weighted Knowledge Distillation for Robust Multi-Modal Learning with Missing Data",
-      "url": "https://doi.org/10.53941/tgina.2026.100010",
-      "doi": "10.53941/tgina.2026.100010",
-      "labs": [
-        "University of Oxford"
-      ],
-      "code_links": [
-        "https://github.com/billhhh/MetaKD"
-      ],
-      "scores": {
-        "novelty": 0.984,
-        "momentum": 0.8,
-        "reproducibility": 0.6,
-        "alignment": 0.019,
-        "composite": 0.504
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.33879",
-      "title": "FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal",
-      "url": "https://arxiv.org/abs/2611.33879",
-      "doi": "10.48550/arxiv.2611.33879",
-      "labs": [
-        "Amazon Science"
-      ],
       "code_links": [],
       "scores": {
-        "novelty": 0.991,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.237,
-        "composite": 0.503
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.33612",
-      "title": "Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory",
-      "url": "https://arxiv.org/abs/2611.33612",
-      "doi": "10.48550/arxiv.2611.33612",
-      "labs": [
-        "Microsoft Research",
-        "University of Washington"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.975,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.189,
-        "composite": 0.479
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.34509",
-      "title": "Long-Horizon Planning with Latent World Models via Graph Anchors",
-      "url": "https://arxiv.org/abs/2611.34509",
-      "doi": "10.48550/arxiv.2611.34509",
-      "labs": [
-        "University of Oxford"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.69,
+        "novelty": 0.75,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.403,
-        "composite": 0.453
+        "alignment": 0.0,
+        "composite": 0.307
       }
     },
     {
-      "id": "doi:10.48550/arxiv.2611.33593",
-      "title": "Optimization of a Hybrid Solar-Biogas-Battery Energy Storage Microgrid: A Case Study",
-      "url": "https://arxiv.org/abs/2611.33593",
-      "doi": "10.48550/arxiv.2611.33593",
-      "labs": [
-        "Carnegie Mellon University"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.699,
-        "momentum": 0.6,
-        "reproducibility": 0,
-        "alignment": 0.388,
-        "composite": 0.45
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.33874",
-      "title": "X-Matte: VAE-Free Pixel-Space Flow Matching for Single-Step Image Matting",
-      "url": "https://arxiv.org/abs/2611.33874",
-      "doi": "10.48550/arxiv.2611.33874",
+      "id": "doi:10.1038/s41523-026-01083-z",
+      "title": "A 10-year breast cancer risk model based on image-data mediates modifiable risk factors of breast cancer",
+      "url": "https://doi.org/10.1038/s41523-026-01083-z",
+      "doi": "10.1038/s41523-026-01083-z",
       "labs": [
         "University of Cambridge"
       ],
@@ -356,78 +366,59 @@
         "novelty": 0.75,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.355,
-        "composite": 0.45
+        "alignment": 0.0,
+        "composite": 0.307
       }
     },
     {
-      "id": "doi:10.1016/j.cor.2026.107748",
-      "title": "Spatio-temporal pricing optimization for ultra-large EV charging stations considering user behavior",
-      "url": "https://doi.org/10.1016/j.cor.2026.107748",
-      "doi": "10.1016/j.cor.2026.107748",
-      "labs": [],
+      "id": "doi:10.1016/j.cryobiol.2026.105834",
+      "title": "DIELECTRIC PROPERTY MEASUREMENT OF VITRIFICATION SOLUTIONS TO IMPROVE ELECTROMAGNETIC REWARMING FOR CRYOPRESERVATION",
+      "url": "https://doi.org/10.1016/j.cryobiol.2026.105834",
+      "doi": "10.1016/j.cryobiol.2026.105834",
+      "labs": [
+        "University of Washington"
+      ],
       "code_links": [],
       "scores": {
         "novelty": 0.75,
-        "momentum": 0.0,
-        "reproducibility": 0,
-        "alignment": 0.652,
-        "composite": 0.448
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.33555",
-      "title": "PeerReveal: Learning to Generalize in AI Peer Review Detection",
-      "url": "https://arxiv.org/abs/2611.33555",
-      "doi": "10.48550/arxiv.2611.33555",
-      "labs": [
-        "Carnegie Mellon University"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.731,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.317,
-        "composite": 0.43
+        "alignment": 0.0,
+        "composite": 0.307
       }
     },
     {
-      "id": "doi:10.48550/arxiv.2611.33915",
-      "title": "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.33915",
-      "doi": "10.48550/arxiv.2611.33915",
+      "id": "doi:10.1016/j.cryobiol.2026.105731",
+      "title": "BUILDING AN AI-DRIVEN DISCOVERY ENGINE FOR CRYOBIOLOGY",
+      "url": "https://doi.org/10.1016/j.cryobiol.2026.105731",
+      "doi": "10.1016/j.cryobiol.2026.105731",
       "labs": [
-        "Microsoft Research"
+        "MIT"
       ],
       "code_links": [],
-      "scores": {
-        "novelty": 0.96,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.053,
-        "composite": 0.421
-      }
-    },
-    {
-      "id": "doi:10.48550/arxiv.2611.33817",
-      "title": "SentryWard: Formal Verification of Warp-Specialized GPU Kernels",
-      "url": "https://arxiv.org/abs/2611.33817",
-      "doi": "10.48550/arxiv.2611.33817",
-      "labs": [
-        "Stanford University",
-        "Carnegie Mellon University",
-        "UIUC"
-      ],
-      "code_links": [
-        "https://github.com/gpu-verifier/sentryward"
-      ],
       "scores": {
         "novelty": 0.75,
         "momentum": 0.6,
-        "reproducibility": 0.6,
-        "alignment": 0.051,
-        "composite": 0.418
+        "reproducibility": 0,
+        "alignment": 0.0,
+        "composite": 0.307
+      }
+    },
+    {
+      "id": "doi:10.1007/s11814-026-00895-w",
+      "title": "Surface Modification of Zn Anodes by Phosphoric Acid Etching for Stable Zn Plating/Stripping in Aqueous Electrolytes",
+      "url": "https://doi.org/10.1007/s11814-026-00895-w",
+      "doi": "10.1007/s11814-026-00895-w",
+      "labs": [
+        "Georgia Tech"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.75,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.0,
+        "composite": 0.307
       }
     }
   ],
@@ -437,7 +428,7 @@
         {
           "id": "fig1",
           "type": "architecture_diagram",
-          "title": "AEGIS-ST pipeline",
+          "title": "FLOWSENTRY pipeline",
           "nodes": [
             "Ingest",
             "Temporal encoder",
@@ -457,9 +448,9 @@
           "y": "MAE",
           "series": [
             "proposed",
-            "Chronos",
-            "TimesFM",
-            "Moirai (uni2ts)"
+            "iTransformer",
+            "Time-Series-Library",
+            "Chronos"
           ],
           "facet": "attack_budget_epsilon"
         },
@@ -471,13 +462,13 @@
             "Full model",
             "- trust head",
             "- adversarial curriculum",
-            "- Agent spatial mixer",
-            "TSFM → Transformer encoder"
+            "- STGNN spatial mixer",
+            "MMT → Transformer encoder"
           ],
           "cols": [
-            "MAE / RMSE / MAPE at 15/30/60 min",
-            "transfer error to unseen city",
-            "inference latency per graph"
+            "MAE / MAPE of trip energy (kWh, L)",
+            "CO2 error (g/km)",
+            "zero-shot error on unseen vehicles"
           ]
         },
         {
@@ -485,7 +476,8 @@
           "type": "roc_curve",
           "title": "Trust-head detection per attack class",
           "classes": [
-            "privacy inference"
+            "false data injection",
+            "spoofing / sybil"
           ]
         }
       ],
@@ -500,16 +492,18 @@
           "type": "main_results",
           "rows": [
             "proposed",
-            "Chronos",
-            "TimesFM",
-            "Moirai (uni2ts)",
+            "iTransformer",
             "Time-Series-Library",
-            "ART"
+            "Chronos",
+            "Graph WaveNet",
+            "DCRNN",
+            "PyTorch Geometric"
           ],
           "cols": [
-            "MAE / RMSE / MAPE at 15/30/60 min",
-            "transfer error to unseen city",
-            "inference latency per graph",
+            "MAE / MAPE of trip energy (kWh, L)",
+            "CO2 error (g/km)",
+            "zero-shot error on unseen vehicles",
+            "calibration (PICP) of prediction intervals",
             "detection latency (ms)"
           ],
           "highlight": "best_per_column"
@@ -518,9 +512,9 @@
           "id": "tab3",
           "type": "dataset_summary",
           "rows": [
-            "METR-LA / PEMS-BAY",
-            "LargeST",
-            "Eclipse SUMO",
+            "Vehicle Energy Dataset (VED)",
+            "eVED (extended VED)",
+            "Open Power System Data - time series",
             "VeReMi / VeReMi Extension"
           ]
         }
@@ -583,21 +577,21 @@
     }
   },
   "bibtex": {
-    "liu2026investigating": "@article{liu2026investigating,\n  title = {{Investigating traffic impacts of arterial cooperative driving automation on traffic flow via X-in-the-loop experiments}},\n  author = {Hao Liu and Alex A. Kurzhanskiy and Wanshi Hong and Xiao-Yun Lu},\n  year = {2026},\n  journal = {Journal of Intelligent Transportation Systems},\n  doi = {10.1080/15472450.2026.2769177},\n  url = {https://doi.org/10.1080/15472450.2026.2769177}\n}",
-    "thoker2026severe": "@article{thoker2026severe,\n  title = {{SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representation Learning}},\n  author = {Fida Mohammad Thoker and Letian Jiang and Chen Zhao and Piyush Bagad and Hazel Doughty and Bernard Ghanem and Cees G. M. Snoek},\n  year = {2026},\n  journal = {International Journal of Computer Vision},\n  doi = {10.1007/s11263-026-03073-x},\n  url = {https://doi.org/10.1007/s11263-026-03073-x}\n}",
-    "hu2026meta": "@article{hu2026meta,\n  title = {{Meta-Learned Modality-Weighted Knowledge Distillation for Robust Multi-Modal Learning with Missing Data}},\n  author = {Wang Hu and Salma Hassan and Yuyuan Liu and Congbo Ma and Yuanhong Chen and Qing Li and Jiahui Geng and Bingjie Wang and Yu‐Shi Tian and Yutong Xie and Jodie Avery and Mary Louise Hull and others},\n  year = {2026},\n  journal = {Transactions on Graph Intelligence and Network Applications},\n  doi = {10.53941/tgina.2026.100010},\n  url = {https://doi.org/10.53941/tgina.2026.100010}\n}",
-    "man2026fork": "@misc{man2026fork,\n  title = {{FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal}},\n  author = {Hieu Man and Chao Shang and Rui Dong and Devang Kulshreshtha and Yanjun Qi and Sandesh Swamy},\n  year = {2026},\n  eprint = {2611.33879},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33879},\n  url = {https://arxiv.org/abs/2611.33879}\n}",
-    "zhang2026failure": "@misc{zhang2026failure,\n  title = {{Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory}},\n  author = {Tianmai M. Zhang and Hoda Shajari and Amr Hendy and Xiaohu Liu and Piyush Behre and Omar Zia Khan and Ankur Gupta},\n  year = {2026},\n  eprint = {2611.33612},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33612},\n  url = {https://arxiv.org/abs/2611.33612}\n}",
-    "sakib2026long": "@misc{sakib2026long,\n  title = {{Long-Horizon Planning with Latent World Models via Graph Anchors}},\n  author = {Syed Nazmus Sakib and Abdul Monaf Chowdhury and Peizhen Li and Nafiul Haque and Chandak Chakma and Md Mehedi Hasan and Zehong Cao and Shifat E. Arman},\n  year = {2026},\n  eprint = {2611.34509},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.34509},\n  url = {https://arxiv.org/abs/2611.34509}\n}",
-    "elomunait2026optimization": "@misc{elomunait2026optimization,\n  title = {{Optimization of a Hybrid Solar-Biogas-Battery Energy Storage Microgrid: A Case Study}},\n  author = {John Elomunait and Jesse Thornburg},\n  year = {2026},\n  eprint = {2611.33593},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33593},\n  url = {https://arxiv.org/abs/2611.33593}\n}",
-    "wang2026matte": "@misc{wang2026matte,\n  title = {{X-Matte: VAE-Free Pixel-Space Flow Matching for Single-Step Image Matting}},\n  author = {Zanyi Wang and Jiaang Li and Dengyang Jiang and Ziru Wang and Chengzu Li and Davit Abrahamyan and Harry Yang and Serge Belongie and Mengmeng Wang},\n  year = {2026},\n  eprint = {2611.33874},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33874},\n  url = {https://arxiv.org/abs/2611.33874}\n}",
-    "wang2027spatio": "@article{wang2027spatio,\n  title = {{Spatio-temporal pricing optimization for ultra-large EV charging stations considering user behavior}},\n  author = {Xiuxian Wang and Shirui Zeng and Honggang Wang and Na Geng},\n  year = {2027},\n  journal = {Computers \\&amp; Operations Research},\n  doi = {10.1016/j.cor.2026.107748},\n  url = {https://doi.org/10.1016/j.cor.2026.107748}\n}",
-    "li2026peerreveal": "@misc{li2026peerreveal,\n  title = {{PeerReveal: Learning to Generalize in AI Peer Review Detection}},\n  author = {Zi Li and André V. Duarte and Lei Li},\n  year = {2026},\n  eprint = {2611.33555},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33555},\n  url = {https://arxiv.org/abs/2611.33555}\n}",
-    "guan2026seek": "@misc{guan2026seek,\n  title = {{SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation}},\n  author = {Zeyang Guan and Qihao Zhao and Rui Gong and Zhang Haitian and Yalun Dai and Yangyu Huang and Lingao Xiao and Haozhe Du and Xuehui Yu and Ye Lu and Jianjun Gao and Ruoyu Wang and others},\n  year = {2026},\n  eprint = {2611.33915},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33915},\n  url = {https://arxiv.org/abs/2611.33915}\n}",
-    "wu2026sentryward": "@misc{wu2026sentryward,\n  title = {{SentryWard: Formal Verification of Warp-Specialized GPU Kernels}},\n  author = {Mengdi Wu and Sreeram Vennam and Stephen Mell and Ziwei Zhou and Advay Kadam and Xinhao Cheng and François Costa and Alex Aiken and Oded Padon and Zhihao Jia},\n  year = {2026},\n  eprint = {2611.33817},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33817},\n  url = {https://arxiv.org/abs/2611.33817}\n}",
-    "guan2026seeka": "@misc{guan2026seeka,\n  title = {{SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation}},\n  author = {Zeyang Guan and Qihao Zhao and Rui Gong and Zhang Haitian and Yalun Dai and Yangyu Huang},\n  year = {2026},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33915},\n  url = {https://arxiv.org/abs/2611.33915}\n}",
-    "man2026forka": "@misc{man2026forka,\n  title = {{FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal}},\n  author = {Hieu Man and Chao Shang and Rui Dong and Devang Kulshreshtha and Yanjun Qi and Sandesh Swamy},\n  year = {2026},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.33879},\n  url = {https://arxiv.org/abs/2611.33879}\n}",
-    "zhao2026shot": "@misc{zhao2026shot,\n  title = {{Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing}},\n  author = {Yusheng Zhao and Xiao Luo and Zhiping Xiao and Ming Zhang},\n  year = {2026},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2611.34036},\n  url = {https://arxiv.org/abs/2611.34036}\n}"
+    "jahan2026performance": "@article{jahan2026performance,\n  title = {{Performance of Lithium-ion and Sodium-ion batteries for fast charging of electric vehicles: State-of-the-art review}},\n  author = {Nosrat Jahan and Yasser A. Hassan and Fares A. AlMomani and Ju Li and Khalid Abualsaud and Ahmed Khalifa and Ahmed Mohamed Massoud},\n  year = {2026},\n  journal = {Cleaner Materials},\n  doi = {10.1016/j.clema.2026.100450},\n  url = {https://doi.org/10.1016/j.clema.2026.100450}\n}",
+    "yousef2026fuel": "@article{yousef2026fuel,\n  title = {{Fuel-price dynamics and technology deployment in the UK power sector toward carbon neutrality}},\n  author = {Roghayeh Yousef and David M. Reiner and Niall Mac Dowell},\n  year = {2026},\n  journal = {iScience},\n  doi = {10.1016/j.isci.2026.118306},\n  url = {https://doi.org/10.1016/j.isci.2026.118306}\n}",
+    "alnuman2027sustainable": "@article{alnuman2027sustainable,\n  title = {{Sustainable energy management of renewable resources integration using temporal evolution Network-Learning in smart grids}},\n  author = {H. Alnuman and A. Fathy and K. Kaâniche and Ahmed Alshahir and Shahr A. Alshahr and Ghulam Abbas and Amr H. Yousef and E. Touti},\n  year = {2027},\n  journal = {Ain Shams Engineering Journal},\n  doi = {10.1016/j.asej.2026.104529},\n  url = {https://www.semanticscholar.org/paper/9f433ded363d6722d8fa278cfc1b8f8a5276b491}\n}",
+    "khidre2026sparse": "@article{khidre2026sparse,\n  title = {{Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert}},\n  author = {Ahmed Khidre and Junyi Li and Sai Kavya Marthala and Marquise Rosier and Edric Castel Hao},\n  year = {2026},\n  journal = {Zenodo (CERN European Organization for Nuclear Research)},\n  doi = {10.5281/zenodo.24623549},\n  url = {https://doi.org/10.5281/zenodo.24623549}\n}",
+    "zulfiqar2026sharp": "@article{zulfiqar2026sharp,\n  title = {{Sharp‐Interface NbO x /HfO 2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Computing}},\n  author = {Muhammad Wajid Zulfiqar and Rimsha Zulfiqar and Sobia Nisar and Rana Faryad Ali and Abdul Rehman and Muneeb Ahmad and Muhammad Rabeel and Hammad Ghazanfar and Jaehyun Park and Honggyun Kim and Ali Alsalme and Ghulam Dastgeer and others},\n  year = {2026},\n  journal = {Advanced Functional Materials},\n  doi = {10.1002/adfm.79872},\n  url = {https://doi.org/10.1002/adfm.79872}\n}",
+    "ahmad2027digital": "@article{ahmad2027digital,\n  title = {{Digital twin and 5G NR V2X enabled vehicular fog computing framework for delay-sensitive distributed applications}},\n  author = {Ayaz Ahmad and Wilayat Khan},\n  year = {2027},\n  journal = {Computers \\& electrical engineering},\n  doi = {10.1016/j.compeleceng.2026.111695},\n  url = {https://www.semanticscholar.org/paper/a9b10e9c3f9746ece4fde8618ac6616913cdcec6}\n}",
+    "ho2026optimizing": "@article{ho2026optimizing,\n  title = {{Optimizing Flexible Complex Systems With Coupled and Co‐Evolving Subsystems Under Operational Uncertainties}},\n  author = {Koki Ho and Masafumi Isaji and Malav Patel and Kayla Garoust},\n  year = {2026},\n  journal = {Systems Engineering},\n  doi = {10.1002/sys.70099},\n  url = {https://doi.org/10.1002/sys.70099}\n}",
+    "yoshida2026expressiveness": "@article{yoshida2026expressiveness,\n  title = {{Expressiveness, Separation and Complexity Analyses on Multiparty Session Types: Invited Presentation at the Combined 33rd International Workshop on Expressiveness in Concurrency and 23rd Workshop on Structural Operational Semantics}},\n  author = {Nobuko Yoshida},\n  year = {2026},\n  journal = {Electronic Proceedings in Theoretical Computer Science},\n  doi = {10.4204/eptcs.458.1},\n  url = {https://doi.org/10.4204/eptcs.458.1}\n}",
+    "eriksson2026year": "@article{eriksson2026year,\n  title = {{A 10-year breast cancer risk model based on image-data mediates modifiable risk factors of breast cancer}},\n  author = {Mikael Eriksson and Kamila Czene and Per Hall and Antonis C. Antoniou},\n  year = {2026},\n  journal = {npj Breast Cancer},\n  doi = {10.1038/s41523-026-01083-z},\n  url = {https://doi.org/10.1038/s41523-026-01083-z}\n}",
+    "wang2026dielectric": "@article{wang2026dielectric,\n  title = {{DIELECTRIC PROPERTY MEASUREMENT OF VITRIFICATION SOLUTIONS TO IMPROVE ELECTROMAGNETIC REWARMING FOR CRYOPRESERVATION}},\n  author = {Wenzhao Wang and Tianpu Li and Zihan Diao and Hailey J. Sato and Chinmayee Kuntulu and Taiyi Feng and Xiao Ma and Ruidong Ma and Shen Ren and Zhiquan Shu and Dayong Gao},\n  year = {2026},\n  journal = {Cryobiology},\n  doi = {10.1016/j.cryobiol.2026.105834},\n  url = {https://doi.org/10.1016/j.cryobiol.2026.105834}\n}",
+    "powellpalm2026building": "@article{powellpalm2026building,\n  title = {{BUILDING AN AI-DRIVEN DISCOVERY ENGINE FOR CRYOBIOLOGY}},\n  author = {Matthew J. Powell-Palm and Markus J. Buehler and Jonathan L. Belof and Christopher Austin and Sebastian Eriksson Giwa and Adam Z. Higgins},\n  year = {2026},\n  journal = {Cryobiology},\n  doi = {10.1016/j.cryobiol.2026.105731},\n  url = {https://doi.org/10.1016/j.cryobiol.2026.105731}\n}",
+    "moon2026surface": "@article{moon2026surface,\n  title = {{Surface Modification of Zn Anodes by Phosphoric Acid Etching for Stable Zn Plating/Stripping in Aqueous Electrolytes}},\n  author = {Chaerin Moon and Oh‐Hyun Kwon and 원종호 and Jihyeon Kang and Hojong Eom and Doehyeob Yoo and Inho Nam},\n  year = {2026},\n  journal = {Korean Journal of Chemical Engineering},\n  doi = {10.1007/s11814-026-00895-w},\n  url = {https://doi.org/10.1007/s11814-026-00895-w}\n}",
+    "ishfaq2025enhancing": "@article{ishfaq2025enhancing,\n  title = {{Enhancing Smart Grid Security and Efficiency: AI, Energy Routing, and T\\&D Innovations (A Review)}},\n  author = {Hassam Ishfaq and Sania Kanwal and Sadeed Anwar and Mubarak Abdussalam and Waqas Amin},\n  year = {2025},\n  journal = {Energies},\n  doi = {10.3390/en18174747},\n  url = {https://doi.org/10.3390/en18174747}\n}",
+    "kheddar2026recent": "@article{kheddar2026recent,\n  title = {{Recent Advances in Transformer and Large Language Models for UAV Applications}},\n  author = {Hamza Kheddar and Yassine Habchi and Mohamed Chahine Ghanem and Mustapha Hemis and Dusit Tao Niyato},\n  year = {2026},\n  journal = {ACM Computing Surveys},\n  doi = {10.1145/3828658},\n  url = {https://doi.org/10.1145/3828658}\n}",
+    "yahya2025deep": "@article{yahya2025deep,\n  title = {{Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-based methods}},\n  author = {Mohammed A. Yahya and Antonio R. Moya and Sebastián Ventura},\n  year = {2025},\n  journal = {Artificial Intelligence Review},\n  doi = {10.1007/s10462-025-11401-9},\n  url = {https://doi.org/10.1007/s10462-025-11401-9}\n}"
   },
   "llm": {
     "used": false,
@@ -605,6 +599,6 @@
   },
   "prose_check": {
     "cliche_violations": [],
-    "sentence_length_stdev": 12.76
+    "sentence_length_stdev": 10.64
   }
 }

@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 490,
-  "ideas_generated": 4,
-  "last_run_date": "2026-11-28",
-  "new_papers_today": 41,
-  "crawled_today": 423,
-  "with_code_today": 3,
-  "lab_affiliated_today": 40,
-  "top_gap": "foundation model x Smart & sustainable transportation",
+  "papers_tracked": 502,
+  "ideas_generated": 5,
+  "last_run_date": "2026-11-29",
+  "new_papers_today": 12,
+  "crawled_today": 190,
+  "with_code_today": 0,
+  "lab_affiliated_today": 10,
+  "top_gap": "multimodal transformer x Predictive energy & emissions modeling",
   "novelty_verdict": "clear",
-  "run_seconds": 192.18,
+  "run_seconds": 5.0,
   "version": "0.1.0"
 }

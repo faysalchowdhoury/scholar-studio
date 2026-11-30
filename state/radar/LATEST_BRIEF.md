@@ -1,30 +1,30 @@
-# Scholar Radar Daily Brief: 2026-11-28
+# Scholar Radar Daily Brief: 2026-11-29
 
-> 41 new works screened (openalex: 102, arxiv: 200, semantic_scholar: 100, crossref: 50, rss: 2). Profile: *ML for Smart & Sustainable Transportation and Grid-Interactive Cyber-Physical Systems*. Gap selected: **foundation model × Smart & sustainable transportation** (gap score 5.349).
+> 12 new works screened (openalex: 41, arxiv: 0, semantic_scholar: 100, crossref: 50, rss: 0). Profile: *ML for Smart & Sustainable Transportation and Grid-Interactive Cyber-Physical Systems*. Gap selected: **multimodal transformer × Predictive energy & emissions modeling** (gap score 3.82).
 
 ## 1. Working Title & Target Venues
 
-**AEGIS-ST: Attack-Aware Foundation-Model Forecasting with Agentic Triage for Network Traffic under Privacy Inference Attacks**
+**FLOWSENTRY: Attack-Aware Multimodal Forecasting with Graph Message Passing for Vehicle Energy and Emissions under False Data Injection**
 
-Target venues: IEEE T-ITS, KDD, NeurIPS, Transportation Research Part C, IEEE S&P, ACM CCS
+Target venues: Applied Energy, IEEE T-ITS, Transportation Research Part D, NeurIPS (Datasets & Benchmarks), IEEE S&P, ACM CCS
 
 ## 2. Structured Abstract Draft
 
-- **Background.** Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city.
-- **Gap.** Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation" (Microsoft Research), which shows the foundation model family moving fast. Of the 41 new papers we screened, none pairs foundation models with network traffic.
-- **Method.** We propose AEGIS-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with a tool-using LLM agent for operator triage that calls forecasting and detection tools, then explains its decision trace to an operator. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with privacy inference and privacy inference perturbations drawn from an explicit threat model.
-- **Evaluation.** The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms).
+- **Background.** Energy and emissions estimates drive eco-routing, fleet electrification and carbon accounting, yet most models are fitted per vehicle type and degrade on unseen routes, weather and drivers.
+- **Gap.** Recent multimodal transformer work is aimed at language and generic benchmarks, not at the trip-level energy and CO2 trace under attack. Today's crawl surfaced "Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert" (Apple), which shows the multimodal transformer family moving fast. Of the 12 new papers we screened, none pairs multimodal transformers with vehicle energy & emissions.
+- **Method.** We propose FLOWSENTRY. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with a spatio-temporal graph neural network that propagates information over a learned adjacency between sensors. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with false data injection and spoofing / sybil perturbations drawn from an explicit threat model.
+- **Evaluation.** The protocol uses Vehicle Energy Dataset (VED) and eVED (extended VED), compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / MAPE of trip energy (kWh, L) together with detection latency (ms).
 - **Contribution.** If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.
 
 **Full paragraph:**
 
-Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city. Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation" (Microsoft Research), which shows the foundation model family moving fast. Of the 41 new papers we screened, none pairs foundation models with network traffic. We propose AEGIS-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with a tool-using LLM agent for operator triage that calls forecasting and detection tools, then explains its decision trace to an operator. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with privacy inference and privacy inference perturbations drawn from an explicit threat model. The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.
+Energy and emissions estimates drive eco-routing, fleet electrification and carbon accounting, yet most models are fitted per vehicle type and degrade on unseen routes, weather and drivers. Recent multimodal transformer work is aimed at language and generic benchmarks, not at the trip-level energy and CO2 trace under attack. Today's crawl surfaced "Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert" (Apple), which shows the multimodal transformer family moving fast. Of the 12 new papers we screened, none pairs multimodal transformers with vehicle energy & emissions. We propose FLOWSENTRY. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with a spatio-temporal graph neural network that propagates information over a learned adjacency between sensors. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with false data injection and spoofing / sybil perturbations drawn from an explicit threat model. The protocol uses Vehicle Energy Dataset (VED) and eVED (extended VED), compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / MAPE of trip energy (kWh, L) together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.
 
-*Keywords:* foundation model, llm agent, network traffic, privacy inference, robust forecasting, anomaly detection
+*Keywords:* multimodal transformer, graph neural network, vehicle energy & emissions, false data injection, robust forecasting, anomaly detection
 
 ## 3. Problem Statement & Notation
 
-Given a dynamic graph $G_t$ and a possibly manipulated history $\tilde{X}$, learn $f_\theta$ that forecasts sensor-level traffic state over horizon $H$ while producing per-node trust scores $s_\omega$, such that worst-case error under the threat set $\Delta$ stays within a factor $(1+\kappa)$ of clean error and detection latency stays below a safety budget $\tau$.
+Given a dynamic graph $G_t$ and a possibly manipulated history $\tilde{X}$, learn $f_\theta$ that forecasts trip-level energy and CO2 trace over horizon $H$ while producing per-node trust scores $s_\omega$, such that worst-case error under the threat set $\Delta$ stays within a factor $(1+\kappa)$ of clean error and detection latency stays below a safety budget $\tau$.
 
 ```latex
 G_t = (\mathcal{V}, \mathcal{E}_t, \mathbf{A}_t)\ \text{dynamic graph of } N=|\mathcal{V}| \text{ nodes (stations / vehicles / sensors)}
@@ -36,12 +36,12 @@ f_\theta = h_\phi \circ g_\psi\ \text{with temporal encoder } g_\psi \text{ and 
 
 ## 4. Proposed System Architecture / Algorithm Pipeline
 
-1. Ingest: windowed telemetry (sensor-level traffic state) + road/feeder graph snapshot $G_t$.
-2. Temporal encoder: pretrained time-series foundation model with lightweight adapters per node (reuses a model pretrained on billions of time points and adapts it with a few thousand parameters).
-3. Spatial mixer: tool-using LLM agent for operator triage (calls forecasting and detection tools, then explains its decision trace to an operator).
+1. Ingest: windowed telemetry (trip-level energy and CO2 trace) + road/feeder graph snapshot $G_t$.
+2. Temporal encoder: multimodal transformer fusing telemetry, maps and text per node (aligns time series, road-graph tokens and operator notes in one attention space).
+3. Spatial mixer: spatio-temporal graph neural network (propagates information over a learned adjacency between sensors).
 4. Trust head: residual-consistency scorer $s_\omega$ comparing each node with its graph neighbours and its own forecast residual.
 5. Gated forecast: down-weight low-trust inputs; output multi-horizon quantiles.
-6. Adversarial curriculum: inner maximisation over privacy inference with budget $\epsilon$ ramp.
+6. Adversarial curriculum: inner maximisation over false data injection, spoofing / sybil with budget $\epsilon$ ramp.
 7. Operator report: forecast, flagged nodes, and an attribution trace per alert.
 
 ```text
@@ -52,100 +52,96 @@ telemetry + G_t ──► temporal encoder ──► spatial mixer ──► tru
 
 ## 5. Novelty Differentiation Table
 
-Reverse-literature check (offline, query: `foundation model llm agent network traffic privacy inference robust forecasting anomaly detection`, 39 candidates). Minimum novelty distance: **0.92** → clear.
+Reverse-literature check (live, query: `multimodal transformer graph neural network vehicle energy & emissions false data injection robust forecasting anomaly detection`, 15 candidates). Minimum novelty distance: **0.957** → clear.
 
 | # | Closest Prior Work | What It Does | Stated Gap | Our Proposed Method | Novelty Distance |
 |---|---|---|---|---|---|
-| 1 | [SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation](https://arxiv.org/abs/2611.33915) (2026) | General-purpose multimodal foundation models enable robots to adapt during deployment from observations and execution feedback, without task-specific demonstrations or training | No stated limitation; method uses foundation model, llm agent, multimodal transformer | adds privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model | 0.92 |
-| 2 | [FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Ref](https://arxiv.org/abs/2611.33879) (2026) | When a guardrail rejects an LLM agent's action, its message reaches any attacker observing the trajectory: a fixed refusal leaves benign users unable to recover, whereas an explanation can tell the attacker what to try … | No stated limitation; method uses large language model, llm agent | adds foundation model, privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model | 0.971 |
-| 3 | [Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing](https://arxiv.org/abs/2611.34036) (2026) | Few-shot adaptation transfers pretrained Vision-Language Models (VLMs) to new domains using a small set of labeled images | No stated limitation; method uses large language model, llm agent, multimodal transformer | adds foundation model, privacy inference; targets Smart & sustainable transportation; joint TSFM+Agent forecasting with an online trust head trained against an explicit threat model | 0.973 |
+| 1 | [Enhancing Smart Grid Security and Efficiency: AI, Energy Routing, and T&D Innovations (A R](https://doi.org/10.3390/en18174747) (2025) | This paper presents an in-depth review of cybersecurity challenges and advanced solutions in modern power-generation systems, with particular emphasis on smart grids | Future research directions include high-resolution forecasting, adaptive optimization, and the integration of quantum–AI methods to improve scalability, reliability, and resilience. | adds graph neural network, spoofing / sybil; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model | 0.957 |
+| 2 | [Recent Advances in Transformer and Large Language Models for UAV Applications](https://doi.org/10.1145/3828658) (2026) | The rapid advancement of Transformer-based models has reshaped the landscape of uncrewed aerial vehicle (UAV) systems by enhancing perception, decision-making, and autonomy | No stated limitation; method uses large language model, reinforcement learning, transformer | adds graph neural network, multimodal transformer, false data injection; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model | 0.965 |
+| 3 | [Deep learning for multivariate time series anomaly detection: an evaluation of reconstruct](https://doi.org/10.1007/s10462-025-11401-9) (2025) | In the field of anomaly detection in time series, remarkable advances based on deep learning methodologies and, more specifically, reconstruction-based methods have been proposed | No stated limitation; method uses a conventional pipeline | adds graph neural network, multimodal transformer, false data injection; targets Predictive energy & emissions modeling; joint MMT+STGNN forecasting with an online trust head trained against an explicit threat model | 0.968 |
 
 ## 6. Datasets, Baselines, Metrics & Ablation Matrix
 
 **Open datasets / simulators**
 
-- [METR-LA / PEMS-BAY](https://github.com/liyaguang/DCRNN): loop-detector speed benchmarks
-- [LargeST](https://github.com/liuxu77/LargeST): 8,600-sensor California benchmark
-- [Eclipse SUMO](https://github.com/eclipse-sumo/sumo): counterfactual scenario generation
+- [Vehicle Energy Dataset (VED)](https://github.com/gsoh/VED): 383 vehicles, fuel/energy + GPS
+- [eVED (extended VED)](https://github.com/zhangsl2013/eVED): map-matched VED with road attributes
+- [Open Power System Data - time series](https://data.open-power-system-data.org/time_series/): grid carbon intensity proxy
 - [VeReMi / VeReMi Extension](https://veremi-dataset.github.io/): V2X misbehavior (position/speed falsification, Sybil, DoS)
 
 **Open-source baselines**
 
-- [Chronos](https://github.com/amazon-science/chronos-forecasting)
-- [TimesFM](https://github.com/google-research/timesfm)
-- [Moirai (uni2ts)](https://github.com/SalesforceAIResearch/uni2ts)
+- [iTransformer](https://github.com/thuml/iTransformer)
 - [Time-Series-Library](https://github.com/thuml/Time-Series-Library)
-- [ART](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
+- [Chronos](https://github.com/amazon-science/chronos-forecasting)
+- [Graph WaveNet](https://github.com/nnzhan/Graph-WaveNet)
+- [DCRNN](https://github.com/liyaguang/DCRNN)
+- [PyTorch Geometric](https://github.com/pyg-team/pytorch_geometric)
 
-**Metrics:** MAE / RMSE / MAPE at 15/30/60 min; transfer error to unseen city; inference latency per graph; detection latency (ms)
+**Metrics:** MAE / MAPE of trip energy (kWh, L); CO2 error (g/km); zero-shot error on unseen vehicles; calibration (PICP) of prediction intervals; detection latency (ms)
 
 | Variant | Temporal encoder | Spatial mixer | Trust head | Adversarial curriculum |
 |---|---|---|---|---|
 | Full model | ✓ | ✓ | ✓ | ✓ |
 | - trust head | ✓ | ✓ | ✗ | ✓ |
 | - adversarial curriculum | ✓ | ✓ | ✓ | ✗ |
-| - Agent spatial mixer | ✓ | ✗ | ✓ | ✓ |
-| TSFM → Transformer encoder | ✗ | ✓ | ✓ | ✓ |
+| - STGNN spatial mixer | ✓ | ✗ | ✓ | ✓ |
+| MMT → Transformer encoder | ✗ | ✓ | ✓ | ✓ |
 
 ## 7. Today's Top Crawled Papers & Lab Releases
 
 | # | Title | Authors & Lab/University | DOI / arXiv / Blog URL | Code | Why It Matters |
 |---|---|---|---|---|---|
-| 1 | Investigating traffic impacts of arterial cooperative driving automation on traffic flow via X-in-the-loop experiments | Hao Liu, Alex A. Kurzhanskiy, Wanshi Hong et al. (UC Berkeley) | [doi:10.1080/15472450.2026.2769177](https://doi.org/10.1080/15472450.2026.2769177) | – | From uc berkeley; touches smart & sustainable transportation (score 0.61). |
-| 2 | SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representation Learning | Fida Mohammad Thoker, Letian Jiang, Chen Zhao et al. (University of Oxford) | [doi:10.1007/s11263-026-03073-x](https://doi.org/10.1007/s11263-026-03073-x) | [GitHub](https://github.com/fmthoker/SEVERE-BENCHMARK-plus-plus) | From university of oxford; uses transformer; code released (score 0.52). |
-| 3 | Meta-Learned Modality-Weighted Knowledge Distillation for Robust Multi-Modal Learning with Missing Data | Wang Hu, Salma Hassan, Yuyuan Liu et al. (University of Oxford) | [doi:10.53941/tgina.2026.100010](https://doi.org/10.53941/tgina.2026.100010) | [GitHub](https://github.com/billhhh/MetaKD) | From university of oxford; uses multimodal transformer; code released (score 0.50). |
-| 4 | FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal | Hieu Man, Chao Shang, Rui Dong et al. (Amazon Science) | [doi:10.48550/arxiv.2611.33879](https://arxiv.org/abs/2611.33879) | – | From amazon science; uses large language model, llm agent; touches v2x / cyber-physical security (score 0.50). |
-| 5 | Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memo | Tianmai M. Zhang, Hoda Shajari, Amr Hendy et al. (Microsoft Research, University of Washington) | [doi:10.48550/arxiv.2611.33612](https://arxiv.org/abs/2611.33612) | – | From microsoft research, university of washington; uses large language model; touches smart & sustainable transportation (score 0.48). |
-| 6 | Long-Horizon Planning with Latent World Models via Graph Anchors | Syed Nazmus Sakib, Abdul Monaf Chowdhury, Peizhen Li et al. (University of Oxford) | [doi:10.48550/arxiv.2611.34509](https://arxiv.org/abs/2611.34509) | – | From university of oxford; touches smart & sustainable transportation (score 0.45). |
-| 7 | Optimization of a Hybrid Solar-Biogas-Battery Energy Storage Microgrid: A Case Study | John Elomunait, Jesse Thornburg (Carnegie Mellon University) | [doi:10.48550/arxiv.2611.33593](https://arxiv.org/abs/2611.33593) | – | From carnegie mellon university; touches ev charging-load forecasting & grid resilience (score 0.45). |
-| 8 | X-Matte: VAE-Free Pixel-Space Flow Matching for Single-Step Image Matting | Zanyi Wang, Jiaang Li, Dengyang Jiang et al. (University of Cambridge) | [doi:10.48550/arxiv.2611.33874](https://arxiv.org/abs/2611.33874) | – | From university of cambridge; touches smart & sustainable transportation (score 0.45). |
-| 9 | Spatio-temporal pricing optimization for ultra-large EV charging stations considering user behavior | Xiuxian Wang, Shirui Zeng, Honggang Wang et al. | [doi:10.1016/j.cor.2026.107748](https://doi.org/10.1016/j.cor.2026.107748) | – | Touches ev charging-load forecasting & grid resilience (score 0.45). |
-| 10 | PeerReveal: Learning to Generalize in AI Peer Review Detection | Zi Li, André V. Duarte, Lei Li (Carnegie Mellon University) | [doi:10.48550/arxiv.2611.33555](https://arxiv.org/abs/2611.33555) | – | From carnegie mellon university; touches v2x / cyber-physical security (score 0.43). |
-| 11 | SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation | Zeyang Guan, Qihao Zhao, Rui Gong et al. (Microsoft Research) | [doi:10.48550/arxiv.2611.33915](https://arxiv.org/abs/2611.33915) | – | From microsoft research; uses foundation model, llm agent (score 0.42). |
-| 12 | SentryWard: Formal Verification of Warp-Specialized GPU Kernels | Mengdi Wu, Sreeram Vennam, Stephen Mell et al. (Stanford University, Carnegie Mellon University) | [doi:10.48550/arxiv.2611.33817](https://arxiv.org/abs/2611.33817) | [GitHub](https://github.com/gpu-verifier/sentryward) | From stanford university, carnegie mellon university; code released (score 0.42). |
+| 1 | Performance of Lithium-ion and Sodium-ion batteries for fast charging of electric vehicles: State-of-the-art review | Nosrat Jahan, Yasser A. Hassan, Fares A. AlMomani et al. (MIT) | [doi:10.1016/j.clema.2026.100450](https://doi.org/10.1016/j.clema.2026.100450) | – | From mit; touches predictive energy & emissions modeling (score 0.71). |
+| 2 | Fuel-price dynamics and technology deployment in the UK power sector toward carbon neutrality | Roghayeh Yousef, David M. Reiner, Niall Mac Dowell (University of Cambridge) | [doi:10.1016/j.isci.2026.118306](https://doi.org/10.1016/j.isci.2026.118306) | – | From university of cambridge; touches predictive energy & emissions modeling (score 0.49). |
+| 3 | Sustainable energy management of renewable resources integration using temporal evolution Network-Learning in smart grid | H. Alnuman, A. Fathy, K. Kaâniche et al. | [doi:10.1016/j.asej.2026.104529](https://www.semanticscholar.org/paper/9f433ded363d6722d8fa278cfc1b8f8a5276b491) | – | Touches ev charging-load forecasting & grid resilience (score 0.46). |
+| 4 | Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert | Ahmed Khidre, Junyi Li, Sai Kavya Marthala et al. (Apple) | [doi:10.5281/zenodo.24623549](https://doi.org/10.5281/zenodo.24623549) | – | From apple; uses multimodal transformer (score 0.42). |
+| 5 | Sharp‐Interface NbO x /HfO 2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Compu | Muhammad Wajid Zulfiqar, Rimsha Zulfiqar, Sobia Nisar et al. (MIT) | [doi:10.1002/adfm.79872](https://doi.org/10.1002/adfm.79872) | – | From mit (score 0.36). |
+| 6 | Digital twin and 5G NR V2X enabled vehicular fog computing framework for delay-sensitive distributed applications | Ayaz Ahmad, Wilayat Khan | [doi:10.1016/j.compeleceng.2026.111695](https://www.semanticscholar.org/paper/a9b10e9c3f9746ece4fde8618ac6616913cdcec6) | – | Touches v2x / cyber-physical security (score 0.35). |
+| 7 | Optimizing Flexible Complex Systems With Coupled and Co‐Evolving Subsystems Under Operational Uncertainties | Koki Ho, Masafumi Isaji, Malav Patel et al. (Georgia Tech) | [doi:10.1002/sys.70099](https://doi.org/10.1002/sys.70099) | – | From georgia tech (score 0.33). |
+| 8 | Expressiveness, Separation and Complexity Analyses on Multiparty Session Types: Invited Presentation at the Combined 33r | Nobuko Yoshida (University of Oxford) | [doi:10.4204/eptcs.458.1](https://doi.org/10.4204/eptcs.458.1) | – | From university of oxford (score 0.31). |
+| 9 | A 10-year breast cancer risk model based on image-data mediates modifiable risk factors of breast cancer | Mikael Eriksson, Kamila Czene, Per Hall et al. (University of Cambridge) | [doi:10.1038/s41523-026-01083-z](https://doi.org/10.1038/s41523-026-01083-z) | – | From university of cambridge (score 0.31). |
+| 10 | DIELECTRIC PROPERTY MEASUREMENT OF VITRIFICATION SOLUTIONS TO IMPROVE ELECTROMAGNETIC REWARMING FOR CRYOPRESERVATION | Wenzhao Wang, Tianpu Li, Zihan Diao et al. (University of Washington) | [doi:10.1016/j.cryobiol.2026.105834](https://doi.org/10.1016/j.cryobiol.2026.105834) | – | From university of washington (score 0.31). |
+| 11 | BUILDING AN AI-DRIVEN DISCOVERY ENGINE FOR CRYOBIOLOGY | Matthew J. Powell-Palm, Markus J. Buehler, Jonathan L. Belof et al. (MIT) | [doi:10.1016/j.cryobiol.2026.105731](https://doi.org/10.1016/j.cryobiol.2026.105731) | – | From mit (score 0.31). |
+| 12 | Surface Modification of Zn Anodes by Phosphoric Acid Etching for Stable Zn Plating/Stripping in Aqueous Electrolytes | Chaerin Moon, Oh‐Hyun Kwon, 원종호 et al. (Georgia Tech) | [doi:10.1007/s11814-026-00895-w](https://doi.org/10.1007/s11814-026-00895-w) | – | From georgia tech (score 0.31). |
 
 ## 8. Trend Radar
 
-- **Emerging keyphrases:** learning, graph, knowledge, agent, data, image, training, optimization, video, adaptation, memory, evaluation
-- **Architectures today:** llm agent (8), large language model (7), multimodal transformer (4), reinforcement learning (3), foundation model (2), diffusion model (2), transformer (1)
-- **Threat models today:** privacy inference (1)
-- **Datasets mentioned:** –
-- **Cluster** (38 papers): learning, graph, knowledge, agent, data, image
-- **Stated limitations / future-work hooks:**
-  - *SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representa*: "These findings provide a detailed understanding of the capabilities and limitations of current video representation learning approaches and establish a unified benchmark for developing robust and transferable video repre"
-  - *Meta-Learned Modality-Weighted Knowledge Distillation for Robust Multi-Modal Lea*: "However, existing approaches often fail to explicitly model modality importance and struggle to maintain performance when critical modalities are missing."
-  - *Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Acro*: "Large language model agents can self-improve over time by utilizing procedural memory derived from prior task trajectories, yet the distinct utilities of memories derived from local successes and failures remain underexp"
-  - *X-Matte: VAE-Free Pixel-Space Flow Matching for Single-Step Image Matting*: "To address these limitations, we propose X-Matte, a VAE-free pixel-space flow matching framework for single-step image matting."
+- **Emerging keyphrases:** energy, discovery, computing, operational, improve, management, sustainable, stable, deployment, applications, resources, systems
+- **Architectures today:** multimodal transformer (1)
+- **Threat models today:** –
+- **Datasets mentioned:** MNIST (1)
+- **Cluster** (8 papers): energy, improve, management, sustainable, stable, deployment
 - **Ranked cross-domain gaps:**
-  - foundation model × Smart & sustainable transportation: score 5.349 (2 arch papers, 8 domain papers, 0 at the intersection)
-  - multimodal transformer × Smart & sustainable transportation: score 5.349 (4 arch papers, 8 domain papers, 0 at the intersection)
-  - foundation model × EV charging-load forecasting & grid resilience: score 5.1 (2 arch papers, 4 domain papers, 0 at the intersection)
-  - multimodal transformer × EV charging-load forecasting & grid resilience: score 5.1 (4 arch papers, 4 domain papers, 0 at the intersection)
-  - foundation model × V2X / cyber-physical security: score 5.02 (2 arch papers, 3 domain papers, 0 at the intersection)
+  - multimodal transformer × Predictive energy & emissions modeling: score 3.82 (1 arch papers, 3 domain papers, 0 at the intersection)
+  - multimodal transformer × EV charging-load forecasting & grid resilience: score 3.724 (1 arch papers, 2 domain papers, 0 at the intersection)
+  - multimodal transformer × V2X / cyber-physical security: score 3.6 (1 arch papers, 1 domain papers, 0 at the intersection)
+  - multimodal transformer × Smart & sustainable transportation: score 3.6 (1 arch papers, 1 domain papers, 0 at the intersection)
+  - foundation model × Predictive energy & emissions modeling: score 2.02 (0 arch papers, 3 domain papers, 0 at the intersection)
 
 ## 9. Copy-Paste LaTeX Publication Outline
 
 ```latex
 \documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb,booktabs,graphicx,algorithm,algpseudocode,hyperref}
-\title{AEGIS-ST: Attack-Aware Foundation-Model Forecasting with Agentic Triage for Network Traffic under Privacy Inference Attacks}
+\title{FLOWSENTRY: Attack-Aware Multimodal Forecasting with Graph Message Passing for Vehicle Energy and Emissions under False Data Injection}
 \author{Author Names\thanks{Affiliations.}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city. Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced "SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation" (Microsoft Research), which shows the foundation model family moving fast. Of the 41 new papers we screened, none pairs foundation models with network traffic. We propose AEGIS-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with a tool-using LLM agent for operator triage that calls forecasting and detection tools, then explains its decision trace to an operator. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with privacy inference and privacy inference perturbations drawn from an explicit threat model. The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.
+Energy and emissions estimates drive eco-routing, fleet electrification and carbon accounting, yet most models are fitted per vehicle type and degrade on unseen routes, weather and drivers. Recent multimodal transformer work is aimed at language and generic benchmarks, not at the trip-level energy and CO2 trace under attack. Today's crawl surfaced "Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert" (Apple), which shows the multimodal transformer family moving fast. Of the 12 new papers we screened, none pairs multimodal transformers with vehicle energy \& emissions. We propose FLOWSENTRY. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with a spatio-temporal graph neural network that propagates information over a learned adjacency between sensors. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with false data injection and spoofing / sybil perturbations drawn from an explicit threat model. The protocol uses Vehicle Energy Dataset (VED) and eVED (extended VED), compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / MAPE of trip energy (kWh, L) together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.
 \end{abstract}
 \begin{IEEEkeywords}
-foundation model, llm agent, network traffic, privacy inference, robust forecasting, anomaly detection
+multimodal transformer, graph neural network, vehicle energy \& emissions, false data injection, robust forecasting, anomaly detection
 \end{IEEEkeywords}
 
 \section{Introduction}
-% Motivation: Smart \& sustainable transportation; gap: foundation model x Smart \& sustainable transportation under attack.
+% Motivation: Predictive energy \& emissions modeling; gap: multimodal transformer x Predictive energy \& emissions modeling under attack.
 % Contributions (3 bullets): model, trust head + threat model, open benchmark protocol.
-Recent work \cite{liu2026investigating,thoker2026severe,hu2026meta,man2026fork,zhang2026failure} ...
+Recent work \cite{jahan2026performance,yousef2026fuel,alnuman2027sustainable,khidre2026sparse,zulfiqar2026sharp} ...
 
 \section{Related Work}
-\subsection{Foundation Model for Forecasting}
+\subsection{Multimodal Transformer for Forecasting}
 \subsection{Attacks and Defenses in V2X / cyber-physical security}
 
 \section{Problem Formulation}
@@ -157,35 +153,35 @@ Recent work \cite{liu2026investigating,thoker2026severe,hu2026meta,man2026fork,z
   \min_\theta \ \mathbb{E}_{(\mathbf{X},\mathbf{Y})}\Big[\max_{\boldsymbol{\delta}\in\Delta}\ \ell\big(f_\theta(\tilde{\mathbf{X}} \odot s_\omega),\mathbf{Y}\big)\Big] + \lambda\, \mathcal{L}_{\text{detect}}(s_\omega) \\
 \end{align}
 
-\section{Method: AEGIS-ST}
+\section{Method: FLOWSENTRY}
 \begin{algorithm}[t]
-\caption{AEGIS-ST training loop}
+\caption{FLOWSENTRY training loop}
 \begin{algorithmic}[1]
-  \State Ingest: windowed telemetry (sensor-level traffic state) + road/feeder graph snapshot G\_t.
-  \State Temporal encoder: pretrained time-series foundation model with lightweight adapters per node (reuses a model pretrained on billions of time points and adapts it with a few thousand parameters).
-  \State Spatial mixer: tool-using LLM agent for operator triage (calls forecasting and detection tools, then explains its decision trace to an operator).
+  \State Ingest: windowed telemetry (trip-level energy and CO2 trace) + road/feeder graph snapshot G\_t.
+  \State Temporal encoder: multimodal transformer fusing telemetry, maps and text per node (aligns time series, road-graph tokens and operator notes in one attention space).
+  \State Spatial mixer: spatio-temporal graph neural network (propagates information over a learned adjacency between sensors).
   \State Trust head: residual-consistency scorer s\_\omega comparing each node with its graph neighbours and its own forecast residual.
   \State Gated forecast: down-weight low-trust inputs; output multi-horizon quantiles.
-  \State Adversarial curriculum: inner maximisation over privacy inference with budget \epsilon ramp.
+  \State Adversarial curriculum: inner maximisation over false data injection, spoofing / sybil with budget \epsilon ramp.
   \State Operator report: forecast, flagged nodes, and an attribution trace per alert.
 \end{algorithmic}
 \end{algorithm}
 
 \section{Experimental Setup}
-% Datasets: METR-LA / PEMS-BAY; LargeST; Eclipse SUMO; VeReMi / VeReMi Extension
-% Baselines: Chronos; TimesFM; Moirai (uni2ts); Time-Series-Library; ART
-% Metrics: MAE / RMSE / MAPE at 15/30/60 min; transfer error to unseen city; inference latency per graph; detection latency (ms)
+% Datasets: Vehicle Energy Dataset (VED); eVED (extended VED); Open Power System Data - time series; VeReMi / VeReMi Extension
+% Baselines: iTransformer; Time-Series-Library; Chronos; Graph WaveNet; DCRNN; PyTorch Geometric
+% Metrics: MAE / MAPE of trip energy (kWh, L); CO2 error (g/km); zero-shot error on unseen vehicles; calibration (PICP) of prediction intervals; detection latency (ms)
 
 \begin{table}[t]
 \centering
-\caption{Closest prior work vs.\ AEGIS-ST}
+\caption{Closest prior work vs.\ FLOWSENTRY}
 \begin{tabular}{p{2.6cm}p{2.6cm}p{2.6cm}}
 \toprule
 Prior work & What it does & Our difference \\
 \midrule
-    SEEK: Self-Evolution through Execution Knowledge for Agentic (2026) & General-purpose multimodal foundation models enable robots to adapt during deployment from & adds privacy inference; targets Smart \& sustainable transportation; joint TSFM+Agent forec \\
-    FORK: Co-Evolving Safe Disclosure and Decision Skills Agains (2026) & When a guardrail rejects an LLM agent's action, its message reaches any attacker observing & adds foundation model, privacy inference; targets Smart \& sustainable transportation; join \\
-    Few-Shot Adaptation of Vision-Language Models via Agentic Mo (2026) & Few-shot adaptation transfers pretrained Vision-Language Models (VLMs) to new domains usin & adds foundation model, privacy inference; targets Smart \& sustainable transportation; join \\
+    Enhancing Smart Grid Security and Efficiency: AI, Energy Rou (2025) & This paper presents an in-depth review of cybersecurity challenges and advanced solutions  & adds graph neural network, spoofing / sybil; targets Predictive energy \& emissions modelin \\
+    Recent Advances in Transformer and Large Language Models for (2026) & The rapid advancement of Transformer-based models has reshaped the landscape of uncrewed a & adds graph neural network, multimodal transformer, false data injection; targets Predictiv \\
+    Deep learning for multivariate time series anomaly detection (2025) & In the field of anomaly detection in time series, remarkable advances based on deep learni & adds graph neural network, multimodal transformer, false data injection; targets Predictiv \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -205,155 +201,139 @@ Prior work & What it does & Our difference \\
 ## 10. BibTeX
 
 ```bibtex
-@article{liu2026investigating,
-  title = {{Investigating traffic impacts of arterial cooperative driving automation on traffic flow via X-in-the-loop experiments}},
-  author = {Hao Liu and Alex A. Kurzhanskiy and Wanshi Hong and Xiao-Yun Lu},
+@article{jahan2026performance,
+  title = {{Performance of Lithium-ion and Sodium-ion batteries for fast charging of electric vehicles: State-of-the-art review}},
+  author = {Nosrat Jahan and Yasser A. Hassan and Fares A. AlMomani and Ju Li and Khalid Abualsaud and Ahmed Khalifa and Ahmed Mohamed Massoud},
   year = {2026},
-  journal = {Journal of Intelligent Transportation Systems},
-  doi = {10.1080/15472450.2026.2769177},
-  url = {https://doi.org/10.1080/15472450.2026.2769177}
+  journal = {Cleaner Materials},
+  doi = {10.1016/j.clema.2026.100450},
+  url = {https://doi.org/10.1016/j.clema.2026.100450}
 }
 
-@article{thoker2026severe,
-  title = {{SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representation Learning}},
-  author = {Fida Mohammad Thoker and Letian Jiang and Chen Zhao and Piyush Bagad and Hazel Doughty and Bernard Ghanem and Cees G. M. Snoek},
+@article{yousef2026fuel,
+  title = {{Fuel-price dynamics and technology deployment in the UK power sector toward carbon neutrality}},
+  author = {Roghayeh Yousef and David M. Reiner and Niall Mac Dowell},
   year = {2026},
-  journal = {International Journal of Computer Vision},
-  doi = {10.1007/s11263-026-03073-x},
-  url = {https://doi.org/10.1007/s11263-026-03073-x}
+  journal = {iScience},
+  doi = {10.1016/j.isci.2026.118306},
+  url = {https://doi.org/10.1016/j.isci.2026.118306}
 }
 
-@article{hu2026meta,
-  title = {{Meta-Learned Modality-Weighted Knowledge Distillation for Robust Multi-Modal Learning with Missing Data}},
-  author = {Wang Hu and Salma Hassan and Yuyuan Liu and Congbo Ma and Yuanhong Chen and Qing Li and Jiahui Geng and Bingjie Wang and Yu‐Shi Tian and Yutong Xie and Jodie Avery and Mary Louise Hull and others},
-  year = {2026},
-  journal = {Transactions on Graph Intelligence and Network Applications},
-  doi = {10.53941/tgina.2026.100010},
-  url = {https://doi.org/10.53941/tgina.2026.100010}
-}
-
-@misc{man2026fork,
-  title = {{FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal}},
-  author = {Hieu Man and Chao Shang and Rui Dong and Devang Kulshreshtha and Yanjun Qi and Sandesh Swamy},
-  year = {2026},
-  eprint = {2611.33879},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33879},
-  url = {https://arxiv.org/abs/2611.33879}
-}
-
-@misc{zhang2026failure,
-  title = {{Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory}},
-  author = {Tianmai M. Zhang and Hoda Shajari and Amr Hendy and Xiaohu Liu and Piyush Behre and Omar Zia Khan and Ankur Gupta},
-  year = {2026},
-  eprint = {2611.33612},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33612},
-  url = {https://arxiv.org/abs/2611.33612}
-}
-
-@misc{sakib2026long,
-  title = {{Long-Horizon Planning with Latent World Models via Graph Anchors}},
-  author = {Syed Nazmus Sakib and Abdul Monaf Chowdhury and Peizhen Li and Nafiul Haque and Chandak Chakma and Md Mehedi Hasan and Zehong Cao and Shifat E. Arman},
-  year = {2026},
-  eprint = {2611.34509},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.34509},
-  url = {https://arxiv.org/abs/2611.34509}
-}
-
-@misc{elomunait2026optimization,
-  title = {{Optimization of a Hybrid Solar-Biogas-Battery Energy Storage Microgrid: A Case Study}},
-  author = {John Elomunait and Jesse Thornburg},
-  year = {2026},
-  eprint = {2611.33593},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33593},
-  url = {https://arxiv.org/abs/2611.33593}
-}
-
-@misc{wang2026matte,
-  title = {{X-Matte: VAE-Free Pixel-Space Flow Matching for Single-Step Image Matting}},
-  author = {Zanyi Wang and Jiaang Li and Dengyang Jiang and Ziru Wang and Chengzu Li and Davit Abrahamyan and Harry Yang and Serge Belongie and Mengmeng Wang},
-  year = {2026},
-  eprint = {2611.33874},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33874},
-  url = {https://arxiv.org/abs/2611.33874}
-}
-
-@article{wang2027spatio,
-  title = {{Spatio-temporal pricing optimization for ultra-large EV charging stations considering user behavior}},
-  author = {Xiuxian Wang and Shirui Zeng and Honggang Wang and Na Geng},
+@article{alnuman2027sustainable,
+  title = {{Sustainable energy management of renewable resources integration using temporal evolution Network-Learning in smart grids}},
+  author = {H. Alnuman and A. Fathy and K. Kaâniche and Ahmed Alshahir and Shahr A. Alshahr and Ghulam Abbas and Amr H. Yousef and E. Touti},
   year = {2027},
-  journal = {Computers \&amp; Operations Research},
-  doi = {10.1016/j.cor.2026.107748},
-  url = {https://doi.org/10.1016/j.cor.2026.107748}
+  journal = {Ain Shams Engineering Journal},
+  doi = {10.1016/j.asej.2026.104529},
+  url = {https://www.semanticscholar.org/paper/9f433ded363d6722d8fa278cfc1b8f8a5276b491}
 }
 
-@misc{li2026peerreveal,
-  title = {{PeerReveal: Learning to Generalize in AI Peer Review Detection}},
-  author = {Zi Li and André V. Duarte and Lei Li},
+@article{khidre2026sparse,
+  title = {{Sparse Transcoder Circuit Tracing for Causal Validation and Steering of a VLA Action Expert}},
+  author = {Ahmed Khidre and Junyi Li and Sai Kavya Marthala and Marquise Rosier and Edric Castel Hao},
   year = {2026},
-  eprint = {2611.33555},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33555},
-  url = {https://arxiv.org/abs/2611.33555}
+  journal = {Zenodo (CERN European Organization for Nuclear Research)},
+  doi = {10.5281/zenodo.24623549},
+  url = {https://doi.org/10.5281/zenodo.24623549}
 }
 
-@misc{guan2026seek,
-  title = {{SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation}},
-  author = {Zeyang Guan and Qihao Zhao and Rui Gong and Zhang Haitian and Yalun Dai and Yangyu Huang and Lingao Xiao and Haozhe Du and Xuehui Yu and Ye Lu and Jianjun Gao and Ruoyu Wang and others},
+@article{zulfiqar2026sharp,
+  title = {{Sharp‐Interface NbO x /HfO 2 Bilayer Memristor Enabling Multilevel States and Synaptic Plasticity for Neuromorphic Computing}},
+  author = {Muhammad Wajid Zulfiqar and Rimsha Zulfiqar and Sobia Nisar and Rana Faryad Ali and Abdul Rehman and Muneeb Ahmad and Muhammad Rabeel and Hammad Ghazanfar and Jaehyun Park and Honggyun Kim and Ali Alsalme and Ghulam Dastgeer and others},
   year = {2026},
-  eprint = {2611.33915},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33915},
-  url = {https://arxiv.org/abs/2611.33915}
+  journal = {Advanced Functional Materials},
+  doi = {10.1002/adfm.79872},
+  url = {https://doi.org/10.1002/adfm.79872}
 }
 
-@misc{wu2026sentryward,
-  title = {{SentryWard: Formal Verification of Warp-Specialized GPU Kernels}},
-  author = {Mengdi Wu and Sreeram Vennam and Stephen Mell and Ziwei Zhou and Advay Kadam and Xinhao Cheng and François Costa and Alex Aiken and Oded Padon and Zhihao Jia},
-  year = {2026},
-  eprint = {2611.33817},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33817},
-  url = {https://arxiv.org/abs/2611.33817}
+@article{ahmad2027digital,
+  title = {{Digital twin and 5G NR V2X enabled vehicular fog computing framework for delay-sensitive distributed applications}},
+  author = {Ayaz Ahmad and Wilayat Khan},
+  year = {2027},
+  journal = {Computers \& electrical engineering},
+  doi = {10.1016/j.compeleceng.2026.111695},
+  url = {https://www.semanticscholar.org/paper/a9b10e9c3f9746ece4fde8618ac6616913cdcec6}
 }
 
-@misc{guan2026seeka,
-  title = {{SEEK: Self-Evolution through Execution Knowledge for Agentic Robot Manipulation}},
-  author = {Zeyang Guan and Qihao Zhao and Rui Gong and Zhang Haitian and Yalun Dai and Yangyu Huang},
+@article{ho2026optimizing,
+  title = {{Optimizing Flexible Complex Systems With Coupled and Co‐Evolving Subsystems Under Operational Uncertainties}},
+  author = {Koki Ho and Masafumi Isaji and Malav Patel and Kayla Garoust},
   year = {2026},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33915},
-  url = {https://arxiv.org/abs/2611.33915}
+  journal = {Systems Engineering},
+  doi = {10.1002/sys.70099},
+  url = {https://doi.org/10.1002/sys.70099}
 }
 
-@misc{man2026forka,
-  title = {{FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal}},
-  author = {Hieu Man and Chao Shang and Rui Dong and Devang Kulshreshtha and Yanjun Qi and Sandesh Swamy},
+@article{yoshida2026expressiveness,
+  title = {{Expressiveness, Separation and Complexity Analyses on Multiparty Session Types: Invited Presentation at the Combined 33rd International Workshop on Expressiveness in Concurrency and 23rd Workshop on Structural Operational Semantics}},
+  author = {Nobuko Yoshida},
   year = {2026},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.33879},
-  url = {https://arxiv.org/abs/2611.33879}
+  journal = {Electronic Proceedings in Theoretical Computer Science},
+  doi = {10.4204/eptcs.458.1},
+  url = {https://doi.org/10.4204/eptcs.458.1}
 }
 
-@misc{zhao2026shot,
-  title = {{Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing}},
-  author = {Yusheng Zhao and Xiao Luo and Zhiping Xiao and Ming Zhang},
+@article{eriksson2026year,
+  title = {{A 10-year breast cancer risk model based on image-data mediates modifiable risk factors of breast cancer}},
+  author = {Mikael Eriksson and Kamila Czene and Per Hall and Antonis C. Antoniou},
   year = {2026},
-  howpublished = {arXiv},
-  doi = {10.48550/arxiv.2611.34036},
-  url = {https://arxiv.org/abs/2611.34036}
+  journal = {npj Breast Cancer},
+  doi = {10.1038/s41523-026-01083-z},
+  url = {https://doi.org/10.1038/s41523-026-01083-z}
+}
+
+@article{wang2026dielectric,
+  title = {{DIELECTRIC PROPERTY MEASUREMENT OF VITRIFICATION SOLUTIONS TO IMPROVE ELECTROMAGNETIC REWARMING FOR CRYOPRESERVATION}},
+  author = {Wenzhao Wang and Tianpu Li and Zihan Diao and Hailey J. Sato and Chinmayee Kuntulu and Taiyi Feng and Xiao Ma and Ruidong Ma and Shen Ren and Zhiquan Shu and Dayong Gao},
+  year = {2026},
+  journal = {Cryobiology},
+  doi = {10.1016/j.cryobiol.2026.105834},
+  url = {https://doi.org/10.1016/j.cryobiol.2026.105834}
+}
+
+@article{powellpalm2026building,
+  title = {{BUILDING AN AI-DRIVEN DISCOVERY ENGINE FOR CRYOBIOLOGY}},
+  author = {Matthew J. Powell-Palm and Markus J. Buehler and Jonathan L. Belof and Christopher Austin and Sebastian Eriksson Giwa and Adam Z. Higgins},
+  year = {2026},
+  journal = {Cryobiology},
+  doi = {10.1016/j.cryobiol.2026.105731},
+  url = {https://doi.org/10.1016/j.cryobiol.2026.105731}
+}
+
+@article{moon2026surface,
+  title = {{Surface Modification of Zn Anodes by Phosphoric Acid Etching for Stable Zn Plating/Stripping in Aqueous Electrolytes}},
+  author = {Chaerin Moon and Oh‐Hyun Kwon and 원종호 and Jihyeon Kang and Hojong Eom and Doehyeob Yoo and Inho Nam},
+  year = {2026},
+  journal = {Korean Journal of Chemical Engineering},
+  doi = {10.1007/s11814-026-00895-w},
+  url = {https://doi.org/10.1007/s11814-026-00895-w}
+}
+
+@article{ishfaq2025enhancing,
+  title = {{Enhancing Smart Grid Security and Efficiency: AI, Energy Routing, and T\&D Innovations (A Review)}},
+  author = {Hassam Ishfaq and Sania Kanwal and Sadeed Anwar and Mubarak Abdussalam and Waqas Amin},
+  year = {2025},
+  journal = {Energies},
+  doi = {10.3390/en18174747},
+  url = {https://doi.org/10.3390/en18174747}
+}
+
+@article{kheddar2026recent,
+  title = {{Recent Advances in Transformer and Large Language Models for UAV Applications}},
+  author = {Hamza Kheddar and Yassine Habchi and Mohamed Chahine Ghanem and Mustapha Hemis and Dusit Tao Niyato},
+  year = {2026},
+  journal = {ACM Computing Surveys},
+  doi = {10.1145/3828658},
+  url = {https://doi.org/10.1145/3828658}
+}
+
+@article{yahya2025deep,
+  title = {{Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-based methods}},
+  author = {Mohammed A. Yahya and Antonio R. Moya and Sebastián Ventura},
+  year = {2025},
+  journal = {Artificial Intelligence Review},
+  doi = {10.1007/s10462-025-11401-9},
+  url = {https://doi.org/10.1007/s10462-025-11401-9}
 }
 ```
 
