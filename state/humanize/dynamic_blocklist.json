@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-30T08:31:36+00:00",
-  "step": 8,
-  "count": 54,
+  "updated": "2026-12-01T02:17:24+00:00",
+  "step": 9,
+  "count": 55,
   "phrases": [
     {
       "phrase": "a comprehensive overview",
@@ -145,101 +145,143 @@
     },
     {
       "phrase": "a more nuanced",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "a more nuanced and",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "and holistic",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "and holistic understanding",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "and holistic understanding of",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "for a more nuanced",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "holistic understanding of the",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "insights pave",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "insights pave the",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "insights pave the way",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 8
+      "hits": 9
     },
     {
       "phrase": "more nuanced and holistic",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 6
+      "hits": 7
     },
     {
       "phrase": "nuanced and holistic understanding",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 5
+      "hits": 6
     },
     {
       "phrase": "of the field",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 5
+      "hits": 6
     },
     {
       "phrase": "pave the way for",
-      "score": 3.466,
+      "score": 3.497,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 5
+      "hits": 6
+    },
+    {
+      "phrase": "be emphasized",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 3
+    },
+    {
+      "phrase": "be emphasized that",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 3
+    },
+    {
+      "phrase": "furthermore it",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 3
+    },
+    {
+      "phrase": "furthermore it should",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 3
+    },
+    {
+      "phrase": "furthermore it should be",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 2,
+      "hits": 3
+    },
+    {
+      "phrase": "it should be emphasized",
+      "score": 3.497,
+      "source": "replay-contrast",
+      "first_seen_step": 9,
+      "hits": 1
     },
     {
       "phrase": "such insights",
@@ -317,41 +359,6 @@
       "source": "replay-contrast",
       "first_seen_step": 1,
       "hits": 3
-    },
-    {
-      "phrase": "be emphasized",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 2,
-      "hits": 2
-    },
-    {
-      "phrase": "be emphasized that",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 2,
-      "hits": 2
-    },
-    {
-      "phrase": "furthermore it",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 2,
-      "hits": 2
-    },
-    {
-      "phrase": "furthermore it should",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 2,
-      "hits": 2
-    },
-    {
-      "phrase": "furthermore it should be",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 2,
-      "hits": 2
     },
     {
       "phrase": "and notably",

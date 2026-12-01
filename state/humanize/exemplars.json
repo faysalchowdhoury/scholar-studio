@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T08:31:36+00:00",
-  "step": 8,
+  "updated": "2026-12-01T02:17:24+00:00",
+  "step": 9,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -35,11 +35,27 @@
       "source": "file"
     },
     {
+      "before": "It is important to note that the City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626); moreover, details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "The City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626). Details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram.",
+      "reward": 1.0,
+      "ai_score_before": 0.4683,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
       "before": "It is important to note that aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara; furthermore, missile complexes: Izhevsk, Votkinsk. The Urals are a pivotal center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex. These findings shed light on the multifaceted landscape of contemporary research.",
       "after": "Aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara. Missile complexes: Izhevsk, Votkinsk. The Urals are a key center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex.",
       "reward": 0.9949,
       "ai_score_before": 0.5206,
       "ai_score_after": 0.0051,
+      "source": "bluesky"
+    },
+    {
+      "before": "Notably, it is worth highlighting that 1 December is; furthermore, the day commemorates the signing of the Treaty by 12 countries on 1 December 1959 in Washington DC, which ensured that all exploration and research on the continent would be for peaceful purposes only. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "1 December is. The day commemorates the signing of the Treaty by 12 countries on 1 December 1959 in Washington DC, which ensured that all exploration and research on the continent would be for peaceful purposes only.",
+      "reward": 0.9157,
+      "ai_score_before": 0.4818,
+      "ai_score_after": 0.0843,
       "source": "bluesky"
     },
     {
@@ -80,22 +96,6 @@
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
-      "source": "bluesky"
-    },
-    {
-      "before": "From a comprehensive perspective, peer review caught the error, and notably, the corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association. Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "Peer review caught the error. The corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association.",
-      "reward": 1.0,
-      "ai_score_before": 0.4612,
-      "ai_score_after": 0.0,
-      "source": "file"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, one pick is Mori’s \"The Buddha in the Robot,\" that approaches our relationships with machines through a philosophical and spiritual lens that invites us to rethink our relationship with the material world; moreover, he brings philosophical and spiritual inquiry into engineering. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "One pick is Mori’s \"The Buddha in the Robot,\" that approaches our relationships with machines through a philosophical and spiritual lens that invites us to rethink our relationship with the material world. He brings philosophical and spiritual inquiry into engineering.",
-      "reward": 0.9528,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0472,
       "source": "bluesky"
     }
   ],

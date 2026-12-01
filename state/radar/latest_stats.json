@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 502,
-  "ideas_generated": 5,
-  "last_run_date": "2026-11-29",
-  "new_papers_today": 12,
-  "crawled_today": 190,
-  "with_code_today": 0,
-  "lab_affiliated_today": 10,
-  "top_gap": "multimodal transformer x Predictive energy & emissions modeling",
+  "papers_tracked": 615,
+  "ideas_generated": 6,
+  "last_run_date": "2026-12-01",
+  "new_papers_today": 113,
+  "crawled_today": 277,
+  "with_code_today": 12,
+  "lab_affiliated_today": 15,
+  "top_gap": "foundation model x V2X / cyber-physical security",
   "novelty_verdict": "clear",
-  "run_seconds": 5.0,
+  "run_seconds": 7.23,
   "version": "0.1.0"
 }
