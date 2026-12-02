@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 615,
-  "ideas_generated": 6,
-  "last_run_date": "2026-12-01",
-  "new_papers_today": 113,
-  "crawled_today": 277,
-  "with_code_today": 12,
-  "lab_affiliated_today": 15,
-  "top_gap": "foundation model x V2X / cyber-physical security",
+  "papers_tracked": 651,
+  "ideas_generated": 7,
+  "last_run_date": "2026-12-02",
+  "new_papers_today": 36,
+  "crawled_today": 201,
+  "with_code_today": 0,
+  "lab_affiliated_today": 30,
+  "top_gap": "temporal graph network x V2X / cyber-physical security",
   "novelty_verdict": "clear",
-  "run_seconds": 7.23,
+  "run_seconds": 3.37,
   "version": "0.1.0"
 }
