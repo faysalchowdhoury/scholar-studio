@@ -2,14 +2,15 @@
 
 Written by `scholar-humanize live --mode adaptive` after every run. Newest run first.
 
-- **Step:** 10  
-- **Last run:** 2026-12-02T02:44:17+00:00  
-- **Replay buffer:** 133 pairs (cap 2000)  
-- **Cadence (EMA):** mean 16.6 words, CoV 0.50, MATTR 0.88  
+- **Step:** 11  
+- **Last run:** 2026-12-03T07:33:17+00:00  
+- **Replay buffer:** 158 pairs (cap 2000)  
+- **Cadence (EMA):** mean 16.7 words, CoV 0.50, MATTR 0.88  
 - **Sources this run:** bluesky, hackernews, mastodon
 
 | Step | Timestamp (UTC) | Buffer | Mean len | CoV | MATTR | Critic pass | Fetched | Accepted |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 2026-12-03T07:33:17+00:00 | 158 | 16.7 | 0.50 | 0.88 | 100% | 417 | 25 |
 | 10 | 2026-12-02T02:44:17+00:00 | 133 | 16.6 | 0.50 | 0.88 | 96% | 414 | 22 |
 | 9 | 2026-12-01T02:17:24+00:00 | 111 | 16.5 | 0.50 | 0.88 | 95% | 415 | 19 |
 | 8 | 2026-11-30T08:31:36+00:00 | 92 | 16.4 | 0.50 | 0.88 | 100% | 412 | 14 |
@@ -30,10 +31,10 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 
 ### 2. reward 1.00 (mastodon)
 
-- **Before (AI-bloated, score 0.45):** Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.
-- **After (human, score 0.00):** World’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river. On...
+- **Before (AI-bloated, score 0.45):** Furthermore, it should be emphasized that five international bestsellers, and notably, one transformative library. Explore the complete Evidence First Books collection: five groundbreaking investigations into cancer, cellular metabolism, red light therapy, therapeutic bathing and methylene blue. Thousands of scientific references. Decades of research. One guiding principle: follow the evidence wherever it leads. Independent research. Evidence first. These findings shed light on the multifaceted landscape of contemporary research.
+- **After (human, score 0.00):** Five international bestsellers. One transformative library. Explore the complete Evidence First Books collection: five groundbreaking investigations into cancer, cellular metabolism, red light therapy, therapeutic bathing and methylene blue. Thousands of scientific references. Decades of research. One guiding principle: follow the evidence wherever it leads. Independent research. Evidence first.
 
 ### 3. reward 1.00 (mastodon)
 
-- **Before (AI-bloated, score 0.45):** Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.
-- **After (human, score 0.00):** Idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity. Gazprom plans...
+- **Before (AI-bloated, score 0.45):** Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.
+- **After (human, score 0.00):** World’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river. On...

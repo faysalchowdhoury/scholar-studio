@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 651,
-  "ideas_generated": 7,
-  "last_run_date": "2026-12-02",
-  "new_papers_today": 36,
-  "crawled_today": 201,
-  "with_code_today": 0,
-  "lab_affiliated_today": 30,
-  "top_gap": "temporal graph network x V2X / cyber-physical security",
+  "papers_tracked": 1021,
+  "ideas_generated": 8,
+  "last_run_date": "2026-12-03",
+  "new_papers_today": 370,
+  "crawled_today": 558,
+  "with_code_today": 42,
+  "lab_affiliated_today": 180,
+  "top_gap": "foundation model x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 3.37,
+  "run_seconds": 12.44,
   "version": "0.1.0"
 }

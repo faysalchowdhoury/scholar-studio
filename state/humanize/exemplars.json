@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02T02:44:17+00:00",
-  "step": 10,
+  "updated": "2026-12-03T07:33:17+00:00",
+  "step": 11,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -9,6 +9,14 @@
       "ai_score_before": 0.4742,
       "ai_score_after": 0.0,
       "source": "bluesky"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that five international bestsellers, and notably, one transformative library. Explore the complete Evidence First Books collection: five groundbreaking investigations into cancer, cellular metabolism, red light therapy, therapeutic bathing and methylene blue. Thousands of scientific references. Decades of research. One guiding principle: follow the evidence wherever it leads. Independent research. Evidence first. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "Five international bestsellers. One transformative library. Explore the complete Evidence First Books collection: five groundbreaking investigations into cancer, cellular metabolism, red light therapy, therapeutic bathing and methylene blue. Thousands of scientific references. Decades of research. One guiding principle: follow the evidence wherever it leads. Independent research. Evidence first.",
+      "reward": 1.0,
+      "ai_score_before": 0.451,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
     },
     {
       "before": "Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
@@ -89,14 +97,6 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "mastodon"
-    },
-    {
-      "before": "Furthermore, it should be emphasized that our Associate Director, Dr; furthermore, mayme Lefurgey, was recently featured on Global News discussing research into the barriers faced by survivors of gender-based violence in New Brunswick. Watch the report here: globalnews.ca/video/121679... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
-      "after": "Our Associate Director, Dr. Mayme Lefurgey, was recently featured on Global News discussing research into the barriers faced by survivors of gender-based violence in New Brunswick. Watch the report here: globalnews.ca/video/121679...",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "bluesky"
     }
   ],
   "anchors": [
