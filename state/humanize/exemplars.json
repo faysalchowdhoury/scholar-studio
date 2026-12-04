@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T07:33:17+00:00",
-  "step": 11,
+  "updated": "2026-12-04T07:59:11+00:00",
+  "step": 12,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -25,6 +25,14 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that ABS, Construction Work Done, Australia, Preliminary: building work done rose 2.4% to $50.0b in the September quarter 2026, seasonally adjusted, and notably, residential rose 3.1%. General information only. Not legal, financial or building advice. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "ABS, Construction Work Done, Australia, Preliminary: building work done rose 2.4% to $50.0b in the September quarter 2026, seasonally adjusted. Residential rose 3.1%. General information only. Not legal, financial or building advice.",
+      "reward": 0.9961,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0039,
+      "source": "bluesky"
     },
     {
       "before": "Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.",
@@ -89,14 +97,6 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "file"
-    },
-    {
-      "before": "Furthermore, it should be emphasized that the Discovery of Stem Cells Canadian scientists James Till and Ernest McCulloch proved the existence of stem cells in 1961, opening doors to regenerative medicine and cancer research, and notably, their work remains foundational in medical science. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "The Discovery of Stem Cells Canadian scientists James Till and Ernest McCulloch proved the existence of stem cells in 1961, opening doors to regenerative medicine and cancer research. Their work remains foundational in medical science.",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "mastodon"
     }
   ],
   "anchors": [
