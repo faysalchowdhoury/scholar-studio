@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 1021,
-  "ideas_generated": 8,
-  "last_run_date": "2026-12-03",
-  "new_papers_today": 370,
-  "crawled_today": 558,
-  "with_code_today": 42,
-  "lab_affiliated_today": 180,
-  "top_gap": "foundation model x Smart & sustainable transportation",
+  "papers_tracked": 1302,
+  "ideas_generated": 9,
+  "last_run_date": "2026-12-04",
+  "new_papers_today": 281,
+  "crawled_today": 567,
+  "with_code_today": 33,
+  "lab_affiliated_today": 88,
+  "top_gap": "foundation model x V2X / cyber-physical security",
   "novelty_verdict": "clear",
-  "run_seconds": 12.44,
+  "run_seconds": 9.29,
   "version": "0.1.0"
 }
