@@ -2,14 +2,15 @@
 
 Written by `scholar-humanize live --mode adaptive` after every run. Newest run first.
 
-- **Step:** 13  
-- **Last run:** 2026-12-04T20:55:03+00:00  
-- **Replay buffer:** 184 pairs (cap 2000)  
-- **Cadence (EMA):** mean 17.0 words, CoV 0.50, MATTR 0.88  
+- **Step:** 14  
+- **Last run:** 2026-12-05T07:54:58+00:00  
+- **Replay buffer:** 189 pairs (cap 2000)  
+- **Cadence (EMA):** mean 17.1 words, CoV 0.50, MATTR 0.88  
 - **Sources this run:** bluesky, hackernews, mastodon
 
 | Step | Timestamp (UTC) | Buffer | Mean len | CoV | MATTR | Critic pass | Fetched | Accepted |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 14 | 2026-12-05T07:54:58+00:00 | 189 | 17.1 | 0.50 | 0.88 | 100% | 416 | 5 |
 | 13 | 2026-12-04T20:55:03+00:00 | 184 | 17.0 | 0.50 | 0.88 | 92% | 415 | 11 |
 | 12 | 2026-12-04T07:59:11+00:00 | 173 | 16.9 | 0.50 | 0.88 | 83% | 416 | 15 |
 | 11 | 2026-12-03T07:33:17+00:00 | 158 | 16.7 | 0.50 | 0.88 | 100% | 417 | 25 |
