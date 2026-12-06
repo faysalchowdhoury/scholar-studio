@@ -8,7 +8,7 @@
   "caption_limits": {
     "figure": [
       8,
-      52
+      56
     ],
     "table": [
       8,
@@ -17,10 +17,10 @@
   },
   "caption_words": {
     "figure": {
-      "median": 13.0,
-      "n": 149,
+      "median": 14.0,
+      "n": 157,
       "p10": 5.0,
-      "p90": 52.0
+      "p90": 56.0
     },
     "table": {
       "median": 0.0,
@@ -36,7 +36,7 @@
     "p10": 5.0,
     "p90": 11.0
   },
-  "generated": "2026-11-29T16:27:42Z",
+  "generated": "2026-12-06T21:26:44Z",
   "issn": "1524-9050",
   "journal": "IEEE Transactions on Intelligent Transportation Systems",
   "keywords": {
@@ -59,10 +59,10 @@
   "section_blueprint": {
     "core_section_count": {
       "median": 5,
-      "p10": 3,
+      "p10": 4,
       "p90": 7,
       "target": [
-        3,
+        4,
         7
       ]
     },
@@ -79,7 +79,7 @@
       "discussion": 0.263,
       "experimental_setup": 0.368,
       "introduction": 1.0,
-      "methodology": 0.684,
+      "methodology": 0.737,
       "related_work": 0.316,
       "results": 0.579
     },
@@ -97,11 +97,11 @@
       "pdf": 19
     },
     "word_share": {
-      "abstract": 0.11,
-      "conclusion": 0.0824,
-      "introduction": 0.3504,
-      "methodology": 0.2959,
-      "results": 0.1612
+      "abstract": 0.1071,
+      "conclusion": 0.0849,
+      "introduction": 0.3622,
+      "methodology": 0.2791,
+      "results": 0.1666
     },
     "word_share_range": {
       "abstract": [
@@ -114,7 +114,7 @@
       ],
       "introduction": [
         0.0683,
-        0.8373
+        0.7608
       ],
       "methodology": [
         0.0,
@@ -131,7 +131,7 @@
     "discussion": 0.263,
     "experimental_setup": 0.368,
     "introduction": 1.0,
-    "methodology": 0.684,
+    "methodology": 0.737,
     "related_work": 0.316,
     "results": 0.421
   },
@@ -145,11 +145,11 @@
     "conclusion"
   ],
   "sentence_length_distribution": {
-    "11-16": 0.2282,
-    "17-24": 0.3415,
-    "25-32": 0.2184,
-    "33+": 0.1253,
-    "<=10": 0.0866
+    "11-16": 0.2359,
+    "17-24": 0.3461,
+    "25-32": 0.2122,
+    "33+": 0.1158,
+    "<=10": 0.0899
   },
   "sources": [
     "openalex",
