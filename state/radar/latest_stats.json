@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 1302,
-  "ideas_generated": 9,
-  "last_run_date": "2026-12-04",
-  "new_papers_today": 281,
-  "crawled_today": 567,
-  "with_code_today": 33,
-  "lab_affiliated_today": 88,
-  "top_gap": "foundation model x V2X / cyber-physical security",
+  "papers_tracked": 1336,
+  "ideas_generated": 10,
+  "last_run_date": "2026-12-05",
+  "new_papers_today": 34,
+  "crawled_today": 509,
+  "with_code_today": 0,
+  "lab_affiliated_today": 34,
+  "top_gap": "multimodal transformer x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 9.29,
+  "run_seconds": 5.16,
   "version": "0.1.0"
 }
