@@ -952,7 +952,74 @@ def check_conclusion(text: str, fmt: str, ctx: dict) -> list[Issue]:
     return out
 
 
-SECTION_CHECKS = {"abstract": check_abstract, "introduction": check_introduction,
+# Named analyses and metrics only: study-specific variables cannot be matched reliably by pattern.
+_ANALYSES = {name: re.compile(rf"\b(?:{pattern})\b", re.I) for name, pattern in {
+    "ablation study": r"ablat\w*",
+    "sensitivity analysis": r"sensitivity\s+(?:analys[ie]s|stud(?:y|ies))",
+    "cross-validation": r"cross[\s-]+validat\w*",
+    "ANOVA": r"ANOVA|analysis\s+of\s+variance",
+    "t-test": r"t[\s-]tests?",
+    "Wilcoxon test": r"wilcoxon",
+    "Mann-Whitney test": r"mann[\s\u2013-]+whitney",
+    "Kruskal-Wallis test": r"kruskal[\s\u2013-]+wallis",
+    "chi-square test": r"chi[\s-]+squared?",
+    "linear regression": r"linear\s+regression",
+    "logistic regression": r"logistic\s+regression",
+    "correlation analysis": r"correlation\s+analys[ie]s|(?:pearson|spearman)(?:'s)?",
+    "survival analysis": r"survival\s+analys[ie]s|kaplan[\s\u2013-]+meier|cox\s+regression",
+    "accuracy": r"accuracy",
+    "precision": r"precision",
+    "recall": r"recall(?!\s+that)",
+    "F1 score": r"F1",
+    "AUC": r"(?-i:AUC|AUROC)",
+    "RMSE": r"RMSE|root[\s-]+mean[\s-]+squared?[\s-]+error",
+    "MAE": r"(?-i:MAE)|mean\s+absolute\s+error",
+    "MAPE": r"(?-i:MAPE)|mean\s+absolute\s+percentage\s+error",
+    "latency": r"latency",
+    "throughput": r"throughput",
+}.items()}
+
+
+def _analyses_in(text: str, fmt: str, floats: list) -> set[str]:
+    """Named analyses in a section's prose, its subheadings and the floats it holds or cites."""
+    if fmt == "tex":
+        text = strip_comments(text)
+        text = re.sub(r"\$F_\{?1\}?\$", "F1", text)
+        text = re.sub(r"\$t\$", "t", text)
+        text = re.sub(r"\$\\chi\^\{?2\}?\$", "chi-square", text)
+        cited = {k.strip() for m in REF_RE.finditer(text) for k in m.group(1).split(",")}
+        shown = find_floats(text) + [f for f in floats if set(f.labels) & cited]
+        cells = " ".join(re.sub(r"\\(?:label|ref|includegraphics(?:\[[^\]]*\])?)\{[^}]*\}", " ",
+                                f.body) for f in shown)
+        text = f"{tex_to_plain(text)}\n{cells}"
+    return {name for name, rx in _ANALYSES.items() if rx.search(text)}
+
+
+def check_methods_results(texts: dict, fmt: str, floats: list) -> list[Issue]:
+    """Advisory two-way match between what the methods announce and what the results report."""
+    methods = "\n\n".join(dict.fromkeys(
+        texts[s] for s in ("methodology", "experimental_setup") if s in texts))
+    results = texts.get("results", "")
+    if not methods or not results:
+        return []
+    planned = _analyses_in(methods, fmt, floats)
+    reported = _analyses_in(results, fmt, floats)
+    out = []
+    # .docx table cells are not read, so absence from the Results text proves nothing there.
+    missing = [] if "[docx-table]" in results else sorted(planned - reported)
+    if missing:
+        out.append(_issue("MEDIUM", "methods-without-result", "named in the methods but not found "
+                          f"in Results: {', '.join(missing)}", "results",
+                          fix="Report each one, or remove it from the methods."))
+    undescribed = sorted(reported - planned)
+    if undescribed:
+        out.append(_issue("MEDIUM", "result-without-method", "reported in Results but not found "
+                          f"in the methods: {', '.join(undescribed)}", "methodology",
+                          fix="Describe how each one was computed."))
+    return out
+
+
+SECTION_CHECKS = {"abstract": check_abstract,"introduction": check_introduction,
                   "related_work": check_related_work, "methodology": check_methodology,
                   "experimental_setup": check_experimental_setup, "results": check_results,
                   "discussion": check_discussion, "conclusion": check_conclusion}
@@ -1035,6 +1102,10 @@ def lint_structure(segments: list, venue: str | None = "ieee", only: str | None 
         seg_line = next((x.line for x in segments if s in x.buckets), 0)
         for i in SECTION_CHECKS[s](texts[s], fmt, ctx):
             i.line = seg_line + i.line - 1 if i.line else seg_line
+            gate.issues.append(i)
+    if only is None:
+        for i in check_methods_results(texts, fmt, floats):
+            i.line = next((x.line for x in segments if i.target in x.buckets), 0)
             gate.issues.append(i)
     return gate
 

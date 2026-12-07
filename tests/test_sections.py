@@ -85,6 +85,23 @@ def test_specific_section_faults():
         ml.lint_section("appendix", "x")
 
 
+def test_methods_results_mismatch_is_advisory():
+    tex = ("\\section{Methodology}\nWe apply ANOVA and a $t$-test, and report RMSE and "
+           "$F_1$. % MAPE is only in this comment\n"
+           "\\section{Results}\nThe $t$-test is significant and latency drops, as "
+           "Table~\\ref{tab:r} shows.\n"
+           "\\section{Conclusion}\nDone.\n"
+           "\\begin{table}[htbp]\\caption{Scores}\\label{tab:r}\\begin{tabular}{lc}RMSE & 1 "
+           "\\\\\\end{tabular}\\end{table}\n")
+    gate = ml.lint_structure(sa.split_tex(tex), "ieee", full_text=tex)
+    found = {i.rule: i for i in gate.issues if i.rule.endswith(("-result", "-method"))}
+    missing = found["methods-without-result"]
+    assert missing.message.endswith(": ANOVA, F1 score")  # RMSE counts via the cited table
+    assert found["result-without-method"].message.endswith(": latency")
+    assert {i.severity for i in found.values()} == {"MEDIUM"}
+    assert ml.check_methods_results({"results": "RMSE fell."}, "md", []) == []
+
+
 def test_markdown_and_docx_manuscripts(tmp_path):
     s = ss._study(random.Random(3))
     md = ["# Abstract", ml.tex_to_plain(ss.abstract(s))]

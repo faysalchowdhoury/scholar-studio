@@ -70,7 +70,9 @@ over it.
 - Introduction: a reader can name what earlier studies left unresolved and why this paper is
   needed now.
 - Methods to results: every variable and analysis announced in the methods has a reported result,
-  and every result has a described method. List the orphans on both sides.
+  and every result has a described method. List the orphans on both sides. A full `lint-section`
+  run warns about common analyses and metrics only (`methods-without-result`,
+  `result-without-method`); check study variables and anything else by reading.
 - Internal consistency: explanations, terms and claims agree from one section to the next.
 - References: each one exists and supports the sentence that cites it. A key present in the .bib
   proves neither, so run `guard --online` and then check the claim against the source. Mark any
