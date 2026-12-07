@@ -1,6 +1,6 @@
 ---
 name: scholar-studio
-description: Write, humanize, illustrate and package a scientific manuscript with publication gates. Use when drafting or revising a paper section, building a figure, diagram or results table, checking captions and float references, verifying numbers and citations, compiling the PDF, or preparing a journal submission package. Also checks that the section count and order match the target journal and that every section (abstract, introduction, related work, methodology, experimental setup, results, discussion, conclusion) meets its structural requirements. Enforces a stylometric score >= 90, diagram aesthetics >= 95, zero overflow and zero LaTeX warnings.
+description: Write, humanize, illustrate and package a scientific manuscript with publication gates. Use when drafting or revising a paper section, building a figure, diagram or results table, checking captions and float references, verifying numbers and citations, compiling the PDF, or preparing a journal submission package, or reviewing a draft for research gap, methods-results consistency and reference accuracy. Also checks that the section count and order match the target journal and that every section (abstract, introduction, related work, methodology, experimental setup, results, discussion, conclusion) meets its structural requirements. Enforces a stylometric score >= 90, diagram aesthetics >= 95, zero overflow and zero LaTeX warnings.
 ---
 
 # scholar-studio workflow
@@ -61,7 +61,26 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
    - conclusion: synthesis that does not repeat the abstract; concrete future work.
 6. `python cli.py guard main.tex --results results_frozen.json --bib refs.bib [--online]`.
 
-## 4. Build and submit
+## 4. Substance review (before build, and when reviewing a draft)
+
+Clean English does not repair weak reasoning, and passing gates does not prove it is sound. Read
+the whole paper as a sceptical reviewer and report each failure with its location. Do not polish
+over it.
+
+- Introduction: a reader can name what earlier studies left unresolved and why this paper is
+  needed now.
+- Methods to results: every variable and analysis announced in the methods has a reported result,
+  and every result has a described method. List the orphans on both sides.
+- Internal consistency: explanations, terms and claims agree from one section to the next.
+- References: each one exists and supports the sentence that cites it. A key present in the .bib
+  proves neither, so run `guard --online` and then check the claim against the source. Mark any
+  source you could not open as unverified.
+- Figures and tables: numbering, cross-references, values and captions match the text.
+- Limitations: stated specifically, with their effect on the conclusions.
+- Author ownership: ask the authors why each method was chosen, what each main result means and
+  where the work stops holding. Do not write an answer for them that they have not given.
+
+## 5. Build and submit
 
 1. `python cli.py check main.tex --results results_frozen.json --bib refs.bib --preset <p>
    --venue <ISSN or preset>` must print `ALL GATES PASS` (it runs humanize-score, lint, the
@@ -71,7 +90,7 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
    characters, no abbreviations), the 1328 x 531 graphical abstract, IEEE biographies, the cover
    letter and a zip under 40 MB. Resolve every `[TODO: ...]` with the authors.
 
-## 5. Learning loop (optional, local)
+## 6. Learning loop (optional, local)
 
 - Every repair above is logged as a (rejected, chosen) pair in
   `data/feedback_logs/training_pairs.jsonl`. Log your own edits too:
