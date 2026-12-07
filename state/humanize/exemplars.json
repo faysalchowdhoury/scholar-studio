@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T20:36:52+00:00",
-  "step": 17,
+  "updated": "2026-12-07T08:22:20+00:00",
+  "step": 18,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -41,6 +41,14 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that exactly; moreover, the useful future is full of ideas that survived long enough to stop looking futuristic. Quiet endurance is underrated engineering. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Exactly. The useful future is full of ideas that survived long enough to stop looking futuristic. Quiet endurance is underrated engineering.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
     },
     {
       "before": "Furthermore, it should be emphasized that replication matters, and notably, our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -89,14 +97,6 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "bluesky"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, battery degradation is nonlinear, and notably, capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode. Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "Battery degradation is nonlinear. Capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode.",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "file"
     }
   ],
   "anchors": [
