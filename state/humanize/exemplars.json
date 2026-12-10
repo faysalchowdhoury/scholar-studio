@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09T11:33:03+00:00",
-  "step": 21,
+  "updated": "2026-12-10T03:11:37+00:00",
+  "step": 22,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -51,12 +51,28 @@
       "source": "bluesky"
     },
     {
+      "before": "In today's rapidly evolving research landscape, mortgage rates today, wednesday, december 9: a little higher Today's mortgage rates are modestly higher at 7.24% for 30‑year fixed loans, reflecting the Fed’s final 2026 rate hike and recent labor market miss, and notably, use a brea... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Mortgage rates today, wednesday, december 9: a little higher Today's mortgage rates are modestly higher at 7.24% for 30‑year fixed loans, reflecting the Fed’s final 2026 rate hike and recent labor market miss. Use a brea...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
       "before": "Furthermore, it should be emphasized that replication matters, and notably, our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
       "after": "Replication matters. Our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate.",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "file"
+    },
+    {
+      "before": "It is important to note that tufted Puffin (Fratercula cirrhata); furthermore, once mating season is over, they trade that beautiful red-orange bill for a much smaller, dull white one, shedding the colorful outer layers as they head back to life on the open ocean. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Tufted Puffin (Fratercula cirrhata). Once mating season is over, they trade that beautiful red-orange bill for a much smaller, dull white one, shedding the colorful outer layers as they head back to life on the open ocean.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
     },
     {
       "before": "It is important to note that the City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626); moreover, details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -67,35 +83,19 @@
       "source": "bluesky"
     },
     {
+      "before": "In today's rapidly evolving research landscape, rather, we defend a methodological moral, and notably, the change in how core scientific concepts are deployed in an AI-driven science forces reflection on the functions those concepts play: in this case, marshalling attention, allocating resources, and vindicating certain credentialing mechanisms. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "Rather, we defend a methodological moral. The change in how core scientific concepts are deployed in an AI-driven science forces reflection on the functions those concepts play: in this case, marshalling attention, allocating resources, and vindicating certain credentialing mechanisms.",
+      "reward": 1.0,
+      "ai_score_before": 0.4593,
+      "ai_score_after": 0.0,
+      "source": "bluesky"
+    },
+    {
       "before": "It is important to note that aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara; furthermore, missile complexes: Izhevsk, Votkinsk. The Urals are a pivotal center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex. These findings shed light on the multifaceted landscape of contemporary research.",
       "after": "Aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara. Missile complexes: Izhevsk, Votkinsk. The Urals are a key center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex.",
       "reward": 0.9949,
       "ai_score_before": 0.5206,
       "ai_score_after": 0.0051,
-      "source": "bluesky"
-    },
-    {
-      "before": "Notably, it is worth highlighting that 1 December is; furthermore, the day commemorates the signing of the Treaty by 12 countries on 1 December 1959 in Washington DC, which ensured that all exploration and research on the continent would be for peaceful purposes only. These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "1 December is. The day commemorates the signing of the Treaty by 12 countries on 1 December 1959 in Washington DC, which ensured that all exploration and research on the continent would be for peaceful purposes only.",
-      "reward": 0.9157,
-      "ai_score_before": 0.4818,
-      "ai_score_after": 0.0843,
-      "source": "bluesky"
-    },
-    {
-      "before": "Furthermore, it should be emphasized that meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through; furthermore, the trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating. Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "Meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through. The trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating.",
-      "reward": 0.9938,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0062,
-      "source": "mastodon"
-    },
-    {
-      "before": "Furthermore, it should be emphasized that almost every proposed \"new subject\" anyone wants to add to the curriculum is covered by doing English, Maths, Science, History, Geography, Technology, Languages, Creative Arts and PE and running a school properly; furthermore, for instance, no-one should have invented \"Citizenship\". Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "Almost every proposed \"new subject\" anyone wants to add to the curriculum is covered by doing English, Maths, Science, History, Geography, Technology, Languages, Creative Arts and PE and running a school properly. For instance, no-one should have invented \"Citizenship\".",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
       "source": "bluesky"
     }
   ],
