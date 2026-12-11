@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10T03:11:37+00:00",
-  "step": 22,
+  "updated": "2026-12-10T22:54:07+00:00",
+  "step": 23,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -75,6 +75,14 @@
       "source": "mastodon"
     },
     {
+      "before": "Notably, it is worth highlighting that \"Can an LLM write well?\" Well, is it in the form of an agent keeping notes, reiterating and refining on the direct comparative basis of a growing body of research literature of all the ways LLMs tend to write badly, building pseudo-mechanical tools if needed to compensate for blind spots? These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "\"Can an LLM write well?\" Well, is it in the form of an agent keeping notes, reiterating and refining on the direct comparative basis of a growing body of research literature of all the ways LLMs tend to write badly, building pseudo-mechanical tools if needed to compensate for blind spots?",
+      "reward": 0.9821,
+      "ai_score_before": 0.4593,
+      "ai_score_after": 0.0179,
+      "source": "bluesky"
+    },
+    {
       "before": "It is important to note that the City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626); moreover, details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
       "after": "The City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626). Details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram.",
       "reward": 1.0,
@@ -88,14 +96,6 @@
       "reward": 1.0,
       "ai_score_before": 0.4593,
       "ai_score_after": 0.0,
-      "source": "bluesky"
-    },
-    {
-      "before": "It is important to note that aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara; furthermore, missile complexes: Izhevsk, Votkinsk. The Urals are a pivotal center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex. These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "Aircraft manufacturing and engine manufacturing: Kazan, Ufa, Perm, Samara. Missile complexes: Izhevsk, Votkinsk. The Urals are a key center of heavy engineering, metallurgy, and armored vehicles (Nizhny Tagil, Yekaterinburg, Chelyabinsk), as well as a nuclear weapons complex.",
-      "reward": 0.9949,
-      "ai_score_before": 0.5206,
-      "ai_score_after": 0.0051,
       "source": "bluesky"
     }
   ],
