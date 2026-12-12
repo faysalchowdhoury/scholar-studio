@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11T15:14:31+00:00",
-  "step": 24,
+  "updated": "2026-12-12T09:40:15+00:00",
+  "step": 25,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -32,6 +32,14 @@
       "reward": 0.9961,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0039,
+      "source": "bluesky"
+    },
+    {
+      "before": "It is important to note that however, Yes; furthermore, according to IRS tax gap research, income with little or no third-party reporting—such as cash-intensive businesses and sole proprietorships—has a dramatically higher rate of misreporting than income tracked by employers or financial institutions. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "However, Yes. According to IRS tax gap research, income with little or no third-party reporting—such as cash-intensive businesses and sole proprietorships—has a dramatically higher rate of misreporting than income tracked by employers or financial institutions.",
+      "reward": 1.0,
+      "ai_score_before": 0.4655,
+      "ai_score_after": 0.0,
       "source": "bluesky"
     },
     {
@@ -88,14 +96,6 @@
       "reward": 0.9821,
       "ai_score_before": 0.4593,
       "ai_score_after": 0.0179,
-      "source": "bluesky"
-    },
-    {
-      "before": "It is important to note that the City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626); moreover, details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "The City of Little Rock is accepting Statements of Qualifications for 2027 services, including Real Estate Services (Opportunity 262398), Architectural Design (262406), and Engineering and Design (261626). Details and deadlines: littlerock.bonfirehub.com. Source: City of Little Rock on Instagram.",
-      "reward": 1.0,
-      "ai_score_before": 0.4683,
-      "ai_score_after": 0.0,
       "source": "bluesky"
     }
   ],
