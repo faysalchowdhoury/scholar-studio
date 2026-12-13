@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T04:33:09+00:00",
-  "step": 26,
+  "updated": "2026-12-13T21:45:49+00:00",
+  "step": 27,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -83,20 +83,20 @@
       "source": "file"
     },
     {
+      "before": "From a comprehensive perspective, not usually; moreover, books in this series are either read mainly by other researchers and not students, or students would read chapter(s) as part of a course and the university would provide access (nowadays digitally) to the text. This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "Not usually. Books in this series are either read mainly by other researchers and not students, or students would read chapter(s) as part of a course and the university would provide access (nowadays digitally) to the text.",
+      "reward": 0.9598,
+      "ai_score_before": 0.4735,
+      "ai_score_after": 0.0402,
+      "source": "hackernews"
+    },
+    {
       "before": "It is important to note that tufted Puffin (Fratercula cirrhata); furthermore, once mating season is over, they trade that beautiful red-orange bill for a much smaller, dull white one, shedding the colorful outer layers as they head back to life on the open ocean. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
       "after": "Tufted Puffin (Fratercula cirrhata). Once mating season is over, they trade that beautiful red-orange bill for a much smaller, dull white one, shedding the colorful outer layers as they head back to life on the open ocean.",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "mastodon"
-    },
-    {
-      "before": "Notably, it is worth highlighting that \"Can an LLM write well?\" Well, is it in the form of an agent keeping notes, reiterating and refining on the direct comparative basis of a growing body of research literature of all the ways LLMs tend to write badly, building pseudo-mechanical tools if needed to compensate for blind spots? These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "\"Can an LLM write well?\" Well, is it in the form of an agent keeping notes, reiterating and refining on the direct comparative basis of a growing body of research literature of all the ways LLMs tend to write badly, building pseudo-mechanical tools if needed to compensate for blind spots?",
-      "reward": 0.9821,
-      "ai_score_before": 0.4593,
-      "ai_score_after": 0.0179,
-      "source": "bluesky"
     }
   ],
   "anchors": [

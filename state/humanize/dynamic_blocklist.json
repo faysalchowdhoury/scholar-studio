@@ -1,14 +1,28 @@
 {
-  "updated": "2026-12-13T04:33:10+00:00",
-  "step": 26,
-  "count": 74,
+  "updated": "2026-12-13T21:45:49+00:00",
+  "step": 27,
+  "count": 90,
   "phrases": [
     {
       "phrase": "a testament to",
       "score": 5.0,
       "source": "seed",
       "first_seen_step": 0,
-      "hits": 5
+      "hits": 6
+    },
+    {
+      "phrase": "intricate interplay",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 2
+    },
+    {
+      "phrase": "serves as a",
+      "score": 5.0,
+      "source": "seed",
+      "first_seen_step": 0,
+      "hits": 2
     },
     {
       "phrase": "a comprehensive overview",
@@ -67,13 +81,6 @@
       "hits": 1
     },
     {
-      "phrase": "intricate interplay",
-      "score": 5.0,
-      "source": "seed",
-      "first_seen_step": 0,
-      "hits": 1
-    },
-    {
       "phrase": "it is important to note",
       "score": 5.0,
       "source": "seed",
@@ -116,13 +123,6 @@
       "hits": 1
     },
     {
-      "phrase": "serves as a",
-      "score": 5.0,
-      "source": "seed",
-      "first_seen_step": 0,
-      "hits": 1
-    },
-    {
       "phrase": "shed light on",
       "score": 5.0,
       "source": "seed",
@@ -141,6 +141,125 @@
       "score": 5.0,
       "source": "seed",
       "first_seen_step": 0,
+      "hits": 1
+    },
+    {
+      "phrase": "a testament",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 22,
+      "hits": 5
+    },
+    {
+      "phrase": "a testament to the",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "as a testament",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "as a testament to",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "interplay of",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "interplay of multiple",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "interplay of multiple factors",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "intricate interplay of",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "intricate interplay of multiple",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "serves as",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "serves as a testament",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "testament to the intricate",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "the intricate interplay",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "the intricate interplay of",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "this serves",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "this serves as",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
+      "hits": 1
+    },
+    {
+      "phrase": "this serves as a",
+      "score": 4.5,
+      "source": "replay-contrast",
+      "first_seen_step": 27,
       "hits": 1
     },
     {
@@ -268,13 +387,6 @@
       "source": "replay-contrast",
       "first_seen_step": 20,
       "hits": 7
-    },
-    {
-      "phrase": "a testament",
-      "score": 4.419,
-      "source": "replay-contrast",
-      "first_seen_step": 22,
-      "hits": 4
     },
     {
       "phrase": "a more nuanced",

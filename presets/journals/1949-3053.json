@@ -2,13 +2,13 @@
   "abstract_words": {
     "median": 190.0,
     "n": 200,
-    "p10": 149.0,
+    "p10": 147.0,
     "p90": 219.0
   },
   "caption_limits": {
     "figure": [
       8,
-      46
+      49
     ],
     "table": [
       8,
@@ -17,10 +17,10 @@
   },
   "caption_words": {
     "figure": {
-      "median": 11.0,
-      "n": 103,
+      "median": 14.0,
+      "n": 87,
       "p10": 5.0,
-      "p90": 46.0
+      "p90": 49.0
     },
     "table": {
       "median": 0.0,
@@ -32,11 +32,11 @@
   "citation_style": "numeric-bracket",
   "figures_per_paper": {
     "median": 7.0,
-    "n": 13,
+    "n": 12,
     "p10": 0.0,
-    "p90": 16.0
+    "p90": 14.0
   },
-  "generated": "2026-12-06T21:26:52Z",
+  "generated": "2026-12-13T23:02:51Z",
   "issn": "1949-3053",
   "journal": "IEEE Transactions on Smart Grid",
   "keywords": {
@@ -45,7 +45,7 @@
     "p10": 5.0,
     "p90": 11.0
   },
-  "n_fulltext": 13,
+  "n_fulltext": 12,
   "n_works": 200,
   "open_access": false,
   "openalex_id": "https://openalex.org/S59604973",
@@ -74,16 +74,16 @@
       "conclusion"
     ],
     "frequency": {
-      "abstract": 0.923,
-      "conclusion": 0.769,
-      "discussion": 0.077,
-      "experimental_setup": 0.077,
-      "introduction": 0.923,
-      "methodology": 0.846,
-      "related_work": 0.231,
-      "results": 0.538
+      "abstract": 0.917,
+      "conclusion": 0.75,
+      "discussion": 0.083,
+      "experimental_setup": 0.083,
+      "introduction": 1.0,
+      "methodology": 0.917,
+      "related_work": 0.167,
+      "results": 0.5
     },
-    "n_papers": 13,
+    "n_papers": 12,
     "order": [
       "abstract",
       "introduction",
@@ -94,14 +94,14 @@
     "order_family": "imrad",
     "source": "measured",
     "sources": {
-      "pdf": 13
+      "pdf": 12
     },
     "word_share": {
-      "abstract": 0.0449,
-      "conclusion": 0.0933,
-      "introduction": 0.3096,
-      "methodology": 0.3559,
-      "results": 0.1963
+      "abstract": 0.0461,
+      "conclusion": 0.1156,
+      "introduction": 0.3003,
+      "methodology": 0.3453,
+      "results": 0.1928
     },
     "word_share_range": {
       "abstract": [
@@ -121,18 +121,18 @@
         0.6088
       ],
       "results": [
-        0.1109,
+        0.0,
         0.2293
       ]
     }
   },
   "section_frequency": {
-    "conclusion": 0.769,
-    "experimental_setup": 0.077,
-    "introduction": 0.923,
-    "methodology": 0.846,
-    "related_work": 0.231,
-    "results": 0.538
+    "conclusion": 0.75,
+    "experimental_setup": 0.083,
+    "introduction": 1.0,
+    "methodology": 0.917,
+    "related_work": 0.167,
+    "results": 0.5
   },
   "section_structure": [
     "introduction",
@@ -143,11 +143,11 @@
     "conclusion"
   ],
   "sentence_length_distribution": {
-    "11-16": 0.2046,
-    "17-24": 0.332,
-    "25-32": 0.2174,
-    "33+": 0.1572,
-    "<=10": 0.0888
+    "11-16": 0.1934,
+    "17-24": 0.3296,
+    "25-32": 0.2233,
+    "33+": 0.1657,
+    "<=10": 0.088
   },
   "sources": [
     "openalex",
@@ -160,7 +160,7 @@
   },
   "tables_per_paper": {
     "median": 0.0,
-    "n": 13,
+    "n": 12,
     "p10": 0.0,
     "p90": 0.0
   },
@@ -173,13 +173,13 @@
   "top_dois": [
     "10.1109/tsg.2024.3373008",
     "10.1109/tsg.2023.3286401",
-    "10.1109/tsg.2023.3236992",
     "10.1109/tsg.2023.3237011",
+    "10.1109/tsg.2023.3236992",
     "10.1109/tsg.2023.3266253",
-    "10.1109/tsg.2023.3317780",
     "10.1109/tsg.2023.3243170",
+    "10.1109/tsg.2023.3317780",
     "10.1109/tsg.2023.3246083",
     "10.1109/tsg.2023.3267069",
-    "10.1109/tsg.2025.3535407"
+    "10.1109/tsg.2024.3454050"
   ]
 }

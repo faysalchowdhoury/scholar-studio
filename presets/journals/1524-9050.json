@@ -8,7 +8,7 @@
   "caption_limits": {
     "figure": [
       8,
-      56
+      55
     ],
     "table": [
       8,
@@ -17,10 +17,10 @@
   },
   "caption_words": {
     "figure": {
-      "median": 14.0,
-      "n": 157,
+      "median": 13.0,
+      "n": 138,
       "p10": 5.0,
-      "p90": 56.0
+      "p90": 55.0
     },
     "table": {
       "median": 0.0,
@@ -32,11 +32,11 @@
   "citation_style": "numeric-bracket",
   "figures_per_paper": {
     "median": 8.0,
-    "n": 19,
+    "n": 18,
     "p10": 5.0,
-    "p90": 11.0
+    "p90": 10.0
   },
-  "generated": "2026-12-06T21:26:44Z",
+  "generated": "2026-12-13T23:02:38Z",
   "issn": "1524-9050",
   "journal": "IEEE Transactions on Intelligent Transportation Systems",
   "keywords": {
@@ -45,7 +45,7 @@
     "p10": 6.0,
     "p90": 11.0
   },
-  "n_fulltext": 19,
+  "n_fulltext": 18,
   "n_works": 200,
   "open_access": false,
   "openalex_id": "https://openalex.org/S144771191",
@@ -59,10 +59,10 @@
   "section_blueprint": {
     "core_section_count": {
       "median": 5,
-      "p10": 4,
+      "p10": 3,
       "p90": 7,
       "target": [
-        4,
+        3,
         7
       ]
     },
@@ -75,15 +75,15 @@
     ],
     "frequency": {
       "abstract": 1.0,
-      "conclusion": 0.789,
-      "discussion": 0.263,
-      "experimental_setup": 0.368,
+      "conclusion": 0.778,
+      "discussion": 0.278,
+      "experimental_setup": 0.389,
       "introduction": 1.0,
-      "methodology": 0.737,
-      "related_work": 0.316,
-      "results": 0.579
+      "methodology": 0.667,
+      "related_work": 0.333,
+      "results": 0.611
     },
-    "n_papers": 19,
+    "n_papers": 18,
     "order": [
       "abstract",
       "introduction",
@@ -94,14 +94,14 @@
     "order_family": "imrad",
     "source": "measured",
     "sources": {
-      "pdf": 19
+      "pdf": 18
     },
     "word_share": {
-      "abstract": 0.1071,
-      "conclusion": 0.0849,
-      "introduction": 0.3622,
-      "methodology": 0.2791,
-      "results": 0.1666
+      "abstract": 0.1148,
+      "conclusion": 0.0996,
+      "introduction": 0.4245,
+      "methodology": 0.1948,
+      "results": 0.1663
     },
     "word_share_range": {
       "abstract": [
@@ -114,11 +114,11 @@
       ],
       "introduction": [
         0.0683,
-        0.7608
+        0.8373
       ],
       "methodology": [
         0.0,
-        0.5408
+        0.4774
       ],
       "results": [
         0.0,
@@ -127,13 +127,13 @@
     }
   },
   "section_frequency": {
-    "conclusion": 0.632,
-    "discussion": 0.263,
-    "experimental_setup": 0.368,
+    "conclusion": 0.611,
+    "discussion": 0.278,
+    "experimental_setup": 0.389,
     "introduction": 1.0,
-    "methodology": 0.737,
-    "related_work": 0.316,
-    "results": 0.421
+    "methodology": 0.667,
+    "related_work": 0.333,
+    "results": 0.444
   },
   "section_structure": [
     "introduction",
@@ -145,11 +145,11 @@
     "conclusion"
   ],
   "sentence_length_distribution": {
-    "11-16": 0.2359,
-    "17-24": 0.3461,
-    "25-32": 0.2122,
-    "33+": 0.1158,
-    "<=10": 0.0899
+    "11-16": 0.2253,
+    "17-24": 0.3408,
+    "25-32": 0.2196,
+    "33+": 0.1271,
+    "<=10": 0.0871
   },
   "sources": [
     "openalex",
@@ -162,14 +162,14 @@
   },
   "tables_per_paper": {
     "median": 0.0,
-    "n": 19,
+    "n": 18,
     "p10": 0.0,
     "p90": 0.0
   },
   "title_chars": {
     "median": 101.0,
     "n": 200,
-    "p10": 68.0,
+    "p10": 66.0,
     "p90": 128.0
   },
   "top_dois": [
