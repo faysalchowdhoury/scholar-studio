@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T21:45:49+00:00",
-  "step": 27,
+  "updated": "2026-12-14T14:17:24+00:00",
+  "step": 28,
   "count": 90,
   "phrases": [
     {
@@ -8,21 +8,21 @@
       "score": 5.0,
       "source": "seed",
       "first_seen_step": 0,
-      "hits": 6
+      "hits": 7
     },
     {
       "phrase": "intricate interplay",
       "score": 5.0,
       "source": "seed",
       "first_seen_step": 0,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "serves as a",
       "score": 5.0,
       "source": "seed",
       "first_seen_step": 0,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "a comprehensive overview",
@@ -145,122 +145,122 @@
     },
     {
       "phrase": "a testament",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 22,
-      "hits": 5
+      "hits": 6
     },
     {
       "phrase": "a testament to the",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "as a testament",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "as a testament to",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "interplay of",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "interplay of multiple",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "interplay of multiple factors",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "intricate interplay of",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "intricate interplay of multiple",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "serves as",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "serves as a testament",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "testament to the intricate",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "the intricate interplay",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "the intricate interplay of",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "this serves",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "this serves as",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "this serves as a",
-      "score": 4.5,
+      "score": 4.554,
       "source": "replay-contrast",
       "first_seen_step": 27,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "contemporary research",

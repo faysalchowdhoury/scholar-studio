@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 2344,
-  "ideas_generated": 17,
-  "last_run_date": "2026-12-13",
-  "new_papers_today": 26,
-  "crawled_today": 420,
-  "with_code_today": 2,
-  "lab_affiliated_today": 25,
-  "top_gap": "large language model x Predictive energy & emissions modeling",
+  "papers_tracked": 2508,
+  "ideas_generated": 18,
+  "last_run_date": "2026-12-14",
+  "new_papers_today": 164,
+  "crawled_today": 344,
+  "with_code_today": 20,
+  "lab_affiliated_today": 13,
+  "top_gap": "foundation model x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 4.93,
+  "run_seconds": 8.9,
   "version": "0.1.0"
 }
