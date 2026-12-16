@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 2968,
-  "ideas_generated": 20,
+  "papers_tracked": 3080,
+  "ideas_generated": 21,
   "last_run_date": "2026-12-16",
-  "new_papers_today": 201,
-  "crawled_today": 404,
-  "with_code_today": 24,
-  "lab_affiliated_today": 10,
-  "top_gap": "state space model x V2X / cyber-physical security",
+  "new_papers_today": 112,
+  "crawled_today": 514,
+  "with_code_today": 2,
+  "lab_affiliated_today": 104,
+  "top_gap": "foundation model x EV charging-load forecasting & grid resilience",
   "novelty_verdict": "clear",
-  "run_seconds": 5.75,
+  "run_seconds": 4.97,
   "version": "0.1.0"
 }
