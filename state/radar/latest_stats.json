@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 2767,
-  "ideas_generated": 19,
-  "last_run_date": "2026-12-15",
-  "new_papers_today": 259,
-  "crawled_today": 426,
-  "with_code_today": 26,
-  "lab_affiliated_today": 83,
-  "top_gap": "foundation model x V2X / cyber-physical security",
+  "papers_tracked": 2968,
+  "ideas_generated": 20,
+  "last_run_date": "2026-12-16",
+  "new_papers_today": 201,
+  "crawled_today": 404,
+  "with_code_today": 24,
+  "lab_affiliated_today": 10,
+  "top_gap": "state space model x V2X / cyber-physical security",
   "novelty_verdict": "clear",
-  "run_seconds": 9.4,
+  "run_seconds": 5.75,
   "version": "0.1.0"
 }

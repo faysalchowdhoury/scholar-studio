@@ -1,8 +1,8 @@
 {
   "schema": "scholar-radar/plan@1",
-  "date": "2026-12-15",
-  "title": "V2X-SCOPE: Attack-Aware Foundation-Model Forecasting with Language-Model Context for V2X Safety Messages under Network Intrusions",
-  "acronym": "V2X-SCOPE",
+  "date": "2026-12-16",
+  "title": "BEACONGUARD: Attack-Aware State-Space Forecasting with Language-Model Context for V2X Safety Messages under Prompt Injection",
+  "acronym": "BEACONGUARD",
   "venues": [
     "IEEE S&P",
     "ACM CCS",
@@ -10,43 +10,43 @@
     "IEEE T-ITS",
     "IEEE Transactions on Smart Grid"
   ],
-  "abstract": "Cooperative driving depends on beacons that any compromised on-board unit can falsify. Detectors trained on fixed attack catalogues miss coordinated or slowly drifting attacks, and they rarely run within the latency budget of a safety application. Recent foundation model work is aimed at language and generic benchmarks, not at the basic safety message stream under attack. Today's crawl surfaced \"Self-Shot In-Context Learning for Robot-Use Agents\" (Microsoft Research), which shows the foundation model family moving fast. Of the 259 new papers we screened, none pairs foundation models with V2X security. We propose V2X-SCOPE. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with intrusion and prompt injection / jailbreak perturbations drawn from an explicit threat model. The protocol uses VeReMi / VeReMi Extension and Car-Hacking Dataset (HCRL), compares against Chronos, TimesFM and Moirai (uni2ts), and reports F1 / AUROC per attack class together with CRPS for probabilistic forecasts. If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
+  "abstract": "Cooperative driving depends on beacons that any compromised on-board unit can falsify. Detectors trained on fixed attack catalogues miss coordinated or slowly drifting attacks, and they rarely run within the latency budget of a safety application. Recent state space model work is aimed at language and generic benchmarks, not at the basic safety message stream under attack. Today's crawl surfaced \"Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective\", which shows the state space model family moving fast. Of the 201 new papers we screened, none pairs state space models with V2X security. We propose BEACONGUARD. It couples a selective state-space (Mamba-style) encoder, which scans long histories in linear time with input-dependent state transitions, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with prompt injection / jailbreak and spoofing / sybil perturbations drawn from an explicit threat model. The protocol uses VeReMi / VeReMi Extension and Car-Hacking Dataset (HCRL), compares against Mamba, S4 and PatchTST, and reports F1 / AUROC per attack class together with CRPS for probabilistic forecasts. If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
   "abstract_sections": {
     "background": "Cooperative driving depends on beacons that any compromised on-board unit can falsify. Detectors trained on fixed attack catalogues miss coordinated or slowly drifting attacks, and they rarely run within the latency budget of a safety application.",
-    "gap": "Recent foundation model work is aimed at language and generic benchmarks, not at the basic safety message stream under attack. Today's crawl surfaced \"Self-Shot In-Context Learning for Robot-Use Agents\" (Microsoft Research), which shows the foundation model family moving fast. Of the 259 new papers we screened, none pairs foundation models with V2X security.",
-    "method": "We propose V2X-SCOPE. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with intrusion and prompt injection / jailbreak perturbations drawn from an explicit threat model.",
-    "evaluation": "The protocol uses VeReMi / VeReMi Extension and Car-Hacking Dataset (HCRL), compares against Chronos, TimesFM and Moirai (uni2ts), and reports F1 / AUROC per attack class together with CRPS for probabilistic forecasts.",
+    "gap": "Recent state space model work is aimed at language and generic benchmarks, not at the basic safety message stream under attack. Today's crawl surfaced \"Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective\", which shows the state space model family moving fast. Of the 201 new papers we screened, none pairs state space models with V2X security.",
+    "method": "We propose BEACONGUARD. It couples a selective state-space (Mamba-style) encoder, which scans long histories in linear time with input-dependent state transitions, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with prompt injection / jailbreak and spoofing / sybil perturbations drawn from an explicit threat model.",
+    "evaluation": "The protocol uses VeReMi / VeReMi Extension and Car-Hacking Dataset (HCRL), compares against Mamba, S4 and PatchTST, and reports F1 / AUROC per attack class together with CRPS for probabilistic forecasts.",
     "contribution": "If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public."
   },
   "keywords": [
-    "foundation model",
+    "state space model",
     "large language model",
     "V2X security",
-    "intrusion",
+    "prompt injection",
     "robust forecasting",
     "anomaly detection"
   ],
   "gap": {
-    "architecture": "foundation model",
+    "architecture": "state space model",
     "domain": "V2X / cyber-physical security",
-    "score": 5.7,
-    "arch_papers_today": 5,
-    "domain_papers_today": 16,
+    "score": 5.539,
+    "arch_papers_today": 7,
+    "domain_papers_today": 12,
     "intersection_papers_today": 0,
     "intersection_with_threat_model": 0,
     "evidence_ids": [
-      "arxiv:2612.20074",
-      "arxiv:2612.22580",
-      "arxiv:2612.22658"
+      "arxiv:2612.24951",
+      "arxiv:2612.25117",
+      "arxiv:2612.24270"
     ]
   },
-  "architecture": "foundation model",
+  "architecture": "state space model",
   "second_architecture": "large language model",
   "domain": "V2X / cyber-physical security",
   "coupled_domain": "EV charging-load forecasting & grid resilience",
   "threat_models": [
-    "intrusion",
-    "prompt injection / jailbreak"
+    "prompt injection / jailbreak",
+    "spoofing / sybil"
   ],
   "problem_statement": "Given a dynamic graph $G_t$ and a possibly manipulated history $\\tilde{X}$, learn $f_\\theta$ that forecasts basic safety message stream over horizon $H$ while producing per-node trust scores $s_\\omega$, such that worst-case error under the threat set $\\Delta$ stays within a factor $(1+\\kappa)$ of clean error and detection latency stays below a safety budget $\\tau$.",
   "notation": [
@@ -58,11 +58,11 @@
   ],
   "pipeline": [
     "Ingest: windowed telemetry (basic safety message stream) + road/feeder graph snapshot $G_t$.",
-    "Temporal encoder: pretrained time-series foundation model with lightweight adapters per node (reuses a model pretrained on billions of time points and adapts it with a few thousand parameters).",
+    "Temporal encoder: selective state-space (Mamba-style) encoder per node (scans long histories in linear time with input-dependent state transitions).",
     "Spatial mixer: LLM-conditioned forecaster (conditions numeric forecasts on retrieved event descriptions).",
     "Trust head: residual-consistency scorer $s_\\omega$ comparing each node with its graph neighbours and its own forecast residual.",
     "Gated forecast: down-weight low-trust inputs; output multi-horizon quantiles.",
-    "Adversarial curriculum: inner maximisation over intrusion, prompt injection / jailbreak with budget $\\epsilon$ ramp.",
+    "Adversarial curriculum: inner maximisation over prompt injection / jailbreak, spoofing / sybil with budget $\\epsilon$ ramp.",
     "Operator report: forecast, flagged nodes, and an attribution trace per alert."
   ],
   "datasets": [
@@ -94,20 +94,28 @@
   ],
   "baselines": [
     {
-      "name": "Chronos",
-      "url": "https://github.com/amazon-science/chronos-forecasting"
+      "name": "Mamba",
+      "url": "https://github.com/state-spaces/mamba"
     },
     {
-      "name": "TimesFM",
-      "url": "https://github.com/google-research/timesfm"
+      "name": "S4",
+      "url": "https://github.com/state-spaces/s4"
     },
     {
-      "name": "Moirai (uni2ts)",
-      "url": "https://github.com/SalesforceAIResearch/uni2ts"
+      "name": "PatchTST",
+      "url": "https://github.com/yuqinie98/PatchTST"
+    },
+    {
+      "name": "iTransformer",
+      "url": "https://github.com/thuml/iTransformer"
     },
     {
       "name": "Time-Series-Library",
       "url": "https://github.com/thuml/Time-Series-Library"
+    },
+    {
+      "name": "Chronos",
+      "url": "https://github.com/amazon-science/chronos-forecasting"
     }
   ],
   "metrics": [
@@ -147,7 +155,7 @@
       "adversarial_curriculum": "✓"
     },
     {
-      "variant": "TSFM → Transformer encoder",
+      "variant": "SSM → Transformer encoder",
       "temporal_encoder": "✗",
       "spatial_mixer": "✓",
       "trust_head": "✓",
@@ -156,8 +164,8 @@
   ],
   "novelty": {
     "mode": "live",
-    "query": "foundation model large language model V2X security intrusion robust forecasting anomaly detection",
-    "candidates_considered": 15,
+    "query": "state space model large language model V2X security prompt injection robust forecasting anomaly detection",
+    "candidates_considered": 14,
     "closest": [
       {
         "title": "An Inline Control Architecture for Language Models in Intelligent Transportation Systems",
@@ -171,252 +179,240 @@
         "venue": "arXiv",
         "what_it_does": "Vehicle-to-everything (V2X) systems increasingly incorporate large language models (LLMs) for semantic tasks such as message summarization, operator assistance, and decision support at roadside units and edge nodes",
         "gap": "No stated limitation; method uses large language model",
-        "our_difference": "adds foundation model, prompt injection / jailbreak; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.034,
-        "novelty_distance": 0.966
+        "our_difference": "adds state space model, prompt injection / jailbreak, spoofing / sybil; joint SSM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.029,
+        "novelty_distance": 0.971
       },
       {
-        "title": "Mastering Intrusion Detection for Cybersecurity",
+        "title": "Ensemble Learning Framework for Anomaly Detection in Autonomous Driving Systems",
         "year": "2025",
-        "url": "https://doi.org/10.5772/intechopen.1005986",
+        "url": "https://doi.org/10.3390/s25165105",
         "authors": [
-          "Akashdeep Bhardwaj"
+          "Sazid Nazat",
+          "Walaa M. Alayed",
+          "Lingxi Li",
+          "Mustafa Abdallah"
         ],
-        "doi": "10.5772/intechopen.1005986",
-        "venue": "IntechOpen eBooks",
-        "what_it_does": "In a digital age marked by increasingly sophisticated cyber threats, Mastering Intrusion Detection for Cybersecurity offers a vital, up-to-date guide for researchers, cybersecurity professionals, and advanced learners s…",
-        "gap": "No stated limitation; method uses a conventional pipeline",
-        "our_difference": "adds foundation model, large language model, prompt injection / jailbreak; targets V2X / cyber-physical security; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.024,
-        "novelty_distance": 0.976
+        "doi": "10.3390/s25165105",
+        "venue": "Sensors",
+        "what_it_does": "The inherent limitations of individual AI models underscore the need for robust anomaly detection techniques for securing autonomous driving systems",
+        "gap": "The inherent limitations of individual AI models underscore the need for robust anomaly detection techniques for securing autonomous driving systems.",
+        "our_difference": "adds large language model, state space model, prompt injection / jailbreak; targets V2X / cyber-physical security; joint SSM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.028,
+        "novelty_distance": 0.972
       },
       {
-        "title": "Securing the Electrified Future: A Systematic Review of Cyber Attacks, Intrusion and Anomaly Detection, and Authentication in Electric Vehicle Charging Infrastructure",
-        "year": "2025",
-        "url": "https://doi.org/10.3390/en18184847",
+        "title": "LLM and AI Agents for Autonomous Systems: A Survey of Applications, Datasets, and Security Challenges",
+        "year": "2026",
+        "url": "https://doi.org/10.1109/ojits.2026.3665677",
         "authors": [
-          "Łukasz Pawlik",
-          "Jacek Łukasz Wilk-Jakubowski",
-          "Pawel Tomasz Grabski",
-          "Grzegorz Wilk-Jakubowski"
+          "Mohamed Amine Ferrag",
+          "Abderrahmane Lakas",
+          "Norbert Tihanyi",
+          "Merouane Abdelkader Debbah"
         ],
-        "doi": "10.3390/en18184847",
-        "venue": "Energies",
-        "what_it_does": "The growing popularity of electric vehicles (EVs) necessitates a robust and secure charging infrastructure",
-        "gap": "No stated limitation; method uses a conventional pipeline",
-        "our_difference": "adds foundation model, large language model, prompt injection / jailbreak; targets V2X / cyber-physical security; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.022,
-        "novelty_distance": 0.978
+        "doi": "10.1109/ojits.2026.3665677",
+        "venue": "IEEE Open Journal of Intelligent Transportation Systems",
+        "what_it_does": "The rapid integration of Large Language Models (LLMs) into autonomous systems marks a significant transition from modular, rule-based approaches to reasoning-driven, agent-based, and multimodal intelligence",
+        "gap": "No stated limitation; method uses large language model, llm agent, multimodal transformer",
+        "our_difference": "adds state space model, spoofing / sybil; joint SSM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.025,
+        "novelty_distance": 0.975
       }
     ],
-    "min_novelty_distance": 0.966,
+    "min_novelty_distance": 0.971,
     "verdict": "clear"
   },
   "top_papers": [
     {
-      "id": "doi:10.1016/j.jtrangeo.2026.104924",
-      "title": "Nationwide insights into electric vehicle charging experiences: LLM-based analysis of public reviews",
-      "url": "https://doi.org/10.1016/j.jtrangeo.2026.104924",
-      "doi": "10.1016/j.jtrangeo.2026.104924",
-      "labs": [
-        "MIT"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 1.0,
-        "momentum": 0.6,
-        "reproducibility": 0,
-        "alignment": 0.454,
-        "composite": 0.552
-      }
-    },
-    {
-      "id": "doi:10.1007/s44373-026-00193-4",
-      "title": "Enhancing FeS₂ performance for all solid-state batteries through interface engineering, material design, and artificial intelligence - a review",
-      "url": "https://doi.org/10.1007/s44373-026-00193-4",
-      "doi": "10.1007/s44373-026-00193-4",
-      "labs": [
-        "University of Cambridge"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.936,
-        "momentum": 0.6,
-        "reproducibility": 0,
-        "alignment": 0.451,
-        "composite": 0.534
-      }
-    },
-    {
-      "id": "doi:10.35377/saucis...1962554",
-      "title": "Genetic Algorithm Search for Compact Deep Intrusion Detectors: A Multi-Dataset Evaluation Against Random Search and Tree Ensembles",
-      "url": "https://doi.org/10.35377/saucis...1962554",
-      "doi": "10.35377/saucis...1962554",
-      "labs": [
-        "Amazon Science"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.724,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.45,
-        "composite": 0.521
-      }
-    },
-    {
-      "id": "doi:10.3390/su182412778",
-      "title": "Accommodating User-Centric Lighting Within the Context of Transformative Energy Systems",
-      "url": "https://doi.org/10.3390/su182412778",
-      "doi": "10.3390/su182412778",
-      "labs": [
-        "UC Berkeley"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.705,
-        "momentum": 0.6,
-        "reproducibility": 0,
-        "alignment": 0.519,
-        "composite": 0.504
-      }
-    },
-    {
-      "id": "arxiv:2612.20074",
-      "title": "Self-Shot In-Context Learning for Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2612.20074",
+      "id": "arxiv:2612.24736",
+      "title": "Leveraging Lifelong Learning for Automated Vehicles with Biological Intelligence: Paradigm and Validation in Motion Forecasting",
+      "url": "https://arxiv.org/abs/2612.24736",
       "doi": "",
-      "labs": [
-        "Microsoft Research"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.967,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.216,
-        "composite": 0.488
-      }
-    },
-    {
-      "id": "arxiv:2612.19798",
-      "title": "Reshaping Action Flow: Behavior Correction for Flow-Matching Vision-Language-Action Policies",
-      "url": "https://arxiv.org/abs/2612.19798",
-      "doi": "",
-      "labs": [
-        "NVIDIA"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.971,
-        "momentum": 0.8,
-        "reproducibility": 0,
-        "alignment": 0.195,
-        "composite": 0.481
-      }
-    },
-    {
-      "id": "doi:10.1016/j.ces.2026.125867",
-      "title": "Temperature prediction for an ethylene oxychlorination reactor using a spatio-temporal transformer-based graph neural network",
-      "url": "https://doi.org/10.1016/j.ces.2026.125867",
-      "doi": "10.1016/j.ces.2026.125867",
       "labs": [],
       "code_links": [],
       "scores": {
         "novelty": 1.0,
         "momentum": 0.0,
         "reproducibility": 0,
-        "alignment": 0.536,
-        "composite": 0.464
+        "alignment": 0.714,
+        "composite": 0.536
       }
     },
     {
-      "id": "doi:10.5281/zenodo.25206096",
-      "title": "Demo 111 adversarial GNN cascade protocolsafeguard removal, competitive pressure and the attribution of AI harm",
-      "url": "https://doi.org/10.5281/zenodo.25206096",
-      "doi": "10.5281/zenodo.25206096",
+      "id": "doi:10.1504/ijetp.2028.10082865",
+      "title": "A convolutional neural network approach for short-term meteorological disaster warning in power systems using multimodal weather and grid data",
+      "url": "https://doi.org/10.1504/ijetp.2028.10082865",
+      "doi": "10.1504/ijetp.2028.10082865",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 1.0,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.634,
+        "composite": 0.504
+      }
+    },
+    {
+      "id": "arxiv:2612.24951",
+      "title": "Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective",
+      "url": "https://arxiv.org/abs/2612.24951",
+      "doi": "",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.993,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.585,
+        "composite": 0.482
+      }
+    },
+    {
+      "id": "arxiv:2612.25117",
+      "title": "World Model Planning for Autonomous Mobile Energy Storage in Distribution Network Restoration",
+      "url": "https://arxiv.org/abs/2612.25117",
+      "doi": "",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.982,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.587,
+        "composite": 0.48
+      }
+    },
+    {
+      "id": "doi:10.1016/j.segan.2026.102670",
+      "title": "Highway electric vehicle charging load prediction considering dispatch feedback",
+      "url": "https://www.semanticscholar.org/paper/d584d911b7030665d77987e41f9188f738c9beef",
+      "doi": "10.1016/j.segan.2026.102670",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.75,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.731,
+        "composite": 0.48
+      }
+    },
+    {
+      "id": "doi:10.1016/j.trc.2026.106186",
+      "title": "LLM-guided causal discovery for electric vehicle charging decisions in urban mobility systems",
+      "url": "https://www.semanticscholar.org/paper/b8188ad7ef95c5ef053f66f25a05bc9c3f92e5f2",
+      "doi": "10.1016/j.trc.2026.106186",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 1.0,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.503,
+        "composite": 0.451
+      }
+    },
+    {
+      "id": "url:https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "doi": "",
       "labs": [
-        "University of Oxford"
+        "NVIDIA"
       ],
       "code_links": [],
       "scores": {
         "novelty": 1.0,
-        "momentum": 0.6,
+        "momentum": 0.95,
         "reproducibility": 0,
-        "alignment": 0.195,
-        "composite": 0.448
-      }
-    },
-    {
-      "id": "arxiv:2612.19633",
-      "title": "Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing",
-      "url": "https://arxiv.org/abs/2612.19633",
-      "doi": "",
-      "labs": [
-        "ETH Zurich"
-      ],
-      "code_links": [
-        "https://github.com/skethz/beyond-loop-escape"
-      ],
-      "scores": {
-        "novelty": 0.924,
-        "momentum": 0.6,
-        "reproducibility": 0.6,
         "alignment": 0.01,
-        "composite": 0.445
+        "composite": 0.444
       }
     },
     {
-      "id": "arxiv:2612.19828",
-      "title": "FlowPPO: Proximal Policy Optimization for Deterministic Flow Models",
-      "url": "https://arxiv.org/abs/2612.19828",
+      "id": "url:https://openai.com/index/enterprise-ai-in-2027",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
       "doi": "",
       "labs": [
-        "UC Berkeley",
-        "University of Oxford",
-        "University of Washington"
+        "OpenAI"
       ],
       "code_links": [],
       "scores": {
-        "novelty": 0.708,
-        "momentum": 0.6,
+        "novelty": 0.993,
+        "momentum": 0.95,
         "reproducibility": 0,
-        "alignment": 0.366,
-        "composite": 0.443
-      }
-    },
-    {
-      "id": "doi:10.21203/rs.3.rs-11931511/v1",
-      "title": "Texture-enhanced gross tumor volume segmentation of non-small cell lung cancer on CT: a retrospective multi-cohort study",
-      "url": "https://doi.org/10.21203/rs.3.rs-11931511/v1",
-      "doi": "10.21203/rs.3.rs-11931511/v1",
-      "labs": [
-        "University of Cambridge"
-      ],
-      "code_links": [],
-      "scores": {
-        "novelty": 0.967,
-        "momentum": 0.6,
-        "reproducibility": 0,
-        "alignment": 0.189,
+        "alignment": 0.0,
         "composite": 0.438
       }
     },
     {
-      "id": "arxiv:2612.19674",
-      "title": "Puget: A Spatiotemporal-Relevance Patch Pruner for High-Throughput Video LLMs",
-      "url": "https://arxiv.org/abs/2612.19674",
+      "id": "arxiv:2612.24641",
+      "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics",
+      "url": "https://arxiv.org/abs/2612.24641",
       "doi": "",
-      "labs": [
-        "UC Berkeley"
+      "labs": [],
+      "code_links": [
+        "https://github.com/ajayanilkumar/SEA-Stateful-Execution-Environment-for-Conversational-Big-Data-Analytics"
       ],
+      "scores": {
+        "novelty": 0.978,
+        "momentum": 0.0,
+        "reproducibility": 1.0,
+        "alignment": 0.032,
+        "composite": 0.407
+      }
+    },
+    {
+      "id": "arxiv:2612.24715",
+      "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
+      "url": "https://arxiv.org/abs/2612.24715",
+      "doi": "",
+      "labs": [],
       "code_links": [],
       "scores": {
-        "novelty": 0.927,
-        "momentum": 0.6,
+        "novelty": 0.933,
+        "momentum": 0.0,
         "reproducibility": 0,
-        "alignment": 0.215,
-        "composite": 0.438
+        "alignment": 0.389,
+        "composite": 0.389
+      }
+    },
+    {
+      "id": "arxiv:2612.25075",
+      "title": "Theta: A Foundation Model of Neural Networks",
+      "url": "https://arxiv.org/abs/2612.25075",
+      "doi": "",
+      "labs": [],
+      "code_links": [
+        "https://github.com/weightspacelabs/theta",
+        "https://huggingface.co/collections/weightspacelabs"
+      ],
+      "scores": {
+        "novelty": 0.848,
+        "momentum": 0.0,
+        "reproducibility": 0.6,
+        "alignment": 0.208,
+        "composite": 0.385
+      }
+    },
+    {
+      "id": "arxiv:2612.25133",
+      "title": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
+      "url": "https://arxiv.org/abs/2612.25133",
+      "doi": "",
+      "labs": [],
+      "code_links": [
+        "https://github.com/OpenDataDetector/Track-And-Field-Public"
+      ],
+      "scores": {
+        "novelty": 0.978,
+        "momentum": 0.0,
+        "reproducibility": 0.6,
+        "alignment": 0.125,
+        "composite": 0.384
       }
     }
   ],
@@ -426,7 +422,7 @@
         {
           "id": "fig1",
           "type": "architecture_diagram",
-          "title": "V2X-SCOPE pipeline",
+          "title": "BEACONGUARD pipeline",
           "nodes": [
             "Ingest",
             "Temporal encoder",
@@ -446,9 +442,9 @@
           "y": "MAE",
           "series": [
             "proposed",
-            "Chronos",
-            "TimesFM",
-            "Moirai (uni2ts)"
+            "Mamba",
+            "S4",
+            "PatchTST"
           ],
           "facet": "attack_budget_epsilon"
         },
@@ -461,7 +457,7 @@
             "- trust head",
             "- adversarial curriculum",
             "- LLM spatial mixer",
-            "TSFM → Transformer encoder"
+            "SSM → Transformer encoder"
           ],
           "cols": [
             "F1 / AUROC per attack class",
@@ -474,8 +470,8 @@
           "type": "roc_curve",
           "title": "Trust-head detection per attack class",
           "classes": [
-            "intrusion",
-            "prompt injection / jailbreak"
+            "prompt injection / jailbreak",
+            "spoofing / sybil"
           ]
         }
       ],
@@ -490,10 +486,12 @@
           "type": "main_results",
           "rows": [
             "proposed",
-            "Chronos",
-            "TimesFM",
-            "Moirai (uni2ts)",
-            "Time-Series-Library"
+            "Mamba",
+            "S4",
+            "PatchTST",
+            "iTransformer",
+            "Time-Series-Library",
+            "Chronos"
           ],
           "cols": [
             "F1 / AUROC per attack class",
@@ -574,21 +572,21 @@
     }
   },
   "bibtex": {
-    "jiang2026nationwide": "@article{jiang2026nationwide,\n  title = {{Nationwide insights into electric vehicle charging experiences: LLM-based analysis of public reviews}},\n  author = {Yuan Jiang and Songhua Hu and Jiawei Feng and Jack Tucker and Shijie Sun},\n  year = {2026},\n  journal = {Journal of Transport Geography},\n  doi = {10.1016/j.jtrangeo.2026.104924},\n  url = {https://doi.org/10.1016/j.jtrangeo.2026.104924}\n}",
-    "anetor2026enhancing": "@article{anetor2026enhancing,\n  title = {{Enhancing FeS₂ performance for all solid-state batteries through interface engineering, material design, and artificial intelligence - a review}},\n  author = {Otaigbe C. Anetor and Ravita Lamba and Peter P. Ikubanni and Adekunle Adekanni Adeleke and Miracle C. Jude and Adeolu Adeyinka and Umeh C. Felix and Favour C. Ani and Maria D. Pius and Victor R. Akinmuyisitan and Michael A. Odunosho and Mendos Fidelis and others},\n  year = {2026},\n  journal = {Discover Electrochemistry},\n  doi = {10.1007/s44373-026-00193-4},\n  url = {https://doi.org/10.1007/s44373-026-00193-4}\n}",
-    "owolabi2026genetic": "@article{owolabi2026genetic,\n  title = {{Genetic Algorithm Search for Compact Deep Intrusion Detectors: A Multi-Dataset Evaluation Against Random Search and Tree Ensembles}},\n  author = {Olatunde Yusuf Owolabi and Kolawole Yusuf Obiwusi and Ibukunoluwa Emmanuel Onifade and Ifetayo Remilekun Agboola and Ayobami A. Tewogbade and Akeem Adisa Alabi and Tosin Tunde Oyetayo and Abimbola Ganiyat Akintola and Ismail Kolawole Ajiboye and Abdulrasheed Abdulsalam and Abdul Quadri A. Busari},\n  year = {2026},\n  journal = {Sakarya University Journal of Computer and Information Sciences},\n  doi = {10.35377/saucis...1962554},\n  url = {https://doi.org/10.35377/saucis...1962554}\n}",
-    "lee2026accommodating": "@article{lee2026accommodating,\n  title = {{Accommodating User-Centric Lighting Within the Context of Transformative Energy Systems}},\n  author = {Eleanor S. Lee and David Geisler‐Moroder and Christoph Gehbauer and Sascha Hammes and Laura Bellia and Gregory J. Ward and Rainer Pfluger},\n  year = {2026},\n  journal = {Sustainability},\n  doi = {10.3390/su182412778},\n  url = {https://doi.org/10.3390/su182412778}\n}",
-    "zhao2026self": "@misc{zhao2026self,\n  title = {{Self-Shot In-Context Learning for Robot-Use Agents}},\n  author = {Qihao Zhao and Zeyang Guan and Yangyu Huang and Yalun Dai and Lingao Xiao and Rui Gong and Haozhe Du and Xuehui Yu and Hao Li and Yunqi Cao and Luming Zhan and Ye Lu and others},\n  year = {2026},\n  eprint = {2612.20074},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.20074}\n}",
-    "lin2026reshaping": "@misc{lin2026reshaping,\n  title = {{Reshaping Action Flow: Behavior Correction for Flow-Matching Vision-Language-Action Policies}},\n  author = {Yu‐Jung Lin and Yi-Lun Lin and Chi-Pin Huang and Yu-Chiang Frank Wang},\n  year = {2026},\n  eprint = {2612.19798},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.19798}\n}",
-    "liu2027temperature": "@article{liu2027temperature,\n  title = {{Temperature prediction for an ethylene oxychlorination reactor using a spatio-temporal transformer-based graph neural network}},\n  author = {Jingxiang Liu and Boran Ning and Junghui Chen},\n  year = {2027},\n  journal = {Chemical Engineering Science},\n  doi = {10.1016/j.ces.2026.125867},\n  url = {https://doi.org/10.1016/j.ces.2026.125867}\n}",
-    "radanliev2026demo": "@article{radanliev2026demo,\n  title = {{Demo 111 adversarial GNN cascade protocolsafeguard removal, competitive pressure and the attribution of AI harm}},\n  author = {Petar Radanliev},\n  year = {2026},\n  journal = {Zenodo (CERN European Organization for Nuclear Research)},\n  doi = {10.5281/zenodo.25206096},\n  url = {https://doi.org/10.5281/zenodo.25206096}\n}",
-    "hong2026beyond": "@misc{hong2026beyond,\n  title = {{Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing}},\n  author = {Seungki Hong and Taekwang Jang},\n  year = {2026},\n  eprint = {2612.19633},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.19633}\n}",
-    "chow2026flowppo": "@misc{chow2026flowppo,\n  title = {{FlowPPO: Proximal Policy Optimization for Deterministic Flow Models}},\n  author = {Wei Chow and Xiongwei Zhu and Lingdong Kong and XiuYu Zhang and Jingxi Duan and Xian Sun and Yingshuo Wang and Qinyi Shen and Alan Liang and Dongyue Lu and Yifei Dong and Guian Fang and others},\n  year = {2026},\n  eprint = {2612.19828},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.19828}\n}",
-    "zhou2026texture": "@article{zhou2026texture,\n  title = {{Texture-enhanced gross tumor volume segmentation of non-small cell lung cancer on CT: a retrospective multi-cohort study}},\n  author = {Meng Zhou and Xin Du and Ziyin Ren and Jiayu Huo and Ping Lin Yeap and Yidong Han and Susan Jennifer Copley and R. Jena and Mitchell Chen},\n  year = {2026},\n  journal = {Research Square},\n  doi = {10.21203/rs.3.rs-11931511/v1},\n  url = {https://doi.org/10.21203/rs.3.rs-11931511/v1}\n}",
-    "kittivorawong2026puget": "@misc{kittivorawong2026puget,\n  title = {{Puget: A Spatiotemporal-Relevance Patch Pruner for High-Throughput Video LLMs}},\n  author = {Chanwut Kittivorawong and Litao Hu and Zhaoning Yu and Ruixue Lian and Xuewen Zhang and Xiaohui Chen and Hao Wang and Zihao Wang and Aashu Singh and Fujun Liu and Alvin Cheung},\n  year = {2026},\n  eprint = {2612.19674},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.19674}\n}",
+    "li2026leveraging": "@misc{li2026leveraging,\n  title = {{Leveraging Lifelong Learning for Automated Vehicles with Biological Intelligence: Paradigm and Validation in Motion Forecasting}},\n  author = {Zirui Li and Yunlong Lin and Haohan Yang and Xiaocong Zhao and Lei Yang and Chen Lv},\n  year = {2026},\n  eprint = {2612.24736},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.AI},\n  url = {https://arxiv.org/abs/2612.24736}\n}",
+    "gao2028convolutional": "@article{gao2028convolutional,\n  title = {{A convolutional neural network approach for short-term meteorological disaster warning in power systems using multimodal weather and grid data}},\n  author = {Changlong Gao and Saipeng Zhang and Yufeng Tai and Junbo Liu and Jingyao Luan and Chunshen Wang and Yufeng Liu},\n  year = {2028},\n  journal = {International Journal of Energy Technology and Policy},\n  doi = {10.1504/ijetp.2028.10082865},\n  url = {https://doi.org/10.1504/ijetp.2028.10082865}\n}",
+    "shi2026observation": "@misc{shi2026observation,\n  title = {{Observation-Adaptive Spatiotemporal Positional Encoding: A State-Space Perspective}},\n  author = {Tianyi Shi and Hangqun Cao and Yuhao Li and Pheng-Ann Heng and Weitao Du and Shengchao Liu},\n  year = {2026},\n  eprint = {2612.24951},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.LG},\n  url = {https://arxiv.org/abs/2612.24951}\n}",
+    "yu2026world": "@misc{yu2026world,\n  title = {{World Model Planning for Autonomous Mobile Energy Storage in Distribution Network Restoration}},\n  author = {Taoyuan Yu and Kui Wang and Jian Zhong and Zongdian Li and Tao Yu and Chen Chen},\n  year = {2026},\n  eprint = {2612.25117},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv eess.SY},\n  url = {https://arxiv.org/abs/2612.25117}\n}",
+    "luo2027highway": "@article{luo2027highway,\n  title = {{Highway electric vehicle charging load prediction considering dispatch feedback}},\n  author = {Wen-Xiang Luo and Fang-Ming Deng and Ze-Wen Li and Han Zeng and Bao-Quan Wei and Ming-Jian Cui},\n  year = {2027},\n  journal = {Sustainable Energy, Grids and Networks},\n  doi = {10.1016/j.segan.2026.102670},\n  url = {https://www.semanticscholar.org/paper/d584d911b7030665d77987e41f9188f738c9beef}\n}",
+    "shi2027guided": "@article{shi2027guided,\n  title = {{LLM-guided causal discovery for electric vehicle charging decisions in urban mobility systems}},\n  author = {Tong-Tong Shi and Mei-Ting Tu and K. Strunz and X. Chu and D. Gruyer and Ye Li},\n  year = {2027},\n  journal = {Transportation Research Part C: Emerging Technologies},\n  doi = {10.1016/j.trc.2026.106186},\n  url = {https://www.semanticscholar.org/paper/b8188ad7ef95c5ef053f66f25a05bc9c3f92e5f2}\n}",
+    "karpas2026nvidia": "@misc{karpas2026nvidia,\n  title = {{NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents}},\n  author = {Udi Karpas},\n  year = {2026},\n  howpublished = {NVIDIA blog},\n  url = {https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/}\n}",
+    "anon2026accelerating": "@misc{anon2026accelerating,\n  title = {{AI use is accelerating. So is the gap between companies.}},\n  author = {Anonymous},\n  year = {2026},\n  howpublished = {OpenAI blog},\n  url = {https://openai.com/index/enterprise-ai-in-2027}\n}",
+    "kumar2026stateful": "@misc{kumar2026stateful,\n  title = {{SEA: Stateful Execution Environment for Conversational Big Data Analytics}},\n  author = {Rohit Kumar and Ajay Anil Kumar},\n  year = {2026},\n  eprint = {2612.24641},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.AI},\n  url = {https://arxiv.org/abs/2612.24641}\n}",
+    "mohammed2026confidence": "@misc{mohammed2026confidence,\n  title = {{Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts}},\n  author = {Abdulazeez Mohammed and Narin Bilal and Buse Yaren Kazangirler and Alimata Olabissi and Dini Zinatou and Ammar Mohammed},\n  year = {2026},\n  eprint = {2612.24715},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CR},\n  url = {https://arxiv.org/abs/2612.24715}\n}",
+    "knyazev2026theta": "@misc{knyazev2026theta,\n  title = {{Theta: A Foundation Model of Neural Networks}},\n  author = {Boris Knyazev and Urban Lutz and Damian Falk and David Jin and Aron Asefaw and Léo Meynent and Moritz Grävinghoff and Tobias Ettling and Konstantinos Tzevelekakis and Rico Städeli and Damian Borth},\n  year = {2026},\n  eprint = {2612.25075},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.LG},\n  url = {https://arxiv.org/abs/2612.25075}\n}",
+    "huth2026training": "@misc{huth2026training,\n  title = {{Training for Track \\& Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions}},\n  author = {Benjamin Huth and Daniel Murnane},\n  year = {2026},\n  eprint = {2612.25133},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv hep-ex},\n  url = {https://arxiv.org/abs/2612.25133}\n}",
     "dewangan2026inline": "@misc{dewangan2026inline,\n  title = {{An Inline Control Architecture for Language Models in Intelligent Transportation Systems}},\n  author = {Narendra Kumar Dewangan and Mounira Msahli},\n  year = {2026},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2608.04065},\n  url = {https://arxiv.org/abs/2608.04065}\n}",
-    "bhardwaj2025mastering": "@article{bhardwaj2025mastering,\n  title = {{Mastering Intrusion Detection for Cybersecurity}},\n  author = {Akashdeep Bhardwaj},\n  year = {2025},\n  journal = {IntechOpen eBooks},\n  doi = {10.5772/intechopen.1005986},\n  url = {https://doi.org/10.5772/intechopen.1005986}\n}",
-    "pawlik2025securing": "@article{pawlik2025securing,\n  title = {{Securing the Electrified Future: A Systematic Review of Cyber Attacks, Intrusion and Anomaly Detection, and Authentication in Electric Vehicle Charging Infrastructure}},\n  author = {Łukasz Pawlik and Jacek Łukasz Wilk-Jakubowski and Pawel Tomasz Grabski and Grzegorz Wilk-Jakubowski},\n  year = {2025},\n  journal = {Energies},\n  doi = {10.3390/en18184847},\n  url = {https://doi.org/10.3390/en18184847}\n}"
+    "nazat2025ensemble": "@article{nazat2025ensemble,\n  title = {{Ensemble Learning Framework for Anomaly Detection in Autonomous Driving Systems}},\n  author = {Sazid Nazat and Walaa M. Alayed and Lingxi Li and Mustafa Abdallah},\n  year = {2025},\n  journal = {Sensors},\n  doi = {10.3390/s25165105},\n  url = {https://doi.org/10.3390/s25165105}\n}",
+    "ferrag2026agents": "@article{ferrag2026agents,\n  title = {{LLM and AI Agents for Autonomous Systems: A Survey of Applications, Datasets, and Security Challenges}},\n  author = {Mohamed Amine Ferrag and Abderrahmane Lakas and Norbert Tihanyi and Merouane Abdelkader Debbah},\n  year = {2026},\n  journal = {IEEE Open Journal of Intelligent Transportation Systems},\n  doi = {10.1109/ojits.2026.3665677},\n  url = {https://doi.org/10.1109/ojits.2026.3665677}\n}"
   },
   "llm": {
     "used": false,
@@ -596,6 +594,6 @@
   },
   "prose_check": {
     "cliche_violations": [],
-    "sentence_length_stdev": 10.32
+    "sentence_length_stdev": 8.69
   }
 }
