@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17T13:14:11+00:00",
-  "step": 33,
+  "updated": "2026-12-17T22:09:56+00:00",
+  "step": 34,
   "count": 90,
   "phrases": [
     {
@@ -145,143 +145,143 @@
     },
     {
       "phrase": "a more nuanced",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 26
+      "hits": 27
     },
     {
       "phrase": "a more nuanced and",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 26
+      "hits": 27
     },
     {
       "phrase": "and holistic",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "and holistic understanding",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "and holistic understanding of",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "for a more nuanced",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "holistic understanding of the",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "insights pave",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "insights pave the",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "insights pave the way",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 23
+      "hits": 24
     },
     {
       "phrase": "more nuanced and holistic",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 21
+      "hits": 22
     },
     {
       "phrase": "nuanced and holistic understanding",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "of the field",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "pave the way for",
-      "score": 4.779,
+      "score": 4.82,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 21
+    },
+    {
+      "phrase": "such insights",
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
       "hits": 20
     },
     {
-      "phrase": "such insights",
-      "score": 4.779,
-      "source": "replay-contrast",
-      "first_seen_step": 4,
-      "hits": 19
-    },
-    {
       "phrase": "such insights pave",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "such insights pave the",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "the way for a",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "understanding of the field",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "way for a more",
-      "score": 4.779,
+      "score": 4.82,
       "source": "replay-contrast",
       "first_seen_step": 4,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "a testament",

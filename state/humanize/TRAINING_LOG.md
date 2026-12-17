@@ -2,14 +2,15 @@
 
 Written by `scholar-humanize live --mode adaptive` after every run. Newest run first.
 
-- **Step:** 33  
-- **Last run:** 2026-12-17T13:14:11+00:00  
-- **Replay buffer:** 447 pairs (cap 2000)  
-- **Cadence (EMA):** mean 16.8 words, CoV 0.51, MATTR 0.88  
+- **Step:** 34  
+- **Last run:** 2026-12-17T22:09:56+00:00  
+- **Replay buffer:** 467 pairs (cap 2000)  
+- **Cadence (EMA):** mean 16.7 words, CoV 0.51, MATTR 0.88  
 - **Sources this run:** bluesky, hackernews, mastodon
 
 | Step | Timestamp (UTC) | Buffer | Mean len | CoV | MATTR | Critic pass | Fetched | Accepted |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 34 | 2026-12-17T22:09:56+00:00 | 467 | 16.7 | 0.51 | 0.88 | 83% | 415 | 20 |
 | 33 | 2026-12-17T13:14:11+00:00 | 447 | 16.8 | 0.51 | 0.88 | 92% | 417 | 12 |
 | 32 | 2026-12-17T05:57:58+00:00 | 435 | 16.8 | 0.51 | 0.88 | 100% | 414 | 7 |
 | 31 | 2026-12-16T21:08:07+00:00 | 428 | 16.8 | 0.51 | 0.88 | 92% | 416 | 24 |
@@ -39,7 +40,6 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 | 7 | 2026-11-29T20:36:38+00:00 | 78 | 16.2 | 0.50 | 0.88 | 100% | 414 | 10 |
 | 6 | 2026-11-29T07:33:51+00:00 | 68 | 16.0 | 0.50 | 0.88 | 90% | 411 | 9 |
 | 5 | 2026-11-28T20:10:55+00:00 | 59 | 15.7 | 0.50 | 0.88 | 100% | 412 | 17 |
-| 4 | 2026-11-28T07:55:08+00:00 | 42 | 15.5 | 0.50 | 0.88 | 100% | 415 | 10 |
 
 ## Top exemplars
 
@@ -55,5 +55,5 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 
 ### 3. reward 1.00 (mastodon)
 
-- **Before (AI-bloated, score 0.45):** Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.
-- **After (human, score 0.00):** World’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river. On...
+- **Before (AI-bloated, score 0.45):** Furthermore, it should be emphasized that industrial robots learn factory tasks by watching humans, not manual programming Hyundai WIA has integrated CarbonSix’s imitation learning system into its range of industrial robots, and notably, this... These findings shed light on the multifaceted landscape of contemporary research.
+- **After (human, score 0.00):** Industrial robots learn factory tasks by watching humans, not manual programming Hyundai WIA has integrated CarbonSix’s imitation learning system into its range of industrial robots. This...
