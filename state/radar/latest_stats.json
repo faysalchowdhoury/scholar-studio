@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 3569,
-  "ideas_generated": 24,
-  "last_run_date": "2026-12-19",
-  "new_papers_today": 33,
-  "crawled_today": 436,
-  "with_code_today": 0,
-  "lab_affiliated_today": 20,
-  "top_gap": "foundation model x EV charging-load forecasting & grid resilience",
+  "papers_tracked": 3609,
+  "ideas_generated": 25,
+  "last_run_date": "2026-12-20",
+  "new_papers_today": 40,
+  "crawled_today": 432,
+  "with_code_today": 1,
+  "lab_affiliated_today": 39,
+  "top_gap": "foundation model x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 4.64,
+  "run_seconds": 5.42,
   "version": "0.1.0"
 }
