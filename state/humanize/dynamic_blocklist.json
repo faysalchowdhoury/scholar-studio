@@ -1,8 +1,148 @@
 {
-  "updated": "2026-12-21T05:46:40+00:00",
-  "step": 44,
+  "updated": "2026-12-21T15:32:15+00:00",
+  "step": 45,
   "count": 90,
   "phrases": [
+    {
+      "phrase": "a more nuanced",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 38
+    },
+    {
+      "phrase": "a more nuanced and",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 38
+    },
+    {
+      "phrase": "and holistic",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "and holistic understanding",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "and holistic understanding of",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "for a more nuanced",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "holistic understanding of the",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "insights pave",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "insights pave the",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "insights pave the way",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 35
+    },
+    {
+      "phrase": "more nuanced and holistic",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 33
+    },
+    {
+      "phrase": "contemporary research",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "findings shed",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "findings shed light",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "findings shed light on",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "landscape of",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "landscape of contemporary",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "landscape of contemporary research",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "light on the",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "light on the multifaceted",
+      "score": 5.024,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
     {
       "phrase": "a testament to",
       "score": 5.0,
@@ -142,83 +282,6 @@
       "source": "seed",
       "first_seen_step": 0,
       "hits": 1
-    },
-    {
-      "phrase": "a more nuanced",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 37
-    },
-    {
-      "phrase": "a more nuanced and",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 37
-    },
-    {
-      "phrase": "and holistic",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "and holistic understanding",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "and holistic understanding of",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "for a more nuanced",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "holistic understanding of the",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "insights pave",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "insights pave the",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "insights pave the way",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 34
-    },
-    {
-      "phrase": "more nuanced and holistic",
-      "score": 4.99,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 32
     },
     {
       "phrase": "nuanced and holistic understanding",
@@ -401,69 +464,6 @@
       "source": "replay-contrast",
       "first_seen_step": 27,
       "hits": 3
-    },
-    {
-      "phrase": "contemporary research",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "findings shed",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "findings shed light",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "findings shed light on",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "landscape of",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "landscape of contemporary",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "landscape of contemporary research",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "light on the",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "light on the multifaceted",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
     },
     {
       "phrase": "multifaceted landscape",
