@@ -18,6 +18,7 @@ any gate prints `BLOCKED`.
 | Any section or the paper outline | `python cli.py lint-section main.tex --venue <ISSN or preset>` (`--section results` for one) | section count and order match the venue blueprint; no HIGH per-section finding |
 | Any number or citation | `python cli.py guard main.tex --results results_frozen.json --bib refs.bib` | every metric traced, every `\cite` in the .bib |
 | Before handing over | `python cli.py verify-build main.tex --preset <key or ISSN>` | zero Overfull `\hbox`, zero `??`, zero undefined cites |
+| T-ITS / IEEEtran layout | `python check_ieee_layout.py .` (rules: [`docs/ieee-tits-layout.md`](docs/ieee-tits-layout.md); fix with `/fix-ieee-layout`) | no stacked floats, height caps and `[!tb]`/`[!t]` on every float; supersedes `[htbp]` (rule 4) for these venues |
 | All at once | `python cli.py check main.tex --results ... --bib ... --preset ... --venue ...` | prints `ALL GATES PASS` |
 
 ## Rules

@@ -60,6 +60,9 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
    - discussion: mechanism, limitations, threats to validity.
    - conclusion: synthesis that does not repeat the abstract; concrete future work.
 6. `python cli.py guard main.tex --results results_frozen.json --bib refs.bib [--online]`.
+7. T-ITS or other IEEEtran two-column targets: follow `docs/ieee-tits-layout.md` and run
+   `python check_ieee_layout.py .` (stacked floats, height caps, `[!tb]`/`[!t]` placement, paragraph
+   length). `/fix-ieee-layout` repairs the violations. These rules replace the `[htbp]` default.
 
 ## 4. Substance review (before build, and when reviewing a draft)
 
