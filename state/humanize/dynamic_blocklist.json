@@ -1,21 +1,147 @@
 {
-  "updated": "2026-12-21T15:32:15+00:00",
-  "step": 45,
+  "updated": "2026-12-22T00:41:32+00:00",
+  "step": 46,
   "count": 90,
   "phrases": [
     {
+      "phrase": "contemporary research",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "findings shed",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "findings shed light",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "findings shed light on",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "landscape of",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "landscape of contemporary",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "landscape of contemporary research",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "light on the",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "light on the multifaceted",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 9
+    },
+    {
+      "phrase": "multifaceted landscape",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "multifaceted landscape of",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "multifaceted landscape of contemporary",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "on the multifaceted landscape",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "shed light on the",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "the multifaceted landscape of",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "these findings",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "these findings shed",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
+      "phrase": "these findings shed light",
+      "score": 5.075,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 8
+    },
+    {
       "phrase": "a more nuanced",
-      "score": 5.024,
+      "score": 5.037,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 38
+      "hits": 39
     },
     {
       "phrase": "a more nuanced and",
-      "score": 5.024,
+      "score": 5.037,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 38
+      "hits": 39
     },
     {
       "phrase": "and holistic",
@@ -79,69 +205,6 @@
       "source": "replay-contrast",
       "first_seen_step": 1,
       "hits": 33
-    },
-    {
-      "phrase": "contemporary research",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "findings shed",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "findings shed light",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "findings shed light on",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "landscape of",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "landscape of contemporary",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "landscape of contemporary research",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "light on the",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
-    },
-    {
-      "phrase": "light on the multifaceted",
-      "score": 5.024,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 8
     },
     {
       "phrase": "a testament to",
@@ -464,69 +527,6 @@
       "source": "replay-contrast",
       "first_seen_step": 27,
       "hits": 3
-    },
-    {
-      "phrase": "multifaceted landscape",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "multifaceted landscape of",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "multifaceted landscape of contemporary",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "on the multifaceted landscape",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "shed light on the",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "the multifaceted landscape of",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "these findings",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "these findings shed",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
-    },
-    {
-      "phrase": "these findings shed light",
-      "score": 4.477,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 7
     },
     {
       "phrase": "be emphasized",
