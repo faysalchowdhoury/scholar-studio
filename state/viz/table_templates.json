@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "step": 50,
- "updated_at": "2026-12-23T14:21:21+00:00",
+ "step": 52,
+ "updated_at": "2026-12-24T06:43:54+00:00",
  "total": 7,
  "templates": [
   {
@@ -19,41 +19,38 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
    "aesthetic": 100.0,
    "novelty": 0.925,
-   "support": 552,
+   "support": 571,
    "sources": [
     {
-     "journal": "Computer Science and Information Technologies",
-     "doi": "10.11591/csit.v8i1.p81-92",
-     "source": "openalex",
-     "year": 2027
+     "journal": "Progress in Agricultural Engineering Sciences",
+     "doi": "10.1556/446.2026.00361",
+     "source": "crossref",
+     "year": 2026
     },
     {
-     "journal": "Computer Science and Information Technologies",
-     "doi": "10.11591/csit.v8i1.p219-230",
-     "source": "openalex",
-     "year": 2027
+     "journal": "Agronomy",
+     "doi": "10.3390/agronomy16232475",
+     "source": "crossref",
+     "year": 2026
     },
     {
-     "journal": "Journal of Applied Fluid Mechanics",
-     "doi": "10.47176/jafm.20.2.4763",
-     "source": "openalex",
-     "year": 2027
+     "journal": "arXiv cs.HC",
+     "source": "arxiv",
+     "year": 2026
     },
     {
-     "journal": "World Journal of Gastroenterology",
-     "doi": "10.3748/wjg.123989",
-     "source": "openalex",
-     "year": 2027
+     "journal": "arXiv cs.AI",
+     "source": "arxiv",
+     "year": 2026
     },
     {
-     "journal": "Perfect: Journal of Smart Algorithms",
-     "doi": "10.62671/perfect.v4i1.335",
-     "source": "openalex",
-     "year": 2027
+     "journal": "arXiv physics.chem-ph",
+     "source": "arxiv",
+     "year": 2024
     }
    ],
    "first_seen_step": 0,
-   "last_seen_step": 50,
+   "last_seen_step": 52,
    "origin": "seed"
   },
   {
@@ -120,18 +117,8 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...], sparkbar_metric='m1')",
    "aesthetic": 100.0,
    "novelty": 0.595,
-   "support": 83,
+   "support": 86,
    "sources": [
-    {
-     "journal": "arXiv cs.CV",
-     "source": "arxiv",
-     "year": 2026
-    },
-    {
-     "journal": "arXiv cs.AI",
-     "source": "arxiv",
-     "year": 2026
-    },
     {
      "journal": "arXiv cs.CR",
      "source": "arxiv",
@@ -148,10 +135,22 @@
      "doi": "10.14254/1800-5845/2027.23-1.12",
      "source": "openalex",
      "year": 2027
+    },
+    {
+     "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "10.5281/zenodo.25124790",
+     "source": "openalex",
+     "year": 2027
+    },
+    {
+     "journal": "Power, Control and Data Processing Systems",
+     "doi": "10.30511/pcdp.2026.2096254.1104",
+     "source": "openalex",
+     "year": 2027
     }
    ],
    "first_seen_step": 0,
-   "last_seen_step": 50,
+   "last_seen_step": 51,
    "origin": "seed"
   },
   {
@@ -169,26 +168,8 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
    "aesthetic": 100.0,
    "novelty": 0.73,
-   "support": 68,
+   "support": 72,
    "sources": [
-    {
-     "journal": "Physical Review Letters",
-     "doi": "10.1103/sbzy-wrhr",
-     "source": "openalex",
-     "year": 2026
-    },
-    {
-     "journal": "Journal of Materials in Civil Engineering",
-     "doi": "10.1061/jmcee7.mteng-24019",
-     "source": "crossref",
-     "year": 2027
-    },
-    {
-     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
-     "doi": "10.67449/jodesma.v1i3.15",
-     "source": "openalex",
-     "year": 2027
-    },
     {
      "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
      "doi": "10.67449/jodesma.v1i3.12",
@@ -200,10 +181,28 @@
      "doi": "10.67449/jodesma.v1i3.14",
      "source": "openalex",
      "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.15",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.14",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Journal of Decision Support Systems and Multi-Criteria Decision Making",
+     "doi": "10.67449/jodesma.v1i3.12",
+     "source": "crossref",
+     "year": 2027
     }
    ],
    "first_seen_step": 0,
-   "last_seen_step": 48,
+   "last_seen_step": 51,
    "origin": "seed"
   },
   {
@@ -222,41 +221,41 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
    "aesthetic": 100.0,
    "novelty": 0.608,
-   "support": 130,
+   "support": 137,
    "sources": [
     {
-     "journal": "Jurnal Indonesia: Manajemen Informatika dan Komunikasi",
-     "doi": "10.63447/jimik.v8i1.2231",
+     "journal": "CAUCHY: Jurnal Matematika Murni dan Aplikasi",
+     "doi": "10.18860/cauchy.v12i1.46703",
      "source": "openalex",
      "year": 2027
     },
     {
-     "journal": "Healthcare Engineering",
-     "doi": "10.5267/j.ijdns.2026.14",
+     "journal": "Kalem Uluslararasi Egitim ve Insan Bilimleri Dergisi",
+     "doi": "10.23863/kalem.2026.357",
      "source": "openalex",
      "year": 2027
     },
     {
-     "journal": "Water and Environmental Sustainability",
-     "doi": "10.52293/wes.1206.1115",
+     "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+     "doi": "10.5281/zenodo.23679561",
      "source": "openalex",
      "year": 2027
     },
     {
-     "journal": "Brazilian Journal of Nephrology",
-     "doi": "10.1590/2175-8239-jbn-2026-0012en",
-     "source": "openalex",
-     "year": 2027
+     "journal": "Plants",
+     "doi": "10.3390/plants15244048",
+     "source": "crossref",
+     "year": 2026
     },
     {
-     "journal": "World Journal of Gastroenterology",
-     "doi": "10.3748/wjg.124236",
-     "source": "openalex",
-     "year": 2027
+     "journal": "Progress in Agricultural Engineering Sciences",
+     "doi": "10.1556/446.2026.00361",
+     "source": "crossref",
+     "year": 2026
     }
    ],
    "first_seen_step": 2,
-   "last_seen_step": 50,
+   "last_seen_step": 52,
    "origin": "mined"
   },
   {
@@ -272,20 +271,8 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
    "aesthetic": 100.0,
    "novelty": 0.662,
-   "support": 84,
+   "support": 86,
    "sources": [
-    {
-     "journal": "Journal Of Computer Science And Technology (JOCSTEC)",
-     "doi": "10.59435/jocstec.v5i1.999",
-     "source": "openalex",
-     "year": 2027
-    },
-    {
-     "journal": "Rock Mechanics Letters",
-     "doi": "10.70425/rml.202701.56",
-     "source": "openalex",
-     "year": 2027
-    },
     {
      "journal": "arXiv cs.HC",
      "source": "arxiv",
@@ -302,10 +289,22 @@
      "doi": "10.58477/cj.v5i1.569",
      "source": "openalex",
      "year": 2027
+    },
+    {
+     "journal": "Journal of Engineering, Project, and Production Management",
+     "doi": "10.32738/jeppm-2025-362",
+     "source": "crossref",
+     "year": 2027
+    },
+    {
+     "journal": "Scientific Reports",
+     "doi": "10.1038/s41598-026-82136-y",
+     "source": "crossref",
+     "year": 2026
     }
    ],
    "first_seen_step": 2,
-   "last_seen_step": 50,
+   "last_seen_step": 52,
    "origin": "mined"
   },
   {
@@ -324,7 +323,7 @@
    "python": "rows = te.load_results('results.csv')  # your measured results\ntex = te.to_booktabs(rows, [te.MetricSpec('acc', 'Acc.', 'up', '%'), ...])",
    "aesthetic": 100.0,
    "novelty": 0.123,
-   "support": 3,
+   "support": 4,
    "sources": [
     {
      "journal": "Communications Medicine",
@@ -346,7 +345,7 @@
     }
    ],
    "first_seen_step": 39,
-   "last_seen_step": 46,
+   "last_seen_step": 51,
    "origin": "mined"
   }
  ]
