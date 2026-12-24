@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 4376,
-  "ideas_generated": 28,
-  "last_run_date": "2026-12-23",
-  "new_papers_today": 318,
-  "crawled_today": 511,
-  "with_code_today": 31,
-  "lab_affiliated_today": 119,
-  "top_gap": "foundation model x Smart & sustainable transportation",
+  "papers_tracked": 4613,
+  "ideas_generated": 29,
+  "last_run_date": "2026-12-24",
+  "new_papers_today": 237,
+  "crawled_today": 541,
+  "with_code_today": 38,
+  "lab_affiliated_today": 56,
+  "top_gap": "multimodal transformer x EV charging-load forecasting & grid resilience",
   "novelty_verdict": "clear",
-  "run_seconds": 5.87,
+  "run_seconds": 9.79,
   "version": "0.1.0"
 }
