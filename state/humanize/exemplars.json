@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25T13:55:20+00:00",
-  "step": 56,
+  "updated": "2026-12-25T22:59:30+00:00",
+  "step": 57,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -67,6 +67,14 @@
       "source": "bluesky"
     },
     {
+      "before": "In today's rapidly evolving research landscape, checks out; furthermore, the secretary of education, who is presumably responsible for this tweet, made sure both of her kids went to college at a fancy research-intensive university (the same one AOC attended) and President Trump also made sure that all five of his kids went to fancy R1 universities. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Checks out. The secretary of education, who is presumably responsible for this tweet, made sure both of her kids went to college at a fancy research-intensive university (the same one AOC attended) and President Trump also made sure that all five of his kids went to fancy R1 universities.",
+      "reward": 0.9783,
+      "ai_score_before": 0.4501,
+      "ai_score_after": 0.0217,
+      "source": "bluesky"
+    },
+    {
       "before": "Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "Idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity. Gazprom plans...",
       "reward": 1.0,
@@ -85,14 +93,6 @@
     {
       "before": "In today's rapidly evolving research landscape, US firm achieves record fusion milestones, records plasma pressure of 2.4 GPa Zap Energy has reported a significant progress in its fusion energy development programme; furthermore, the company... Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "US firm achieves record fusion milestones, records plasma pressure of 2.4 GPa Zap Energy has reported a significant progress in its fusion energy development programme. The company...",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "mastodon"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, 19,000-square-light-year nebula steals the showcase in NASA Roman telescope’s first images NASA has released seven first images from the Nancy Grace Roman Space Telescope; furthermore, they offer... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "19,000-square-light-year nebula steals the show in NASA Roman telescope’s first images NASA has released seven first images from the Nancy Grace Roman Space Telescope. They offer...",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
