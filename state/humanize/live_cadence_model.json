@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "step": 57,
+  "step": 58,
   "ema_alpha": 0.2,
-  "mean_sentence_len": 16.8022,
-  "std_sentence_len": 8.3951,
-  "burstiness_cov": 0.4997,
-  "target_burstiness": 0.5,
-  "mattr": 0.8799,
-  "short_anchor_rate": 0.2229,
-  "critic_pass_rate": 0.889,
-  "buffer_size": 750,
+  "mean_sentence_len": 16.7682,
+  "std_sentence_len": 8.3616,
+  "burstiness_cov": 0.4987,
+  "target_burstiness": 0.499,
+  "mattr": 0.8791,
+  "short_anchor_rate": 0.225,
+  "critic_pass_rate": 0.9,
+  "buffer_size": 759,
   "replay_mix": {
     "anchor": 0.7,
     "live": 0.3
@@ -28,7 +28,7 @@
     ]
   },
   "anchors": 66,
-  "last_run": "2026-12-25T22:59:30+00:00",
+  "last_run": "2026-12-26T05:59:31+00:00",
   "last_sources": [
     "bluesky",
     "hackernews",
@@ -37,15 +37,15 @@
   "last_batch": {
     "fetched": 419,
     "gate": {
-      "stage4": 93,
-      "stage3": 135,
-      "stage1": 125,
-      "stage2": 26,
-      "passed": 17
+      "stage3": 133,
+      "stage4": 91,
+      "stage2": 23,
+      "stage1": 128,
+      "passed": 22
     },
-    "candidates": 9,
-    "accepted": 8,
-    "duplicates": 8
+    "candidates": 10,
+    "accepted": 9,
+    "duplicates": 12
   },
   "mix_size": 126,
   "mix_live_share": 0.476,

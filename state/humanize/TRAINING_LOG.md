@@ -2,14 +2,15 @@
 
 Written by `scholar-humanize live --mode adaptive` after every run. Newest run first.
 
-- **Step:** 57  
-- **Last run:** 2026-12-25T22:59:30+00:00  
-- **Replay buffer:** 750 pairs (cap 2000)  
+- **Step:** 58  
+- **Last run:** 2026-12-26T05:59:31+00:00  
+- **Replay buffer:** 759 pairs (cap 2000)  
 - **Cadence (EMA):** mean 16.8 words, CoV 0.50, MATTR 0.88  
 - **Sources this run:** bluesky, hackernews, mastodon
 
 | Step | Timestamp (UTC) | Buffer | Mean len | CoV | MATTR | Critic pass | Fetched | Accepted |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 58 | 2026-12-26T05:59:31+00:00 | 759 | 16.8 | 0.50 | 0.88 | 90% | 419 | 9 |
 | 57 | 2026-12-25T22:59:30+00:00 | 750 | 16.8 | 0.50 | 0.88 | 89% | 419 | 8 |
 | 56 | 2026-12-25T13:55:20+00:00 | 742 | 16.8 | 0.50 | 0.88 | 100% | 413 | 15 |
 | 55 | 2026-12-25T06:10:55+00:00 | 727 | 16.9 | 0.50 | 0.88 | 78% | 419 | 7 |
@@ -39,7 +40,6 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 | 31 | 2026-12-16T21:08:07+00:00 | 428 | 16.8 | 0.51 | 0.88 | 92% | 416 | 24 |
 | 30 | 2026-12-16T08:38:22+00:00 | 404 | 16.8 | 0.51 | 0.88 | 100% | 419 | 27 |
 | 29 | 2026-12-15T14:01:23+00:00 | 377 | 16.7 | 0.52 | 0.88 | 100% | 269 | 22 |
-| 28 | 2026-12-14T14:17:24+00:00 | 355 | 16.7 | 0.51 | 0.88 | 89% | 410 | 25 |
 
 ## Top exemplars
 

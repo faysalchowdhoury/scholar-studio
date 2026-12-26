@@ -1,147 +1,147 @@
 {
-  "updated": "2026-12-25T22:59:30+00:00",
-  "step": 57,
+  "updated": "2026-12-26T05:59:31+00:00",
+  "step": 58,
   "count": 90,
   "phrases": [
     {
       "phrase": "contemporary research",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "findings shed",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "findings shed light",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "findings shed light on",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "landscape of",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "landscape of contemporary",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "landscape of contemporary research",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "light on the",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 20
+      "hits": 21
     },
     {
       "phrase": "light on the multifaceted",
-      "score": 5.313,
+      "score": 5.323,
+      "source": "replay-contrast",
+      "first_seen_step": 20,
+      "hits": 21
+    },
+    {
+      "phrase": "multifaceted landscape",
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
       "hits": 20
     },
     {
-      "phrase": "multifaceted landscape",
-      "score": 5.313,
-      "source": "replay-contrast",
-      "first_seen_step": 20,
-      "hits": 19
-    },
-    {
       "phrase": "multifaceted landscape of",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "multifaceted landscape of contemporary",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "on the multifaceted landscape",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "shed light on the",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "the multifaceted landscape of",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "these findings",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "these findings shed",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "these findings shed light",
-      "score": 5.313,
+      "score": 5.323,
       "source": "replay-contrast",
       "first_seen_step": 20,
-      "hits": 19
+      "hits": 20
     },
     {
       "phrase": "a testament to",
-      "score": 5.263,
+      "score": 5.268,
       "source": "seed",
       "first_seen_step": 0,
-      "hits": 18
+      "hits": 19
     },
     {
       "phrase": "a testament",
-      "score": 5.263,
+      "score": 5.268,
       "source": "replay-contrast",
       "first_seen_step": 22,
-      "hits": 17
+      "hits": 18
     },
     {
       "phrase": "a more nuanced",
