@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 4879,
-  "ideas_generated": 32,
-  "last_run_date": "2026-12-27",
-  "new_papers_today": 9,
-  "crawled_today": 392,
-  "with_code_today": 0,
-  "lab_affiliated_today": 3,
-  "top_gap": "foundation model x V2X / cyber-physical security",
+  "papers_tracked": 4883,
+  "ideas_generated": 33,
+  "last_run_date": "2026-12-28",
+  "new_papers_today": 4,
+  "crawled_today": 179,
+  "with_code_today": 1,
+  "lab_affiliated_today": 4,
+  "top_gap": "llm agent x EV charging-load forecasting & grid resilience",
   "novelty_verdict": "clear",
-  "run_seconds": 5.12,
+  "run_seconds": 4.81,
   "version": "0.1.0"
 }

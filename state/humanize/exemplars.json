@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28T06:45:54+00:00",
-  "step": 64,
+  "updated": "2026-12-28T22:33:17+00:00",
+  "step": 65,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -75,6 +75,14 @@
       "source": "bluesky"
     },
     {
+      "before": "From a comprehensive perspective, china’s ‘water battery’ to anchor 1.57 GW wind-solar boost to power 1.2 million homes China has fired up two massive clean energy plants simultaneously in Sichuan’s mountains, and notably, the simultaneous... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "China’s ‘water battery’ to anchor 1.57 GW wind-solar boost to power 1.2 million homes China has fired up two massive clean energy plants simultaneously in Sichuan’s mountains. The simultaneous...",
+      "reward": 1.0,
+      "ai_score_before": 0.4551,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
       "before": "Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "Idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity. Gazprom plans...",
       "reward": 1.0,
@@ -85,14 +93,6 @@
     {
       "before": "In today's rapidly evolving research landscape, US Navy battleships to get expanded maritime surveillance capabilities with new drone Textron Systems has secured two US Navy contracts worth a combined $31 million, and notably, the aim... Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "US Navy battleships to get expanded maritime surveillance capabilities with new drone Textron Systems has secured two US Navy contracts worth a combined $31 million. The aim...",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "mastodon"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, US firm achieves record fusion milestones, records plasma pressure of 2.4 GPa Zap Energy has reported a significant progress in its fusion energy development programme; furthermore, the company... Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "US firm achieves record fusion milestones, records plasma pressure of 2.4 GPa Zap Energy has reported a significant progress in its fusion energy development programme. The company...",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
