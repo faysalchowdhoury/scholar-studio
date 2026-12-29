@@ -2,14 +2,15 @@
 
 Written by `scholar-humanize live --mode adaptive` after every run. Newest run first.
 
-- **Step:** 66  
-- **Last run:** 2026-12-29T07:15:12+00:00  
-- **Replay buffer:** 852 pairs (cap 2000)  
-- **Cadence (EMA):** mean 16.6 words, CoV 0.51, MATTR 0.88  
-- **Sources this run:** bluesky, hackernews, mastodon
+- **Step:** 67  
+- **Last run:** 2026-12-29T20:02:19+00:00  
+- **Replay buffer:** 866 pairs (cap 2000)  
+- **Cadence (EMA):** mean 16.6 words, CoV 0.50, MATTR 0.88  
+- **Sources this run:** bluesky, mastodon
 
 | Step | Timestamp (UTC) | Buffer | Mean len | CoV | MATTR | Critic pass | Fetched | Accepted |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 67 | 2026-12-29T20:02:19+00:00 | 866 | 16.6 | 0.50 | 0.88 | 100% | 214 | 14 |
 | 66 | 2026-12-29T07:15:12+00:00 | 852 | 16.6 | 0.51 | 0.88 | 100% | 414 | 9 |
 | 65 | 2026-12-28T22:33:17+00:00 | 843 | 16.7 | 0.51 | 0.88 | 100% | 411 | 26 |
 | 64 | 2026-12-28T06:45:54+00:00 | 817 | 16.7 | 0.51 | 0.88 | 100% | 316 | 1 |
@@ -39,7 +40,6 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 | 40 | 2026-12-19T21:24:13+00:00 | 535 | 16.8 | 0.51 | 0.88 | 100% | 415 | 13 |
 | 39 | 2026-12-19T12:18:35+00:00 | 522 | 16.6 | 0.51 | 0.88 | 92% | 415 | 12 |
 | 38 | 2026-12-19T05:19:17+00:00 | 510 | 16.7 | 0.51 | 0.88 | 100% | 412 | 12 |
-| 37 | 2026-12-18T22:03:45+00:00 | 498 | 16.6 | 0.52 | 0.88 | 100% | 416 | 17 |
 
 ## Top exemplars
 
@@ -55,5 +55,5 @@ Written by `scholar-humanize live --mode adaptive` after every run. Newest run f
 
 ### 3. reward 1.00 (mastodon)
 
-- **Before (AI-bloated, score 0.45):** Furthermore, it should be emphasized that industrial robots learn factory tasks by watching humans, not manual programming Hyundai WIA has integrated CarbonSix’s imitation learning system into its range of industrial robots, and notably, this... These findings shed light on the multifaceted landscape of contemporary research.
-- **After (human, score 0.00):** Industrial robots learn factory tasks by watching humans, not manual programming Hyundai WIA has integrated CarbonSix’s imitation learning system into its range of industrial robots. This...
+- **Before (AI-bloated, score 0.45):** From a comprehensive perspective, nuclear-powered EVs?; furthermore, china’s Geely launches hunt for atomic propulsion expert Chinese automaker Geely recently posted an opening on its internal recruitment platform. It hints at... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.
+- **After (human, score 0.00):** Nuclear-powered EVs? China’s Geely launches hunt for atomic propulsion expert Chinese automaker Geely recently posted an opening on its internal recruitment platform. It hints at...
