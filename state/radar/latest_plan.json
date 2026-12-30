@@ -1,8 +1,8 @@
 {
   "schema": "scholar-radar/plan@1",
-  "date": "2026-12-29",
-  "title": "ECOSCAN: Attack-Aware Multimodal Forecasting with Language-Model Context for Network Traffic under Data Poisoning and Backdoors",
-  "acronym": "ECOSCAN",
+  "date": "2026-12-30",
+  "title": "TRACE-ST: Attack-Aware Foundation-Model Forecasting with Language-Model Context for Network Traffic under Prompt Injection",
+  "acronym": "TRACE-ST",
   "venues": [
     "IEEE T-ITS",
     "KDD",
@@ -11,43 +11,43 @@
     "IEEE S&P",
     "ACM CCS"
   ],
-  "abstract": "Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city. Recent multimodal transformer work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents\", which shows the multimodal transformer family moving fast. Of the 188 new papers we screened, none pairs multimodal transformers with network traffic. We propose ECOSCAN. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with data poisoning / backdoor and prompt injection / jailbreak perturbations drawn from an explicit threat model. The protocol uses METR-LA / PEMS-BAY and LargeST, compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
+  "abstract": "Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city. Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"A Framework for Prompt Optimization and Translation Across Foundation Models\" (Amazon Science), which shows the foundation model family moving fast. Of the 245 new papers we screened, none pairs foundation models with network traffic. We propose TRACE-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with prompt injection / jailbreak and adversarial examples perturbations drawn from an explicit threat model. The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms). If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public.",
   "abstract_sections": {
     "background": "Road-network forecasting models are evaluated on a handful of small benchmarks and break when sensors churn, the graph changes, or the model must transfer to a new city.",
-    "gap": "Recent multimodal transformer work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents\", which shows the multimodal transformer family moving fast. Of the 188 new papers we screened, none pairs multimodal transformers with network traffic.",
-    "method": "We propose ECOSCAN. It couples a multimodal transformer fusing telemetry, maps and text, which aligns time series, road-graph tokens and operator notes in one attention space, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with data poisoning / backdoor and prompt injection / jailbreak perturbations drawn from an explicit threat model.",
-    "evaluation": "The protocol uses METR-LA / PEMS-BAY and LargeST, compares against iTransformer, Time-Series-Library and Chronos, and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms).",
+    "gap": "Recent foundation model work is aimed at language and generic benchmarks, not at the sensor-level traffic state under attack. Today's crawl surfaced \"A Framework for Prompt Optimization and Translation Across Foundation Models\" (Amazon Science), which shows the foundation model family moving fast. Of the 245 new papers we screened, none pairs foundation models with network traffic.",
+    "method": "We propose TRACE-ST. It couples a pretrained time-series foundation model with lightweight adapters, which reuses a model pretrained on billions of time points and adapts it with a few thousand parameters, with an LLM-conditioned forecaster that conditions numeric forecasts on retrieved event descriptions. A residual-consistency head flags nodes whose readings stop agreeing with their graph neighbours, so the forecaster can down-weight them online. Training mixes clean data with prompt injection / jailbreak and adversarial examples perturbations drawn from an explicit threat model.",
+    "evaluation": "The protocol uses METR-LA / PEMS-BAY and LargeST, compares against Chronos, TimesFM and Moirai (uni2ts), and reports MAE / RMSE / MAPE at 15/30/60 min together with detection latency (ms).",
     "contribution": "If the hypothesis holds, operators get one model that forecasts and screens its own inputs. Short version: fewer silent failures. Code, attack scripts and splits will be public."
   },
   "keywords": [
-    "multimodal transformer",
+    "foundation model",
     "large language model",
     "network traffic",
-    "data poisoning",
+    "prompt injection",
     "robust forecasting",
     "anomaly detection"
   ],
   "gap": {
-    "architecture": "multimodal transformer",
+    "architecture": "foundation model",
     "domain": "Smart & sustainable transportation",
-    "score": 5.773,
-    "arch_papers_today": 11,
-    "domain_papers_today": 18,
+    "score": 6.0,
+    "arch_papers_today": 7,
+    "domain_papers_today": 25,
     "intersection_papers_today": 0,
     "intersection_with_threat_model": 0,
     "evidence_ids": [
-      "arxiv:2612.45239",
-      "arxiv:2612.45089",
-      "arxiv:2612.45229"
+      "arxiv:2612.45639",
+      "doi:10.48550/arxiv.2612.43938",
+      "arxiv:2612.46860"
     ]
   },
-  "architecture": "multimodal transformer",
+  "architecture": "foundation model",
   "second_architecture": "large language model",
   "domain": "Smart & sustainable transportation",
   "coupled_domain": "V2X / cyber-physical security",
   "threat_models": [
-    "data poisoning / backdoor",
-    "prompt injection / jailbreak"
+    "prompt injection / jailbreak",
+    "adversarial examples"
   ],
   "problem_statement": "Given a dynamic graph $G_t$ and a possibly manipulated history $\\tilde{X}$, learn $f_\\theta$ that forecasts sensor-level traffic state over horizon $H$ while producing per-node trust scores $s_\\omega$, such that worst-case error under the threat set $\\Delta$ stays within a factor $(1+\\kappa)$ of clean error and detection latency stays below a safety budget $\\tau$.",
   "notation": [
@@ -59,11 +59,11 @@
   ],
   "pipeline": [
     "Ingest: windowed telemetry (sensor-level traffic state) + road/feeder graph snapshot $G_t$.",
-    "Temporal encoder: multimodal transformer fusing telemetry, maps and text per node (aligns time series, road-graph tokens and operator notes in one attention space).",
+    "Temporal encoder: pretrained time-series foundation model with lightweight adapters per node (reuses a model pretrained on billions of time points and adapts it with a few thousand parameters).",
     "Spatial mixer: LLM-conditioned forecaster (conditions numeric forecasts on retrieved event descriptions).",
     "Trust head: residual-consistency scorer $s_\\omega$ comparing each node with its graph neighbours and its own forecast residual.",
     "Gated forecast: down-weight low-trust inputs; output multi-horizon quantiles.",
-    "Adversarial curriculum: inner maximisation over data poisoning / backdoor, prompt injection / jailbreak with budget $\\epsilon$ ramp.",
+    "Adversarial curriculum: inner maximisation over prompt injection / jailbreak, adversarial examples with budget $\\epsilon$ ramp.",
     "Operator report: forecast, flagged nodes, and an attribution trace per alert."
   ],
   "datasets": [
@@ -90,16 +90,20 @@
   ],
   "baselines": [
     {
-      "name": "iTransformer",
-      "url": "https://github.com/thuml/iTransformer"
+      "name": "Chronos",
+      "url": "https://github.com/amazon-science/chronos-forecasting"
+    },
+    {
+      "name": "TimesFM",
+      "url": "https://github.com/google-research/timesfm"
+    },
+    {
+      "name": "Moirai (uni2ts)",
+      "url": "https://github.com/SalesforceAIResearch/uni2ts"
     },
     {
       "name": "Time-Series-Library",
       "url": "https://github.com/thuml/Time-Series-Library"
-    },
-    {
-      "name": "Chronos",
-      "url": "https://github.com/amazon-science/chronos-forecasting"
     }
   ],
   "metrics": [
@@ -138,7 +142,7 @@
       "adversarial_curriculum": "✓"
     },
     {
-      "variant": "MMT → Transformer encoder",
+      "variant": "TSFM → Transformer encoder",
       "temporal_encoder": "✗",
       "spatial_mixer": "✓",
       "trust_head": "✓",
@@ -147,270 +151,276 @@
   ],
   "novelty": {
     "mode": "live",
-    "query": "multimodal transformer large language model network traffic data poisoning robust forecasting anomaly detection",
+    "query": "foundation model large language model network traffic prompt injection robust forecasting anomaly detection",
     "candidates_considered": 14,
     "closest": [
       {
-        "title": "Relational adversarial deviation score for robust multi-modal stock market prediction under data poisoning attacks",
-        "year": "2026",
-        "url": "https://doi.org/10.1016/j.jestch.2026.102450",
-        "authors": [
-          "Sajad Einy",
-          "Peri Güneş"
-        ],
-        "doi": "10.1016/j.jestch.2026.102450",
-        "venue": "Engineering Science and Technology, an International Journal",
-        "what_it_does": "Adversarial manipulations of financial news and social media content can seriously undermine the reliability of stock market prediction models and threaten market stability",
-        "gap": "No stated limitation; method uses multimodal transformer, transformer",
-        "our_difference": "adds large language model, prompt injection / jailbreak; targets Smart & sustainable transportation; joint MMT+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.051,
-        "novelty_distance": 0.949
-      },
-      {
-        "title": "CyberDQFormer: A Knowledge Graph-Enhanced Transformer Framework for Security-Aware Data Quality Anomaly Detection and Autonomous Repair Against Network Attacks",
-        "year": "2026",
-        "url": "https://doi.org/10.66238/fsrma128",
-        "authors": [
-          "Min Qiu",
-          "Linting Wu",
-          "Shanshan Wang"
-        ],
-        "doi": "10.66238/fsrma128",
-        "venue": "Fundamental Scientific Reports in Multidisciplinary Areas",
-        "what_it_does": "The increasing reliance on data-driven cyber infrastructures has made data quality degradation a critical security concern, as adversaries can deliberately manipulate, inject, or poison data to disrupt network defense, …",
-        "gap": "No stated limitation; method uses graph neural network, transformer",
-        "our_difference": "adds large language model, multimodal transformer, prompt injection / jailbreak; targets Smart & sustainable transportation; joint MMT+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.043,
-        "novelty_distance": 0.957
-      },
-      {
-        "title": "Data Poisoning in Deep Learning: A Survey",
+        "title": "Large Language Models (LLMs) for Network Traffic Prediction: A Trend-Aware Hybrid Framework",
         "year": "2025",
-        "url": "http://arxiv.org/abs/2503.22759",
+        "url": "https://doi.org/10.1109/jiot.2025.3636129",
         "authors": [
-          "Pinlong Zhao",
-          "Weiyao Zhu",
-          "Pengfei Jiao",
-          "Di Gao",
-          "Ou Wu"
+          "Yuzhou Chen",
+          "Kwok-Yan Lam",
+          "Feng Li"
         ],
-        "doi": "10.48550/arxiv.2503.22759",
-        "venue": "arXiv",
-        "what_it_does": "Deep learning has become a cornerstone of modern artificial intelligence, enabling transformative applications across a wide range of domains",
+        "doi": "10.1109/jiot.2025.3636129",
+        "venue": "IEEE Internet of Things Journal",
+        "what_it_does": "The explosive growth and increasing complexity of modern 5G/6G networks, driven by Internet-of-Things (IoT), industrial automation, and real‑time multimedia streaming, demand forecasting methods that address non‑station…",
         "gap": "No stated limitation; method uses large language model",
-        "our_difference": "adds multimodal transformer, prompt injection / jailbreak; targets Smart & sustainable transportation; joint MMT+LLM forecasting with an online trust head trained against an explicit threat model",
-        "similarity": 0.037,
-        "novelty_distance": 0.963
+        "our_difference": "adds foundation model, adversarial examples, prompt injection / jailbreak; targets Smart & sustainable transportation; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.041,
+        "novelty_distance": 0.959
+      },
+      {
+        "title": "Adversarial Vulnerabilities in Large Language Models for Time Series Forecasting",
+        "year": "2025",
+        "url": "https://proceedings.mlr.press/v258/liu25l.html",
+        "authors": [
+          "Fuqiang Liu",
+          "Sicong Jiang",
+          "Luis F. Miranda-Moreno",
+          "Seongjin Choi",
+          "Lijun Sun"
+        ],
+        "doi": "10.48550/arxiv.2412.08099",
+        "venue": "International Conference on Artificial Intelligence and Statistics",
+        "what_it_does": "Large Language Models (LLMs) have recently demonstrated significant potential in time series forecasting, offering impressive capabilities in handling complex temporal data",
+        "gap": "However, their robustness and reliability in real-world applications remain under-explored, particularly concerning their susceptibility to adversarial attacks.",
+        "our_difference": "adds foundation model, prompt injection / jailbreak; targets Smart & sustainable transportation; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.036,
+        "novelty_distance": 0.964
+      },
+      {
+        "title": "A Survey of Deep Learning and Foundation Models for Time Series Forecasting",
+        "year": "2024",
+        "url": "http://arxiv.org/abs/2401.13912",
+        "authors": [
+          "John Arthur Miller",
+          "Mohammed Aldosari",
+          "Farah Saeed",
+          "Nasid Habib Barna",
+          "Subas Rana",
+          "Ismailcem Budak Arpinar"
+        ],
+        "doi": "10.48550/arxiv.2401.13912",
+        "venue": "arXiv",
+        "what_it_does": "Deep Learning has been successfully applied to many application domains, yet its advantages have been slow to emerge for time series forecasting",
+        "gap": "No stated limitation; method uses foundation model, graph neural network, large language model, transformer",
+        "our_difference": "adds adversarial examples, prompt injection / jailbreak; targets Smart & sustainable transportation; joint TSFM+LLM forecasting with an online trust head trained against an explicit threat model",
+        "similarity": 0.035,
+        "novelty_distance": 0.965
       }
     ],
-    "min_novelty_distance": 0.949,
+    "min_novelty_distance": 0.959,
     "verdict": "clear"
   },
   "top_papers": [
     {
-      "id": "arxiv:2612.44518",
-      "title": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
-      "url": "https://arxiv.org/abs/2612.44518",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/HKBU-KnowComp/CodeWM-RL",
-        "https://huggingface.co/HKBU-KnowComp/CodeWM-RL"
+      "id": "doi:10.3390/en0004786013",
+      "title": "Decision-Focused Generative Learning for Multistage Distributionally Robust Expansion of EV Charging and Renewable Generation",
+      "url": "https://doi.org/10.3390/en0004786013",
+      "doi": "10.3390/en0004786013",
+      "labs": [
+        "Stanford University"
       ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.73,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.753,
+        "composite": 0.604
+      }
+    },
+    {
+      "id": "doi:10.14445/23488549/ijece-v13i12p104",
+      "title": "Unified High-Speed IoT-Queue-Energy Aware Game Architecture for Efficient MIMO NOMA Communication",
+      "url": "https://doi.org/10.14445/23488549/ijece-v13i12p104",
+      "doi": "10.14445/23488549/ijece-v13i12p104",
+      "labs": [
+        "MIT"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.667,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.751,
+        "composite": 0.587
+      }
+    },
+    {
+      "id": "doi:10.48550/arxiv.2612.44457",
+      "title": "Trajectory-Consistent Diffusion Policies for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2612.44457",
+      "doi": "10.48550/arxiv.2612.44457",
+      "labs": [
+        "University of Cambridge"
+      ],
+      "code_links": [
+        "https://github.com/yichaofu/TCR-Diffusion"
+      ],
+      "scores": {
+        "novelty": 0.942,
+        "momentum": 0.6,
+        "reproducibility": 0.6,
+        "alignment": 0.229,
+        "composite": 0.537
+      }
+    },
+    {
+      "id": "doi:10.48550/arxiv.2612.43564",
+      "title": "FastLoop: Accelerating Inference of Looped Language Models",
+      "url": "https://arxiv.org/abs/2612.43564",
+      "doi": "10.48550/arxiv.2612.43564",
+      "labs": [
+        "Amazon Science"
+      ],
+      "code_links": [
+        "https://github.com/David-Berghaus/fastloop"
+      ],
+      "scores": {
+        "novelty": 0.982,
+        "momentum": 0.8,
+        "reproducibility": 0.6,
+        "alignment": 0.005,
+        "composite": 0.497
+      }
+    },
+    {
+      "id": "doi:10.48550/arxiv.2612.43636",
+      "title": "CalIF: Semantic Steering for Prompt Injection Security with Probabilistic Guarantees",
+      "url": "https://arxiv.org/abs/2612.43636",
+      "doi": "10.48550/arxiv.2612.43636",
+      "labs": [
+        "Georgia Tech"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.916,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.286,
+        "composite": 0.464
+      }
+    },
+    {
+      "id": "arxiv:2612.45585",
+      "title": "From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer",
+      "url": "https://arxiv.org/abs/2612.45585",
+      "doi": "",
+      "labs": [
+        "Georgia Tech"
+      ],
+      "code_links": [
+        "https://github.com/BM2Lab/SlicerAgentKit"
+      ],
+      "scores": {
+        "novelty": 0.946,
+        "momentum": 0.6,
+        "reproducibility": 0.6,
+        "alignment": 0.027,
+        "composite": 0.457
+      }
+    },
+    {
+      "id": "doi:10.48550/arxiv.2612.44403",
+      "title": "ACA: Adaptive Action Chunking for Efficient Vision-Language-Action Asynchronous Inference",
+      "url": "https://arxiv.org/abs/2612.44403",
+      "doi": "10.48550/arxiv.2612.44403",
+      "labs": [
+        "University of Oxford"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.993,
+        "momentum": 0.6,
+        "reproducibility": 0,
+        "alignment": 0.185,
+        "composite": 0.443
+      }
+    },
+    {
+      "id": "doi:10.48550/arxiv.2612.45136",
+      "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+      "url": "https://arxiv.org/abs/2612.45136",
+      "doi": "10.48550/arxiv.2612.45136",
+      "labs": [
+        "Meta FAIR"
+      ],
+      "code_links": [],
       "scores": {
         "novelty": 0.978,
-        "momentum": 0.0,
-        "reproducibility": 1.0,
-        "alignment": 0.204,
-        "composite": 0.476
+        "momentum": 0.8,
+        "reproducibility": 0,
+        "alignment": 0.075,
+        "composite": 0.434
       }
     },
     {
-      "id": "doi:10.1016/j.jestch.2026.102648",
-      "title": "Adaptive Super-Twisting Sliding Mode Control and harmonics analysis for a Quad Active Bridge converter with a High Frequency Transformer",
-      "url": "https://doi.org/10.1016/j.jestch.2026.102648",
-      "doi": "10.1016/j.jestch.2026.102648",
+      "id": "doi:10.48550/arxiv.2612.43650",
+      "title": "Tool Marks: Tracing Distilled Models Through Their Tool Calls",
+      "url": "https://arxiv.org/abs/2612.43650",
+      "doi": "10.48550/arxiv.2612.43650",
       "labs": [
-        "University of Cambridge"
+        "UIUC"
       ],
       "code_links": [],
       "scores": {
-        "novelty": 0.993,
+        "novelty": 0.925,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.253,
-        "composite": 0.47
+        "alignment": 0.186,
+        "composite": 0.426
       }
     },
     {
-      "id": "arxiv:2612.45098",
-      "title": "There's Something Inside Me: Racing Through a Spiking Language Model",
-      "url": "https://arxiv.org/abs/2612.45098",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/vzakharov/vovazakharov.com"
-      ],
-      "scores": {
-        "novelty": 0.95,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.269,
-        "composite": 0.435
-      }
-    },
-    {
-      "id": "arxiv:2612.45199",
-      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
-      "url": "https://arxiv.org/abs/2612.45199",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/cylab-africa/agentic-soc-fleet"
-      ],
-      "scores": {
-        "novelty": 0.97,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.251,
-        "composite": 0.433
-      }
-    },
-    {
-      "id": "arxiv:2612.44501",
-      "title": "AHA: Multi-agent Adversarial Hypothesis Audit for AI-Generated Text Detection",
-      "url": "https://arxiv.org/abs/2612.44501",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/kalinplus/AHA"
-      ],
-      "scores": {
-        "novelty": 0.979,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.24,
-        "composite": 0.431
-      }
-    },
-    {
-      "id": "arxiv:2612.44382",
-      "title": "PolySync: LLM-Agent-Driven Polypropylene Scheduling System",
-      "url": "https://arxiv.org/abs/2612.44382",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/achuan101/PolySync"
-      ],
-      "scores": {
-        "novelty": 0.993,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.198,
-        "composite": 0.418
-      }
-    },
-    {
-      "id": "doi:10.1016/j.seta.2026.105787",
-      "title": "Toward a risk-aware net-zero transition: Technology sequencing and complementarity in China’s power system decarbonization",
-      "url": "https://doi.org/10.1016/j.seta.2026.105787",
-      "doi": "10.1016/j.seta.2026.105787",
+      "id": "doi:10.1109/tpami.2026.3768438",
+      "title": "Roll Out and Roll Back: Diffusion LLMs are Their Own Efficiency Teachers",
+      "url": "https://doi.org/10.1109/tpami.2026.3768438",
+      "doi": "10.1109/tpami.2026.3768438",
       "labs": [
-        "University of Cambridge"
+        "Apple"
       ],
       "code_links": [],
       "scores": {
-        "novelty": 0.75,
+        "novelty": 0.967,
+        "momentum": 0.869,
+        "reproducibility": 0,
+        "alignment": 0.02,
+        "composite": 0.424
+      }
+    },
+    {
+      "id": "doi:10.1109/tsusc.2026.3767491",
+      "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
+      "url": "https://arxiv.org/abs/2612.47137",
+      "doi": "10.1109/TSUSC.2026.3767491",
+      "labs": [],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.711,
+        "momentum": 0.0,
+        "reproducibility": 0,
+        "alignment": 0.615,
+        "composite": 0.424
+      }
+    },
+    {
+      "id": "arxiv:2612.46234",
+      "title": "Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.46234",
+      "doi": "",
+      "labs": [
+        "Carnegie Mellon University"
+      ],
+      "code_links": [],
+      "scores": {
+        "novelty": 0.911,
         "momentum": 0.6,
         "reproducibility": 0,
-        "alignment": 0.272,
-        "composite": 0.416
-      }
-    },
-    {
-      "id": "arxiv:2612.45073",
-      "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-      "url": "https://arxiv.org/abs/2612.45073",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/Travis-ML/ChineseOpenWeightExperimentation"
-      ],
-      "scores": {
-        "novelty": 0.936,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.217,
-        "composite": 0.411
-      }
-    },
-    {
-      "id": "arxiv:2612.44778",
-      "title": "Gibberish Detector: High-Accuracy Text Classification Model",
-      "url": "https://arxiv.org/abs/2612.44778",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/Madhur-1/gibberish-detector-evidence",
-        "https://huggingface.co/madhurjindal/autonlp-Gibberish-Detector-492513457"
-      ],
-      "scores": {
-        "novelty": 0.988,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.18,
-        "composite": 0.409
-      }
-    },
-    {
-      "id": "arxiv:2612.44261",
-      "title": "Knowing the Time Is Not Keeping Time: Temporal Commitments for Streaming Video-Language Models",
-      "url": "https://arxiv.org/abs/2612.44261",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/OpenMOSS/StreamClock"
-      ],
-      "scores": {
-        "novelty": 0.951,
-        "momentum": 0.0,
-        "reproducibility": 1.0,
-        "alignment": 0.049,
-        "composite": 0.407
-      }
-    },
-    {
-      "id": "arxiv:2612.45376",
-      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
-      "url": "https://arxiv.org/abs/2612.45376",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/ely2ba/rl-can-be-unscrambled"
-      ],
-      "scores": {
-        "novelty": 0.981,
-        "momentum": 0.0,
-        "reproducibility": 1.0,
-        "alignment": 0.027,
-        "composite": 0.406
-      }
-    },
-    {
-      "id": "arxiv:2612.45094",
-      "title": "Accuracy Is Not Validity: Construct Validity Auditing for LLM Essay Graders",
-      "url": "https://arxiv.org/abs/2612.45094",
-      "doi": "",
-      "labs": [],
-      "code_links": [
-        "https://github.com/Potato0705/CVM"
-      ],
-      "scores": {
-        "novelty": 0.981,
-        "momentum": 0.0,
-        "reproducibility": 0.6,
-        "alignment": 0.178,
-        "composite": 0.406
+        "alignment": 0.189,
+        "composite": 0.423
       }
     }
   ],
@@ -420,7 +430,7 @@
         {
           "id": "fig1",
           "type": "architecture_diagram",
-          "title": "ECOSCAN pipeline",
+          "title": "TRACE-ST pipeline",
           "nodes": [
             "Ingest",
             "Temporal encoder",
@@ -440,9 +450,9 @@
           "y": "MAE",
           "series": [
             "proposed",
-            "iTransformer",
-            "Time-Series-Library",
-            "Chronos"
+            "Chronos",
+            "TimesFM",
+            "Moirai (uni2ts)"
           ],
           "facet": "attack_budget_epsilon"
         },
@@ -455,7 +465,7 @@
             "- trust head",
             "- adversarial curriculum",
             "- LLM spatial mixer",
-            "MMT → Transformer encoder"
+            "TSFM → Transformer encoder"
           ],
           "cols": [
             "MAE / RMSE / MAPE at 15/30/60 min",
@@ -468,8 +478,8 @@
           "type": "roc_curve",
           "title": "Trust-head detection per attack class",
           "classes": [
-            "data poisoning / backdoor",
-            "prompt injection / jailbreak"
+            "prompt injection / jailbreak",
+            "adversarial examples"
           ]
         }
       ],
@@ -484,9 +494,10 @@
           "type": "main_results",
           "rows": [
             "proposed",
-            "iTransformer",
-            "Time-Series-Library",
-            "Chronos"
+            "Chronos",
+            "TimesFM",
+            "Moirai (uni2ts)",
+            "Time-Series-Library"
           ],
           "cols": [
             "MAE / RMSE / MAPE at 15/30/60 min",
@@ -565,21 +576,21 @@
     }
   },
   "bibtex": {
-    "bai2026codewm": "@misc{bai2026codewm,\n  title = {{CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback}},\n  author = {Jiaxin Bai and Jiaxuan Xiong and Weizhi Fei and Hao Shi and Hongjun Xu and Yufei Li and Yisen Gao and Haoyu Huang and Zhongwei Xie and Hong Ting Tsang and Boyi Zhang and Qiao Xiao and others},\n  year = {2026},\n  eprint = {2612.44518},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.LG},\n  url = {https://arxiv.org/abs/2612.44518}\n}",
-    "nduwamungu2026adaptive": "@article{nduwamungu2026adaptive,\n  title = {{Adaptive Super-Twisting Sliding Mode Control and harmonics analysis for a Quad Active Bridge converter with a High Frequency Transformer}},\n  author = {Aphrodis Nduwamungu and Tek Tjing Lie and Nirmal‐Kumar C. Nair and Ioannis Lestas},\n  year = {2026},\n  journal = {Engineering Science and Technology, an International Journal},\n  doi = {10.1016/j.jestch.2026.102648},\n  url = {https://doi.org/10.1016/j.jestch.2026.102648}\n}",
-    "zakharov2026there": "@misc{zakharov2026there,\n  title = {{There's Something Inside Me: Racing Through a Spiking Language Model}},\n  author = {Vova Zakharov},\n  year = {2026},\n  eprint = {2612.45098},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.AI},\n  url = {https://arxiv.org/abs/2612.45098}\n}",
-    "kairu2026bounded": "@misc{kairu2026bounded,\n  title = {{Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM}},\n  author = {Edwin Kairu and Noah Shumba},\n  year = {2026},\n  eprint = {2612.45199},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CR},\n  url = {https://arxiv.org/abs/2612.45199}\n}",
-    "huang2026multi": "@misc{huang2026multi,\n  title = {{AHA: Multi-agent Adversarial Hypothesis Audit for AI-Generated Text Detection}},\n  author = {Kailin Huang and Junxi Wu and Bin Chen and Hao Wu and Shu-Tao Xia},\n  year = {2026},\n  eprint = {2612.44501},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CL},\n  url = {https://arxiv.org/abs/2612.44501}\n}",
-    "wang2026polysync": "@misc{wang2026polysync,\n  title = {{PolySync: LLM-Agent-Driven Polypropylene Scheduling System}},\n  author = {Renyu Wang and Yinzhou Song and Haigang Li},\n  year = {2026},\n  eprint = {2612.44382},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.AI},\n  url = {https://arxiv.org/abs/2612.44382}\n}",
-    "xu2026risk": "@article{xu2026risk,\n  title = {{Toward a risk-aware net-zero transition: Technology sequencing and complementarity in China’s power system decarbonization}},\n  author = {Zhong-Tian Xu and Bless Kofi Edziah and Kun Li and Xing-Ping Zhang and Bai-Chen Xie},\n  year = {2026},\n  journal = {Sustainable Energy Technologies and Assessments},\n  doi = {10.1016/j.seta.2026.105787},\n  url = {https://doi.org/10.1016/j.seta.2026.105787}\n}",
-    "lelle2026should": "@misc{lelle2026should,\n  title = {{Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models}},\n  author = {Travis Lelle},\n  year = {2026},\n  eprint = {2612.45073},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CR},\n  url = {https://arxiv.org/abs/2612.45073}\n}",
-    "jindal2026gibberish": "@misc{jindal2026gibberish,\n  title = {{Gibberish Detector: High-Accuracy Text Classification Model}},\n  author = {Madhur Jindal},\n  year = {2026},\n  eprint = {2612.44778},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CL},\n  url = {https://arxiv.org/abs/2612.44778}\n}",
-    "tan2026knowing": "@misc{tan2026knowing,\n  title = {{Knowing the Time Is Not Keeping Time: Temporal Commitments for Streaming Video-Language Models}},\n  author = {Chenkun Tan and Pengyu Wang and Shaojun Zhou and Qirui Zhou and Botian Jiang and Xipeng Qiu},\n  year = {2026},\n  eprint = {2612.44261},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CV},\n  url = {https://arxiv.org/abs/2612.44261}\n}",
-    "sheikh2026unscrambled": "@misc{sheikh2026unscrambled,\n  title = {{RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded}},\n  author = {Ely Sheikh},\n  year = {2026},\n  eprint = {2612.45376},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.LG},\n  url = {https://arxiv.org/abs/2612.45376}\n}",
-    "wu2026accuracy": "@misc{wu2026accuracy,\n  title = {{Accuracy Is Not Validity: Construct Validity Auditing for LLM Essay Graders}},\n  author = {Yaoshuo Wu and Haiqin Yang and Zhong Ming},\n  year = {2026},\n  eprint = {2612.45094},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.CL},\n  url = {https://arxiv.org/abs/2612.45094}\n}",
-    "einy2026relational": "@article{einy2026relational,\n  title = {{Relational adversarial deviation score for robust multi-modal stock market prediction under data poisoning attacks}},\n  author = {Sajad Einy and Peri Güneş},\n  year = {2026},\n  journal = {Engineering Science and Technology, an International Journal},\n  doi = {10.1016/j.jestch.2026.102450},\n  url = {https://doi.org/10.1016/j.jestch.2026.102450}\n}",
-    "qiu2026cyberdqformer": "@article{qiu2026cyberdqformer,\n  title = {{CyberDQFormer: A Knowledge Graph-Enhanced Transformer Framework for Security-Aware Data Quality Anomaly Detection and Autonomous Repair Against Network Attacks}},\n  author = {Min Qiu and Linting Wu and Shanshan Wang},\n  year = {2026},\n  journal = {Fundamental Scientific Reports in Multidisciplinary Areas},\n  doi = {10.66238/fsrma128},\n  url = {https://doi.org/10.66238/fsrma128}\n}",
-    "zhao2025data": "@misc{zhao2025data,\n  title = {{Data Poisoning in Deep Learning: A Survey}},\n  author = {Pinlong Zhao and Weiyao Zhu and Pengfei Jiao and Di Gao and Ou Wu},\n  year = {2025},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2503.22759},\n  url = {http://arxiv.org/abs/2503.22759}\n}"
+    "wang2026decision": "@article{wang2026decision,\n  title = {{Decision-Focused Generative Learning for Multistage Distributionally Robust Expansion of EV Charging and Renewable Generation}},\n  author = {Xuli Wang and Feng Zhao and Olivia Peijin Li and Pengfei Zhao},\n  year = {2026},\n  journal = {Energies},\n  doi = {10.3390/en0004786013},\n  url = {https://doi.org/10.3390/en0004786013}\n}",
+    "keshava2026unified": "@article{keshava2026unified,\n  title = {{Unified High-Speed IoT-Queue-Energy Aware Game Architecture for Efficient MIMO NOMA Communication}},\n  author = {N. Keshava and Muniyappa Ramesha and Dankan Gowda V},\n  year = {2026},\n  journal = {International Journal of Electronics and Communication Engineering},\n  doi = {10.14445/23488549/ijece-v13i12p104},\n  url = {https://doi.org/10.14445/23488549/ijece-v13i12p104}\n}",
+    "fu2026trajectory": "@misc{fu2026trajectory,\n  title = {{Trajectory-Consistent Diffusion Policies for Offline Reinforcement Learning}},\n  author = {Yichao Fu and Shangde Gao and Zhuoling Li and Wen Wang and Shangqi Gao and Ke Liu},\n  year = {2026},\n  eprint = {2612.44457},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.44457},\n  url = {https://arxiv.org/abs/2612.44457}\n}",
+    "berghaus2026fastloop": "@misc{berghaus2026fastloop,\n  title = {{FastLoop: Accelerating Inference of Looped Language Models}},\n  author = {David Berghaus and Rafet Sifa and Volkan Cevher and Arber Zela},\n  year = {2026},\n  eprint = {2612.43564},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.43564},\n  url = {https://arxiv.org/abs/2612.43564}\n}",
+    "shao2026calif": "@misc{shao2026calif,\n  title = {{CalIF: Semantic Steering for Prompt Injection Security with Probabilistic Guarantees}},\n  author = {Zedian Shao and Jehad Hussein and Teodora Baluta},\n  year = {2026},\n  eprint = {2612.43636},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.43636},\n  url = {https://arxiv.org/abs/2612.43636}\n}",
+    "ai2026segmentation": "@misc{ai2026segmentation,\n  title = {{From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer}},\n  author = {Letian Ai and Aravindan Kolandaivelu and Junichi Tokuda and Yue Chen},\n  year = {2026},\n  eprint = {2612.45585},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.45585}\n}",
+    "zhou2026adaptive": "@misc{zhou2026adaptive,\n  title = {{ACA: Adaptive Action Chunking for Efficient Vision-Language-Action Asynchronous Inference}},\n  author = {Sifan Zhou and Ao Li and Hongbo Gao and Yicheng Tang and Yumeng Ji and Zefan Feng and Jianing Yang and Chenyang Ma and Hanbin Zhao and Zhi Tao and Fengyu Yang},\n  year = {2026},\n  eprint = {2612.44403},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.44403},\n  url = {https://arxiv.org/abs/2612.44403}\n}",
+    "xiong2026code": "@misc{xiong2026code,\n  title = {{Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference}},\n  author = {Tianyi Xiong and Chenxi Liu and Chunyuan Deng and Jinfa Huang and Kaiyu Zhang and Xiaofang Wang and Ramani Duraiswami and Xiaoyu Sun and Shuyan Dong},\n  year = {2026},\n  eprint = {2612.45136},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.45136},\n  url = {https://arxiv.org/abs/2612.45136}\n}",
+    "salunkhe2026tool": "@misc{salunkhe2026tool,\n  title = {{Tool Marks: Tracing Distilled Models Through Their Tool Calls}},\n  author = {Mithil Salunkhe and Shubeeksh Kumaran and Hunar Pasricha and Xinyun Zhang and Kevin Zhou and Volodymyr V. Kindratenko},\n  year = {2026},\n  eprint = {2612.43650},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2612.43650},\n  url = {https://arxiv.org/abs/2612.43650}\n}",
+    "zeng2026roll": "@article{zeng2026roll,\n  title = {{Roll Out and Roll Back: Diffusion LLMs are Their Own Efficiency Teachers}},\n  author = {Fanqin Zeng and Feng Hong and Yu Geng and Huangjie Zheng and Xiaofeng Cao and Ya Zhang and Bo Han and Yanfeng Wang and Jiangchao Yao},\n  year = {2026},\n  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},\n  doi = {10.1109/tpami.2026.3768438},\n  url = {https://doi.org/10.1109/tpami.2026.3768438}\n}",
+    "telila2026ufedproto": "@misc{telila2026ufedproto,\n  title = {{uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting}},\n  author = {Yohannis Kifle Telila and Dumindu Tissera and Katarina Grolinger},\n  year = {2026},\n  eprint = {2612.47137},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv cs.LG},\n  doi = {10.1109/TSUSC.2026.3767491},\n  url = {https://arxiv.org/abs/2612.47137}\n}",
+    "hu2026recursive": "@misc{hu2026recursive,\n  title = {{Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement}},\n  author = {Hanjiang Hu and Silong Yong and Cheng Yang and Menglei Chai and Spencer Ma and Bowei Li and Chen Cao and Leo Chenghui Li},\n  year = {2026},\n  eprint = {2612.46234},\n  archivePrefix = {arXiv},\n  howpublished = {arXiv},\n  url = {https://arxiv.org/abs/2612.46234}\n}",
+    "chen2025large": "@article{chen2025large,\n  title = {{Large Language Models (LLMs) for Network Traffic Prediction: A Trend-Aware Hybrid Framework}},\n  author = {Yuzhou Chen and Kwok-Yan Lam and Feng Li},\n  year = {2025},\n  journal = {IEEE Internet of Things Journal},\n  doi = {10.1109/jiot.2025.3636129},\n  url = {https://doi.org/10.1109/jiot.2025.3636129}\n}",
+    "liu2025adversarial": "@article{liu2025adversarial,\n  title = {{Adversarial Vulnerabilities in Large Language Models for Time Series Forecasting}},\n  author = {Fuqiang Liu and Sicong Jiang and Luis F. Miranda-Moreno and Seongjin Choi and Lijun Sun},\n  year = {2025},\n  journal = {International Conference on Artificial Intelligence and Statistics},\n  doi = {10.48550/arxiv.2412.08099},\n  url = {https://proceedings.mlr.press/v258/liu25l.html}\n}",
+    "miller2024survey": "@misc{miller2024survey,\n  title = {{A Survey of Deep Learning and Foundation Models for Time Series Forecasting}},\n  author = {John Arthur Miller and Mohammed Aldosari and Farah Saeed and Nasid Habib Barna and Subas Rana and Ismailcem Budak Arpinar},\n  year = {2024},\n  howpublished = {arXiv},\n  doi = {10.48550/arxiv.2401.13912},\n  url = {http://arxiv.org/abs/2401.13912}\n}"
   },
   "llm": {
     "used": false,
@@ -587,6 +598,6 @@
   },
   "prose_check": {
     "cliche_violations": [],
-    "sentence_length_stdev": 9.78
+    "sentence_length_stdev": 10.76
   }
 }

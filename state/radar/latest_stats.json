@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 5071,
-  "ideas_generated": 34,
-  "last_run_date": "2026-12-29",
-  "new_papers_today": 188,
-  "crawled_today": 262,
-  "with_code_today": 34,
-  "lab_affiliated_today": 6,
-  "top_gap": "multimodal transformer x Smart & sustainable transportation",
+  "papers_tracked": 5316,
+  "ideas_generated": 35,
+  "last_run_date": "2026-12-30",
+  "new_papers_today": 245,
+  "crawled_today": 433,
+  "with_code_today": 32,
+  "lab_affiliated_today": 66,
+  "top_gap": "foundation model x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 8.67,
+  "run_seconds": 12.01,
   "version": "0.1.0"
 }
