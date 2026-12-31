@@ -58,7 +58,7 @@ addopts = "-q --import-mode=importlib"
 line-length = 110
 target-version = "py312"
 extend-exclude = ["state", "examples", "outputs", "data", "src/scholar_humanize",
-                  "src/scholar_viz", "src/scholar_radar", "tests/legacy_*"]
+                  "src/scholar_viz", "src/scholar_radar", "tests/legacy_*", "skills"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

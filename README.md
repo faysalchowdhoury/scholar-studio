@@ -135,6 +135,11 @@ polite pool and `S2_API_KEY` for Semantic Scholar.
   heading detection is heuristic and many publisher PDF links return HTML, so PDF-only journals
   can fall back to the publisher prior. S2ORC shards need `S2_API_KEY` (or a local export).
 
+## Bundled third-party skills
+
+[`skills/`](skills/README.md) holds copies of two MIT-licensed manuscript-formatting skill sets by
+other authors, with sources and commits listed there.
+
 ## Layout
 
 ```
