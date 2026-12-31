@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31T06:32:24+00:00",
-  "step": 70,
+  "updated": "2026-12-31T19:54:58+00:00",
+  "step": 71,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -59,6 +59,14 @@
       "source": "mastodon"
     },
     {
+      "before": "Notably, it is worth highlighting that top 7 must-read nuclear energy stories of 2026 – Interesting Engineering As 2026 comes to a close, nuclear energy is clearly entering a new phase; moreover, engineers... Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Top 7 must-read nuclear energy stories of 2026 – Interesting Engineering As 2026 comes to a close, nuclear energy is clearly entering a new phase. Engineers...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
       "before": "Furthermore, it should be emphasized that claude uncovers tens of thousands of wild biological clues across the tree of life Anthropic says its Claude models have identified tens of thousands of promising biological discoveries; furthermore, they... Such insights pave the way for a more nuanced and holistic understanding of the field.",
       "after": "Claude uncovers tens of thousands of wild biological clues across the tree of life Anthropic says its Claude models have identified tens of thousands of promising biological discoveries. They...",
       "reward": 0.9903,
@@ -89,14 +97,6 @@
       "ai_score_before": 0.4591,
       "ai_score_after": 0.0255,
       "source": "mastodon"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, checks out; furthermore, the secretary of education, who is presumably responsible for this tweet, made sure both of her kids went to college at a fancy research-intensive university (the same one AOC attended) and President Trump also made sure that all five of his kids went to fancy R1 universities. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "Checks out. The secretary of education, who is presumably responsible for this tweet, made sure both of her kids went to college at a fancy research-intensive university (the same one AOC attended) and President Trump also made sure that all five of his kids went to fancy R1 universities.",
-      "reward": 0.9783,
-      "ai_score_before": 0.4501,
-      "ai_score_after": 0.0217,
-      "source": "bluesky"
     }
   ],
   "anchors": [

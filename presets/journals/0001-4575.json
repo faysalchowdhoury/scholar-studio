@@ -1,0 +1,171 @@
+{
+  "abstract_words": {
+    "median": 272.0,
+    "n": 42,
+    "p10": 213.0,
+    "p90": 349.0
+  },
+  "caption_limits": {
+    "figure": [
+      8,
+      23
+    ],
+    "table": [
+      8,
+      20
+    ]
+  },
+  "caption_words": {
+    "figure": {
+      "median": 7.0,
+      "n": 18,
+      "p10": 3.0,
+      "p90": 23.0
+    },
+    "table": {
+      "median": 0.0,
+      "n": 0,
+      "p10": 0.0,
+      "p90": 0.0
+    }
+  },
+  "citation_style": "author-year",
+  "figures_per_paper": {
+    "median": 7.0,
+    "n": 2,
+    "p10": 7.0,
+    "p90": 11.0
+  },
+  "generated": "2026-12-31T20:38:52Z",
+  "issn": "0001-4575",
+  "journal": "Accident Analysis & Prevention",
+  "keywords": {
+    "median": 9.0,
+    "n": 200,
+    "p10": 6.0,
+    "p90": 12.0
+  },
+  "n_fulltext": 2,
+  "n_works": 200,
+  "open_access": false,
+  "openalex_id": "https://openalex.org/S188336720",
+  "publisher": "Elsevier BV",
+  "references_per_paper": {
+    "median": 0.0,
+    "n": 0,
+    "p10": 0.0,
+    "p90": 0.0
+  },
+  "section_blueprint": {
+    "core_section_count": {
+      "median": 8,
+      "target": [
+        6,
+        8
+      ]
+    },
+    "core_sections": [
+      "abstract",
+      "introduction",
+      "related_work",
+      "methodology",
+      "experimental_setup",
+      "results",
+      "discussion",
+      "conclusion"
+    ],
+    "frequency": {
+      "abstract": 1.0,
+      "conclusion": 1.0,
+      "discussion": 1.0,
+      "experimental_setup": 1.0,
+      "introduction": 1.0,
+      "methodology": 1.0,
+      "related_work": 1.0,
+      "results": 1.0
+    },
+    "n_papers": 2,
+    "order": [
+      "abstract",
+      "introduction",
+      "related_work",
+      "methodology",
+      "experimental_setup",
+      "results",
+      "discussion",
+      "conclusion"
+    ],
+    "order_family": "ieee_elsevier",
+    "source": "prior:ieee_elsevier",
+    "sources": {
+      "pdf": 2
+    },
+    "word_share": {
+      "abstract": 0.03,
+      "conclusion": 0.05,
+      "discussion": 0.1,
+      "experimental_setup": 0.1,
+      "introduction": 0.12,
+      "methodology": 0.25,
+      "related_work": 0.12,
+      "results": 0.23
+    },
+    "word_share_range": {}
+  },
+  "section_frequency": {
+    "conclusion": 1.0,
+    "discussion": 0.5,
+    "introduction": 1.0,
+    "methodology": 1.0,
+    "related_work": 1.0,
+    "results": 1.0
+  },
+  "section_structure": [
+    "introduction",
+    "related_work",
+    "methodology",
+    "results",
+    "discussion",
+    "conclusion"
+  ],
+  "sentence_length_distribution": {
+    "11-16": 0.2072,
+    "17-24": 0.3385,
+    "25-32": 0.2308,
+    "33+": 0.1241,
+    "<=10": 0.0995
+  },
+  "sources": [
+    "openalex",
+    "pdf"
+  ],
+  "table_format": {
+    "footnote_share": 0.0,
+    "grouped_header_share": 0.0,
+    "median_columns": 0.0
+  },
+  "tables_per_paper": {
+    "median": 0.0,
+    "n": 2,
+    "p10": 0.0,
+    "p90": 0.0
+  },
+  "title_chars": {
+    "median": 118.0,
+    "n": 200,
+    "p10": 80.0,
+    "p90": 157.0
+  },
+  "top_dois": [
+    "10.1016/j.aap.2024.107535",
+    "10.1016/j.aap.2023.107451",
+    "10.1016/j.aap.2023.107063",
+    "10.1016/j.aap.2023.107072",
+    "10.1016/j.aap.2024.107528",
+    "10.1016/j.aap.2023.107195",
+    "10.1016/j.aap.2024.107572",
+    "10.1016/j.aap.2025.108077",
+    "10.1016/j.aap.2023.107370",
+    "10.1016/j.aap.2023.107383"
+  ]
+}
