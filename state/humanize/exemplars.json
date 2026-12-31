@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30T19:37:38+00:00",
-  "step": 69,
+  "updated": "2026-12-31T06:32:24+00:00",
+  "step": 70,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -25,6 +25,14 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "mastodon"
+    },
+    {
+      "before": "Notably, it is worth highlighting that pretty much; furthermore, weaponized \"science\" is a thing, from the effects of smoking to the dangers of non-nutritional sweetners, there are interests, with money, who try to leverage \"science\" to impede the progress of others who are either competing with them or getting them regulated. \"Deep Science Ventures\" seems particularly troublesome in this regard. This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "Pretty much. Weaponized \"science\" is a thing, from the effects of smoking to the dangers of non-nutritional sweetners, there are interests, with money, who try to use \"science\" to impede the progress of others who are either competing with them or getting them regulated. \"Deep Science Ventures\" seems particularly troublesome in this regard.",
+      "reward": 0.9689,
+      "ai_score_before": 0.4682,
+      "ai_score_after": 0.0311,
+      "source": "hackernews"
     },
     {
       "before": "Furthermore, it should be emphasized that industrial robots learn factory tasks by watching humans, not manual programming Hyundai WIA has integrated CarbonSix’s imitation learning system into its range of industrial robots, and notably, this... These findings shed light on the multifaceted landscape of contemporary research.",
@@ -88,14 +96,6 @@
       "reward": 0.9783,
       "ai_score_before": 0.4501,
       "ai_score_after": 0.0217,
-      "source": "bluesky"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, that would be shocking to everyone who works in machine learning and model development - or has taken highschool level statistics, since even AI summaries know that hallucinations are inherent; moreover, but ymmv. These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "That would be shocking to everyone who works in machine learning and model development - or has taken highschool level statistics, since even AI summaries know that hallucinations are inherent. But ymmv.",
-      "reward": 1.0,
-      "ai_score_before": 0.4608,
-      "ai_score_after": 0.0,
       "source": "bluesky"
     }
   ],
