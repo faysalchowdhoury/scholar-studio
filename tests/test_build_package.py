@@ -61,6 +61,13 @@ def test_declarations_never_invent(demo):
     assert "[TODO:" in decl["Funding"]
 
 
+def test_grammar_only_disclosure_is_opt_in():
+    g = GateResult("x")
+    text = spb.ai_disclosure({"ai_disclosure": "grammar-only"}, g)
+    assert text == spb.GRAMMAR_ONLY_DISCLOSURE and not g.issues
+    assert "[TODO:" in spb.ai_disclosure({}, g)
+
+
 def test_package_builds(demo, tmp_path):
     import json
 

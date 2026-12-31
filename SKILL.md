@@ -95,6 +95,11 @@ over it.
    characters, no abbreviations), the 1328 x 531 graphical abstract, IEEE biographies, the cover
    letter and a zip under 40 MB. Resolve every `[TODO: ...]` with the authors.
 
+AI disclosure: ask the authors what AI was used on this manuscript and set `ai_disclosure` in
+`submission.json`. Use `"grammar-only"` (fixed wording, no tool named) only when AI did nothing
+beyond checking grammar, spelling, punctuation and style. If AI drafted or rewrote text, or made
+figures, analysis or code, record it as `{"tool": ..., "purpose": ...}`.
+
 ## 6. Learning loop (optional, local)
 
 - Every repair above is logged as a (rejected, chosen) pair in

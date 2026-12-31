@@ -101,18 +101,26 @@ def funding(sub: dict, gate: GateResult) -> str:
     return v or _todo(gate, "HIGH", "funding", "funding statement ('none', text or list)")
 
 
+GRAMMAR_ONLY_DISCLOSURE = (
+    "During the preparation of this manuscript, the authors used a grammar-checking tool to review "
+    "grammar, spelling, punctuation, and writing style. The authors reviewed the suggested "
+    "corrections and take full responsibility for the final content.")
+
+
 def ai_disclosure(sub: dict, gate: GateResult) -> str:
     v = sub.get("ai_disclosure")
     if isinstance(v, str) and v.strip().lower() == "none":
         return ("The authors did not use generative AI or AI-assisted technologies in the "
                 "preparation of this work.")
+    if isinstance(v, str) and v.strip().lower() == "grammar-only":
+        return GRAMMAR_ONLY_DISCLOSURE
     if isinstance(v, dict) and v.get("tool"):
         return (f"During the preparation of this work the author(s) used {v['tool']} in order to "
                 f"{v.get('purpose', 'improve the language of the manuscript')}. After using this "
                 "tool/service, the author(s) reviewed and edited the content as needed and take(s)"
                 " full responsibility for the content of the published article.")
-    return _todo(gate, "HIGH", "ai-disclosure", "generative AI disclosure ('none' or {tool, "
-                 "purpose})")
+    return _todo(gate, "HIGH", "ai-disclosure", "generative AI disclosure ('none', 'grammar-only' "
+                 "or {tool, purpose})")
 
 
 def declarations(sub: dict, gate: GateResult) -> dict[str, str]:
