@@ -25,6 +25,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import layout_ref_miner
 from structural_dpo_collector import log_pair
 from studio_common import (
     WIDTHS_IN,
@@ -166,6 +167,43 @@ def split_caption(caption: str, kind: str) -> tuple[str, str]:
 
 # --------------------------------------------------------------------------------- .tex
 
+BRIDGE_DEFAULT, BRIDGE_MIN, BRIDGE_MAX = 40, 25, 60
+
+
+def _float_spacing(clean: str, floats: list[Float], gate: GateResult) -> None:
+    """Block floats with nothing between them; flag a bridge of only a line or two."""
+    p25 = layout_ref_miner.norm("bridge_words")[0].get("p25", BRIDGE_DEFAULT)
+    floor = min(max(p25, BRIDGE_MIN), BRIDGE_MAX)
+    spans = []
+    for m in re.finditer(r"\\begin\{(figure|table)\*?\}.*?\\end\{\1\*?\}", clean, re.S):
+        label = re.search(r"\\label\{([^}]*)\}", m.group(0))
+        spans.append((m.start(), m.end(), label.group(1) if label else m.group(1)))
+    for (_, end, a), (start, _, b) in zip(spans, spans[1:]):
+        between = re.sub(r"\\(FloatBarrier|clearpage|newpage|vspace\*?\{[^}]*\})", " ", clean[end:start])
+        line = line_of(clean, start)
+        if not between.strip():
+            gate.issues.append(Issue("HIGH", "stacked-floats", f"{a} and {b} have no text between "
+                                     "them", line, b, "Put the paragraph that introduces the "
+                                     "second float between the two."))
+        elif (n := len(latex_to_words(between))) < floor:
+            gate.issues.append(Issue("MEDIUM", "thin-bridge", f"only {n} words between {a} and {b};"
+                                     f" aim for at least {floor}", line, b, "Explain what the data "
+                                     "in the float show. Never pad with filler."))
+
+
+def _reference_count(full_text: str, venue: str | None, gate: GateResult) -> None:
+    keys: set[str] = set()
+    for m in re.finditer(r"\\[A-Za-z]*cite[A-Za-z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", full_text):
+        keys.update(k.strip() for k in m.group(1).split(",") if k.strip())
+    stats, source = layout_ref_miner.norm("references", venue)
+    gate.metrics["references"] = len(keys)
+    if stats and len(keys) < stats["p25"]:
+        gate.issues.append(Issue("MEDIUM", "reference-count", f"{len(keys)} references cited; a "
+                                 f"quarter of articles have under {stats['p25']} and the median is "
+                                 f"{stats['median']} ({source})", 0, "", "Add only sources that "
+                                 "were checked and support a specific claim."))
+
+
 def lint_tex_text(tex: str, width_class: str | None = None) -> LintResult:
     clean = strip_comments(tex)
     floats = find_floats(clean)
@@ -179,6 +217,8 @@ def lint_tex_text(tex: str, width_class: str | None = None) -> LintResult:
     for m in REF_RE.finditer(prose):
         for key in m.group(1).split(","):
             refs.setdefault(key.strip(), []).append(m.start())
+
+    _float_spacing(clean, floats, gate)
 
     placeins_auto = bool(re.search(r"\\usepackage\[[^\]]*section[^\]]*\]\{placeins\}", preamble))
     for f in floats:
@@ -1089,6 +1129,8 @@ def lint_structure(segments: list, venue: str | None = "ieee", only: str | None 
                                          f"the text; {venue} target {target:.0%} "
                                          f"({lo_s:.0%}-{hi_s:.0%})", target=s))
     floats = find_floats(strip_comments(full_text)) if fmt == "tex" and full_text else []
+    if only is None and fmt == "tex" and full_text:
+        _reference_count(strip_comments(full_text), venue, gate)
     ctx = {"floats": floats, "abstract": texts.get("abstract", ""),
            "experimental_setup": texts.get("experimental_setup", ""),
            "setup_in_methods": "experimental_setup" not in order and "experimental_setup" not in

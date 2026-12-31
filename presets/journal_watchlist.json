@@ -4,11 +4,13 @@
   "journals": [
     "1524-9050",
     "1949-3053",
-    "0968-090X"
+    "0968-090X",
+    "0001-4575"
   ],
   "names": {
     "1524-9050": "IEEE Transactions on Intelligent Transportation Systems",
     "1949-3053": "IEEE Transactions on Smart Grid",
-    "0968-090X": "Transportation Research Part C: Emerging Technologies"
+    "0968-090X": "Transportation Research Part C: Emerging Technologies",
+    "0001-4575": "Accident Analysis and Prevention"
   }
 }

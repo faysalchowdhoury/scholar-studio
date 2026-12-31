@@ -258,6 +258,14 @@ def cmd_check(a) -> int:
     return 0 if ok else 1
 
 
+def cmd_mine_norms(a) -> int:
+    from layout_ref_miner import mine
+
+    norms = mine(a.journals or None, a.max_fulltext)
+    print(json.dumps(norms, indent=2))
+    return 0 if norms["pooled"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="scholar-studio", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -294,6 +302,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = add("critic", cmd_critic, "critique a rendered diagram (geometry JSON)")
     s.add_argument("geometry")
+
+    s = add("mine-norms", cmd_mine_norms,
+            "measure references per article and text between floats from the literature")
+    s.add_argument("journals", nargs="*", help="ISSNs; default: presets/journal_watchlist.json")
+    s.add_argument("--max-fulltext", type=int, default=40)
 
     s = add("profile-journal", cmd_profile_journal, "distil a journal (ISSN or name) to a preset")
     s.add_argument("journal")

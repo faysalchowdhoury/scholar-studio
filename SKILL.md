@@ -45,6 +45,10 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
 3. If it prints BLOCKED, apply the MEDIUM suggestions yourself (bucket shares: <=10 words 12%,
    11-16 30%, 17-24 35%, 25-32 15%, 33+ 8%; vary openers), then rerun. Never pad with filler.
 4. `python cli.py lint main.tex` (and `--fix` for placement, barriers, width bounds, captions).
+   Balanced layout: two floats may not sit back to back (`stacked-floats`, blocking), and a bridge
+   of only a line or two between floats is flagged (`thin-bridge`). Fix it with analysis of real
+   results, never filler. After building, look at the pages too, since LaTeX can still move floats
+   together and leave half-empty pages; lower the height of tall figures when that happens.
 5. `python cli.py lint-section main.tex --venue <ISSN or preset>` checks section count and order,
    then each section (use `--section <name>` while drafting one section, or `--text --section
    <name>` on a file that holds just that section):
@@ -59,6 +63,11 @@ Repository: https://github.com/faysalchowdhoury/scholar-studio. Run commands fro
    - results: benchmark against baselines, ablation study, narrative discussion of every float.
    - discussion: mechanism, limitations, threats to validity.
    - conclusion: synthesis that does not repeat the abstract; concrete future work.
+   The full `lint-section` run also reports `reference-count` when a paper cites fewer sources than
+   three quarters of recent articles in the venue. Pass the ISSN as `--venue` to compare with that
+   journal. Add only references you have verified and that support the sentence citing them.
+   `python cli.py mine-norms [ISSN ...]` refreshes `state/norms/layout_refs.json`; the
+   `layout-norms` workflow does it daily.
 6. `python cli.py guard main.tex --results results_frozen.json --bib refs.bib [--online]`.
 7. T-ITS or other IEEEtran two-column targets: follow `docs/ieee-tits-layout.md` and run
    `python check_ieee_layout.py .` (stacked floats, height caps, `[!tb]`/`[!t]` placement, paragraph
