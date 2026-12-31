@@ -98,7 +98,9 @@ over it.
 AI disclosure: ask the authors what AI was used on this manuscript and set `ai_disclosure` in
 `submission.json`. Use `"grammar-only"` (fixed wording, no tool named) only when AI did nothing
 beyond checking grammar, spelling, punctuation and style. If AI drafted or rewrote text, or made
-figures, analysis or code, record it as `{"tool": ..., "purpose": ...}`.
+figures, analysis or code, do not use it. If AI only improved language and readability, including
+rewriting sentences, `"language-editing"` gives general wording with no product name (check that the
+journal does not require the name). Otherwise record it as `{"tool": ..., "purpose": ...}`.
 
 ## 6. Learning loop (optional, local)
 

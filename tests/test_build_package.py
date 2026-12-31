@@ -68,6 +68,12 @@ def test_grammar_only_disclosure_is_opt_in():
     assert "[TODO:" in spb.ai_disclosure({}, g)
 
 
+def test_language_editing_disclosure_says_ai_and_names_no_product():
+    g = GateResult("x")
+    text = spb.ai_disclosure({"ai_disclosure": "language-editing"}, g)
+    assert "AI-assisted" in text and "Claude" not in text and not g.issues
+
+
 def test_package_builds(demo, tmp_path):
     import json
 

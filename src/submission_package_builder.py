@@ -107,6 +107,12 @@ GRAMMAR_ONLY_DISCLOSURE = (
     "corrections and take full responsibility for the final content.")
 
 
+LANGUAGE_EDITING_DISCLOSURE = (
+    "During the preparation of this manuscript, the authors used an AI-assisted tool to improve "
+    "language and readability. The authors reviewed and edited the content as needed and take full "
+    "responsibility for the final content.")
+
+
 def ai_disclosure(sub: dict, gate: GateResult) -> str:
     v = sub.get("ai_disclosure")
     if isinstance(v, str) and v.strip().lower() == "none":
@@ -114,13 +120,15 @@ def ai_disclosure(sub: dict, gate: GateResult) -> str:
                 "preparation of this work.")
     if isinstance(v, str) and v.strip().lower() == "grammar-only":
         return GRAMMAR_ONLY_DISCLOSURE
+    if isinstance(v, str) and v.strip().lower() == "language-editing":
+        return LANGUAGE_EDITING_DISCLOSURE
     if isinstance(v, dict) and v.get("tool"):
         return (f"During the preparation of this work the author(s) used {v['tool']} in order to "
                 f"{v.get('purpose', 'improve the language of the manuscript')}. After using this "
                 "tool/service, the author(s) reviewed and edited the content as needed and take(s)"
                 " full responsibility for the content of the published article.")
-    return _todo(gate, "HIGH", "ai-disclosure", "generative AI disclosure ('none', 'grammar-only' "
-                 "or {tool, purpose})")
+    return _todo(gate, "HIGH", "ai-disclosure", "generative AI disclosure ('none', 'grammar-only', "
+                 "'language-editing' or {tool, purpose})")
 
 
 def declarations(sub: dict, gate: GateResult) -> dict[str, str]:
