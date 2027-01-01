@@ -1,13 +1,13 @@
 {
-  "papers_tracked": 5561,
-  "ideas_generated": 36,
-  "last_run_date": "2026-12-31",
-  "new_papers_today": 245,
-  "crawled_today": 492,
-  "with_code_today": 34,
-  "lab_affiliated_today": 59,
+  "papers_tracked": 5789,
+  "ideas_generated": 37,
+  "last_run_date": "2027-01-01",
+  "new_papers_today": 228,
+  "crawled_today": 515,
+  "with_code_today": 30,
+  "lab_affiliated_today": 51,
   "top_gap": "foundation model x Smart & sustainable transportation",
   "novelty_verdict": "clear",
-  "run_seconds": 5.11,
+  "run_seconds": 6.27,
   "version": "0.1.0"
 }

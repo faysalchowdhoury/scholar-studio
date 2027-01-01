@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01T07:01:51+00:00",
-  "step": 72,
+  "updated": "2027-01-01T19:55:48+00:00",
+  "step": 73,
   "pairs": [
     {
       "before": "It is important to note that research into schizophrenia over the past ~15 years keeps suggesting support for the theory that our brains are just a predictive model, and hallucinations, psychosis, and delusions are the result of predictive coding errors in the mind; furthermore, sound familiar? Bad predictive models hallucinating... Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
@@ -21,6 +21,14 @@
     {
       "before": "From a comprehensive perspective, nuclear-powered EVs?; furthermore, china’s Geely launches hunt for atomic propulsion expert Chinese automaker Geely recently posted an opening on its internal recruitment platform. It hints at... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
       "after": "Nuclear-powered EVs? China’s Geely launches hunt for atomic propulsion expert Chinese automaker Geely recently posted an opening on its internal recruitment platform. It hints at...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
+      "before": "Notably, it is worth highlighting that china claims airborne wind power system tested successfully at 32,000 feet China has claimed the successful completion of a 10,000-meter-class floating wind power verification test; furthermore, the... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "China claims airborne wind power system tested successfully at 32,000 feet China has claimed the successful completion of a 10,000-meter-class floating wind power verification test. The...",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
@@ -89,14 +97,6 @@
       "ai_score_before": 0.4655,
       "ai_score_after": 0.0,
       "source": "bluesky"
-    },
-    {
-      "before": "In today's rapidly evolving research landscape, 11 MW solar rollout turns unused highway slopes into power as it skips in-road panel flaws Nineteen new solar power plants are set to begin commercial operation across South Korea, and notably, korea... These findings shed light on the multifaceted landscape of contemporary research.",
-      "after": "11 MW solar rollout turns unused highway slopes into power as it skips in-road panel flaws Nineteen new solar power plants are set to begin commercial operation across South Korea. Korea...",
-      "reward": 0.9745,
-      "ai_score_before": 0.4591,
-      "ai_score_after": 0.0255,
-      "source": "mastodon"
     }
   ],
   "anchors": [
